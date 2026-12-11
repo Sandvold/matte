@@ -1,0 +1,24 @@
+# Matteportalen (matte.sandvold.as)
+
+Statisk nettsted på GitHub Pages, bygget på samme mal som naturfag.sandvold.as.
+
+## Arbeidsflyt
+1. Rediger kilden: `src/pages/*.html`, `src/pages.json`, `src/maps/*.json`, `src/layout.html`, `src/header.html`, `src/footer.html`, `assets/*`.
+2. `python3 scripts/build.py` bygger de ferdige sidene (rediger aldri `index.html`-filene for hånd).
+3. `python3 scripts/check.py --browser` må si «OK – ingen feil» (sjekker også 390 px mobil).
+4. Commit og push til `main`. Pages publiserer selv.
+
+## Struktur
+- `/` forside, `/8-trinn/`, `/9-trinn/`, `/10-trinn/` oversikt per trinn (tankekart).
+- Ett tema = én side, f.eks. `/8-trinn/algebra/`. Delemner er seksjoner med dyplenke (`#gange-ut`).
+- Alt innhold ligger som vanlig HTML (for søk). `assets/matte.js` legger til steg-for-steg-knapper og retting av skrevne svar.
+
+## Regler
+- Utseendet endres ikke uten at Kristoffer ber om det.
+- Norsk bokmål, korte setninger. Brøkstrek ved deling, komma som desimaltegn, · som gangetegn.
+- Mattebøker og regelhefter er grunnlaget for gjennomgangen. Eleven regner i boka. Ingen svar vises før eleven har skrevet sitt eget.
+- Interaktive oppgaver: bare noen få per tema. XP-id: `sjekk_<tema>_<nr>`. `awardTask(id, poeng)` gir poeng én gang per id.
+- Én h1 per side. Tittel 30–70 tegn, beskrivelse 60–170 tegn. Absolutte stier til ressurser.
+- Delemner får egen side først når statistikken viser at de trekker søk.
+- Aldri legg hemmeligheter (f.eks. Search Console-nøkkel) i repoet.
+- Nytt tema: ny post i `src/pages.json`, ny `src/pages/<tema>.html`, og legg til i `src/maps/<trinn>.json`.

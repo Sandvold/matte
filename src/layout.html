@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{robots}}<link rel="canonical" href="{{url}}">
+  <meta name="theme-color" content="#0b7a6c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="{{site_name}}">
+  <meta property="og:title" content="{{og_title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta name="twitter:card" content="summary">
+  {{favicon}}
+  <script>try{var t=JSON.parse(localStorage.getItem('matte_lab_state_v1')||'{}').theme;if(t&&t!=='emerald')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script data-goatcounter="https://sandvold.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v={{css_v}}">
+{{jsonld}}</head>
+<body>
+  <div class="page-shell">
+{{header}}
+{{crumbs}}
+    <main>
+{{body}}
+    </main>
+{{footer}}
+  </div>
+  <script src="/assets/core.js?v={{core_v}}"></script>
+{{scripts}}{{legacy}}</body>
+</html>

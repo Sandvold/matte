@@ -1,0 +1,34 @@
+{
+  "center": {
+    "name": "Matematikk",
+    "short": "8.–10. trinn"
+  },
+  "color": "#7fdcc9",
+  "label": "Tankekart over matematikk på ungdomsskolen",
+  "topics": [
+    {
+      "id": "8",
+      "name": "8. trinn",
+      "short": "Regnerekkefølge, algebra, likninger og funksjoner.",
+      "href": "/8-trinn/",
+      "soon": false,
+      "children": []
+    },
+    {
+      "id": "9",
+      "name": "9. trinn",
+      "short": "Geometri, sannsynlighet, statistikk og måleenheter.",
+      "href": "/9-trinn/",
+      "soon": false,
+      "children": []
+    },
+    {
+      "id": "10",
+      "name": "10. trinn",
+      "short": "Likningssett, algebra, økonomi, funksjoner og modellering.",
+      "href": "/10-trinn/",
+      "soon": false,
+      "children": []
+    }
+  ]
+}

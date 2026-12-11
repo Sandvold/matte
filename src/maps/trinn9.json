@@ -1,0 +1,50 @@
+{
+  "center": {
+    "name": "9. trinn",
+    "short": "Figurer, tall og data"
+  },
+  "color": "#ffb59e",
+  "label": "Tankekart over temaene på 9. trinn",
+  "topics": [
+    {
+      "id": "plangeometri",
+      "name": "Plangeometri",
+      "short": "Formlikhet, kongruens og Pytagoras.",
+      "href": "#tema-plangeometri",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "romgeometri",
+      "name": "Romgeometri",
+      "short": "Overflate og volum av figurer i rommet.",
+      "href": "#tema-romgeometri",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "sannsynlighet",
+      "name": "Sannsynlighet",
+      "short": "Spill, tilfeldighet og simulering med programmering.",
+      "href": "#tema-sannsynlighet",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "statistikk",
+      "name": "Statistikk",
+      "short": "Sentralmål, spredning og kritisk blikk på tall i media.",
+      "href": "#tema-statistikk",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "maleenheter",
+      "name": "Sammensatte måleenheter",
+      "short": "Fart, tetthet og andre enheter satt sammen.",
+      "href": "#tema-maleenheter",
+      "soon": true,
+      "children": []
+    }
+  ]
+}

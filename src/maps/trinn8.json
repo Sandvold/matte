@@ -1,0 +1,108 @@
+{
+  "center": {
+    "name": "8. trinn",
+    "short": "Regning og algebra"
+  },
+  "color": "#7fdcc9",
+  "label": "Tankekart over temaene på 8. trinn",
+  "topics": [
+    {
+      "id": "regnerekkefolge",
+      "name": "Regnerekkefølge",
+      "short": "Regler for å regne riktig, med potenser, røtter og brøk.",
+      "href": "/8-trinn/regnerekkefolge/",
+      "soon": false,
+      "children": [
+        {
+          "name": "Slik fører vi",
+          "href": "/8-trinn/regnerekkefolge/#forer"
+        },
+        {
+          "name": "Regnerekkefølge",
+          "href": "/8-trinn/regnerekkefolge/#regnerekkefolge"
+        },
+        {
+          "name": "Negative tall",
+          "href": "/8-trinn/regnerekkefolge/#negative"
+        },
+        {
+          "name": "Regneregler og lure strategier",
+          "href": "/8-trinn/regnerekkefolge/#regneregler"
+        },
+        {
+          "name": "Potenser",
+          "href": "/8-trinn/regnerekkefolge/#potenser"
+        },
+        {
+          "name": "Kvadratrot",
+          "href": "/8-trinn/regnerekkefolge/#kvadratrot"
+        },
+        {
+          "name": "Primtall og primtallsfaktorisering",
+          "href": "/8-trinn/regnerekkefolge/#primtall"
+        },
+        {
+          "name": "Brøkregning",
+          "href": "/8-trinn/regnerekkefolge/#brok"
+        },
+        {
+          "name": "Tekstoppgaver",
+          "href": "/8-trinn/regnerekkefolge/#tekst"
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "short": "Regn med bokstaver, gang ut parenteser og finn mønstre.",
+      "href": "/8-trinn/algebra/",
+      "soon": false,
+      "children": [
+        {
+          "name": "Bokstavuttrykk",
+          "href": "/8-trinn/algebra/#bokstavuttrykk"
+        },
+        {
+          "name": "Trekke sammen",
+          "href": "/8-trinn/algebra/#trekke-sammen"
+        },
+        {
+          "name": "Gange og dele med bokstaver",
+          "href": "/8-trinn/algebra/#gange-dele"
+        },
+        {
+          "name": "Gange ut parenteser",
+          "href": "/8-trinn/algebra/#gange-ut"
+        },
+        {
+          "name": "Faktorisere og forkorte",
+          "href": "/8-trinn/algebra/#faktorisere"
+        },
+        {
+          "name": "Mønstre",
+          "href": "/8-trinn/algebra/#monstre"
+        },
+        {
+          "name": "Programmering og algoritmer",
+          "href": "/8-trinn/algebra/#programmering"
+        }
+      ]
+    },
+    {
+      "id": "likninger",
+      "name": "Likninger og ulikheter",
+      "short": "Løs likninger og ulikheter fra hverdagen.",
+      "href": "#tema-likninger",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "funksjoner",
+      "name": "Funksjoner",
+      "short": "Tabeller, grafer og rette linjer.",
+      "href": "#tema-funksjoner",
+      "soon": true,
+      "children": []
+    }
+  ]
+}

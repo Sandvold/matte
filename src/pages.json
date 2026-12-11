@@ -1,0 +1,163 @@
+{
+  "site": "https://matte.sandvold.as",
+  "name": "Matteportalen",
+  "pages": [
+    {
+      "path": "/",
+      "body": "home",
+      "title": "Matematikk 8.–10. trinn — regler, eksempler og oppgaver | Matteportalen",
+      "og_title": "Matematikk 8.–10. trinn — regler, eksempler og oppgaver",
+      "description": "Gratis matematikk for ungdomsskolen (8.–10. trinn): regler, eksempler steg for steg og oppgaver til regnerekkefølge, algebra, likninger og mer.",
+      "topnav": "Forside",
+      "nav": "Forside",
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/8-trinn/",
+      "body": "trinn8",
+      "title": "Matematikk 8. trinn — temaer og kompetansemål | Matteportalen",
+      "og_title": "Matematikk 8. trinn — temaer og kompetansemål",
+      "description": "Matematikk på 8. trinn: regnerekkefølge, algebra, likninger og funksjoner. Velg et tema og få regler, eksempler og oppgaver. Gratis.",
+      "topnav": "8. trinn",
+      "nav": "8. trinn",
+      "crumbs": [
+        [
+          "8. trinn",
+          null
+        ]
+      ],
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/8-trinn/regnerekkefolge/",
+      "body": "regnerekkefolge",
+      "title": "Regnerekkefølge 8. trinn — regler og eksempler | Matteportalen",
+      "og_title": "Regnerekkefølge 8. trinn — regler og eksempler",
+      "description": "Lær regnerekkefølge på 8. trinn: negative tall, potenser, kvadratrot, primtall og brøk. Regler, eksempler steg for steg og oppgaver. Gratis.",
+      "nav": "Regnerekkefølge",
+      "crumbs": [
+        [
+          "8. trinn",
+          "/8-trinn/"
+        ],
+        [
+          "Regnerekkefølge",
+          null
+        ]
+      ],
+      "scripts": [
+        "matte"
+      ],
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "schema": {
+        "@type": "LearningResource",
+        "name": "Regnerekkefølge 8. trinn",
+        "inLanguage": "nb",
+        "educationalLevel": "Ungdomsskole, 8. trinn",
+        "learningResourceType": [
+          "regler",
+          "eksempel",
+          "oppgaver"
+        ],
+        "teaches": [
+          "regnerekkefølge",
+          "negative tall",
+          "potenser",
+          "kvadratrot",
+          "primtall",
+          "brøkregning"
+        ],
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "path": "/8-trinn/algebra/",
+      "body": "algebra",
+      "title": "Algebra 8. trinn — bokstavregning og parenteser | Matteportalen",
+      "og_title": "Algebra 8. trinn — bokstavregning og parenteser",
+      "description": "Lær algebra på 8. trinn: bokstavuttrykk, trekke sammen, gange ut parenteser, faktorisere og mønstre. Eksempler steg for steg og oppgaver. Gratis.",
+      "nav": "Algebra",
+      "crumbs": [
+        [
+          "8. trinn",
+          "/8-trinn/"
+        ],
+        [
+          "Algebra",
+          null
+        ]
+      ],
+      "scripts": [
+        "matte"
+      ],
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "schema": {
+        "@type": "LearningResource",
+        "name": "Algebra 8. trinn",
+        "inLanguage": "nb",
+        "educationalLevel": "Ungdomsskole, 8. trinn",
+        "learningResourceType": [
+          "regler",
+          "eksempel",
+          "oppgaver"
+        ],
+        "teaches": [
+          "bokstavuttrykk",
+          "parenteser",
+          "faktorisering",
+          "mønstre",
+          "algoritmer"
+        ],
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "path": "/9-trinn/",
+      "body": "trinn9",
+      "title": "Matematikk 9. trinn — temaer og kompetansemål | Matteportalen",
+      "og_title": "Matematikk 9. trinn — temaer og kompetansemål",
+      "description": "Oversikt over matematikk på 9. trinn: geometri, sannsynlighet, statistikk og sammensatte måleenheter, med kompetansemål. Kommer snart.",
+      "topnav": "9. trinn",
+      "nav": "9. trinn",
+      "crumbs": [
+        [
+          "9. trinn",
+          null
+        ]
+      ],
+      "priority": "0.6",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/10-trinn/",
+      "body": "trinn10",
+      "title": "Matematikk 10. trinn — temaer og kompetansemål | Matteportalen",
+      "og_title": "Matematikk 10. trinn — temaer og kompetansemål",
+      "description": "Oversikt over matematikk på 10. trinn: likningssett, algebra, personlig økonomi, funksjoner og modellering, med kompetansemål. Kommer snart.",
+      "topnav": "10. trinn",
+      "nav": "10. trinn",
+      "crumbs": [
+        [
+          "10. trinn",
+          null
+        ]
+      ],
+      "priority": "0.6",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "/404.html",
+      "body": "notfound",
+      "title": "Siden finnes ikke | Matteportalen",
+      "og_title": "Siden finnes ikke",
+      "description": "Siden du leter etter finnes ikke. Gå til forsiden for matematikk på 8.–10. trinn.",
+      "noindex": true,
+      "sitemap": false
+    }
+  ],
+  "legacy_hashes": {}
+}

@@ -1,0 +1,50 @@
+{
+  "center": {
+    "name": "10. trinn",
+    "short": "Algebra, økonomi og modeller"
+  },
+  "color": "#aab4ff",
+  "label": "Tankekart over temaene på 10. trinn",
+  "topics": [
+    {
+      "id": "likningssett",
+      "name": "Likningssett",
+      "short": "Løs to likninger med to ukjente.",
+      "href": "#tema-likningssett",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "mer-algebra",
+      "name": "Mer algebra",
+      "short": "Kvadratsetninger, faktorisering og forkorting.",
+      "href": "#tema-mer-algebra",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "okonomi",
+      "name": "Personlig økonomi",
+      "short": "Kjøp, salg, renter, sparing og lån.",
+      "href": "#tema-okonomi",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "funksjoner",
+      "name": "Funksjoner",
+      "short": "Flere typer funksjoner, vekst og stigningstall.",
+      "href": "#tema-funksjoner",
+      "soon": true,
+      "children": []
+    },
+    {
+      "id": "modellering",
+      "name": "Modellering og Python",
+      "short": "Lag modeller og les programkode i Python.",
+      "href": "#tema-modellering",
+      "soon": true,
+      "children": []
+    }
+  ]
+}
