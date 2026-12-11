@@ -1,6 +1,6 @@
 // Matteportalen – interaktiv testlab (/demo/):
 // 1. Knekk uttrykket (regnerekkefølge og føring steg for steg)
-// 2. Areal- og fliselab (gange ut parenteser og faktorisere)
+// 2. Areal- og fliselab (aktiv utganging, minus foran parentes med flis-snuing/nullpar, og faktorisering)
 (function () {
   window.matte = window.matte || { hooks: { boot: [], render: [], reset: [] } };
 
@@ -23,7 +23,7 @@
           var panel = $(b.getAttribute('aria-controls'));
           if (panel) panel.hidden = !on;
         });
-        if (key === 'areal') { renderUt(); renderFak(); }
+        if (key === 'areal') { renderUt(); renderMin(); renderFak(); }
       });
     });
   }
@@ -40,9 +40,10 @@
   var KNEKK_ROUNDS = [
     { label: '1 · Lett', make: function () { return bin('+', num(3), bin('*', num(4), num(5))); } },
     { label: '2 · Parentes', make: function () { return bin('+', bin('*', num(2), par(bin('-', num(7), num(3)))), num(5)); } },
-    { label: '3 · Potens', make: function () { return bin('+', num(3), bin('*', num(2), pow(par(bin('-', num(5), num(2))), 2))); } },
-    { label: '4 · Rot og brøk', make: function () { return bin('-', bin('+', sq(num(36)), bin('*', bin('frac', num(24), num(3)), num(2))), num(5)); } },
-    { label: '5 · Utfordring', make: function () { return bin('+', bin('*', num(2), par(bin('-', pow(num(3), 2), num(4)))), pow(par(bin('frac', num(18), num(6))), 2)); } }
+    { label: '3 · Negative tall', make: function () { return bin('+', bin('*', num(4), par(bin('-', num(2), num(5)))), num(15)); } },
+    { label: '4 · Potens', make: function () { return bin('+', num(3), bin('*', num(2), pow(par(bin('-', num(5), num(2))), 2))); } },
+    { label: '5 · Rot og brøk', make: function () { return bin('-', bin('+', sq(num(36)), bin('*', bin('frac', num(24), num(3)), num(2))), num(5)); } },
+    { label: '6 · Utfordring', make: function () { return bin('+', bin('*', num(2), par(bin('-', pow(num(3), 2), num(4)))), pow(par(bin('frac', num(18), num(6))), 2)); } }
   ];
 
   var kRound = 0;
@@ -100,12 +101,10 @@
     return p;
   }
 
-  // Finn alle gyldige neste steg: inni innerste parenteser først, deretter høyeste prioritet i hvert scope
   function validPaths(root) {
     var out = {};
     function collectScope(node, path) {
       if (hasParen(node)) {
-        // Det finnes parenteser i dette scopet -> gå inn i dem
         walkParens(node, path);
         return;
       }
@@ -149,30 +148,30 @@
       res = sq(replaceAtPath(node.x, path, newVal, curPath + '.x'));
     } else if (node.t === 'paren') {
       var inner = replaceAtPath(node.x, path, newVal, curPath + '.x');
-      // Når parentesen bare inneholder ett tall, forsvinner parentesen
       res = inner.t === 'num' ? inner : par(inner);
     }
     return res;
   }
 
-  function fmtNum(v) { return v < 0 ? '−' + Math.abs(v) : String(v); }
+  function fmtNum(v, wrapNeg) {
+    var s = v < 0 ? '−' + Math.abs(v) : String(v);
+    return (wrapNeg && v < 0) ? '(' + s + ')' : s;
+  }
 
-  function nodeToHtml(n) {
-    if (n.t === 'num') return fmtNum(n.v);
-    if (n.t === 'paren') return '(' + nodeToHtml(n.x) + ')';
-    if (n.t === 'pow') return nodeToHtml(n.b) + '<sup>' + n.e + '</sup>';
-    if (n.t === 'sqrt') return '√<span class="rad">' + nodeToHtml(n.x) + '</span>';
+  function nodeToHtml(n, wrapNeg) {
+    if (n.t === 'num') return fmtNum(n.v, wrapNeg);
+    if (n.t === 'paren') return '(' + nodeToHtml(n.x, false) + ')';
+    if (n.t === 'pow') return nodeToHtml(n.b, true) + '<sup>' + n.e + '</sup>';
+    if (n.t === 'sqrt') return '√<span class="rad">' + nodeToHtml(n.x, false) + '</span>';
     if (n.t === 'bin') {
-      if (n.op === 'frac') return '<span class="frac"><span>' + nodeToHtml(n.l) + '</span><span>' + nodeToHtml(n.r) + '</span></span>';
-      return nodeToHtml(n.l) + ' ' + opSymbol(n.op) + ' ' + nodeToHtml(n.r);
+      if (n.op === 'frac') return '<span class="frac"><span>' + nodeToHtml(n.l, false) + '</span><span>' + nodeToHtml(n.r, false) + '</span></span>';
+      return nodeToHtml(n.l, false) + ' ' + opSymbol(n.op) + ' ' + nodeToHtml(n.r, true);
     }
     return '';
   }
 
   function explainWrong(node, root) {
-    if (hasParen(root) && !hasParen(node)) {
-      return 'Regn ut inni parentesen først!';
-    }
+    if (hasParen(root) && !hasParen(node)) return 'Regn ut inni parentesen først!';
     if (node.t === 'bin' && (node.op === '+' || node.op === '-')) {
       if (maxPrecIn(root) === 3) return 'Potens og kvadratrot går foran pluss og minus!';
       if (maxPrecIn(root) === 2) return 'Gange og dele går foran pluss og minus!';
@@ -185,38 +184,34 @@
     return 'Du må regne ut en annen del først – sjekk regnerekkefølgen!';
   }
 
-  function renderKnekkNode(n, path) {
+  function renderKnekkNode(n, path, wrapNeg) {
     var sel = kSelectedPath === path;
-    if (n.t === 'num') {
-      return '<span class="k-num">' + fmtNum(n.v) + '</span>';
-    }
-    if (n.t === 'paren') {
-      return '<span class="k-node k-paren">(' + renderKnekkNode(n.x, path + '.x') + ')</span>';
-    }
+    if (n.t === 'num') return '<span class="k-num">' + fmtNum(n.v, wrapNeg) + '</span>';
+    if (n.t === 'paren') return '<span class="k-node k-paren">(' + renderKnekkNode(n.x, path + '.x', false) + ')</span>';
     if (n.t === 'sqrt') {
       if (isReady(n)) {
-        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">√<span class="rad">' + fmtNum(n.x.v) + '</span></button>';
+        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">√<span class="rad">' + fmtNum(n.x.v, false) + '</span></button>';
       }
-      return '<span class="k-node">√<span class="rad">' + renderKnekkNode(n.x, path + '.x') + '</span></span>';
+      return '<span class="k-node">√<span class="rad">' + renderKnekkNode(n.x, path + '.x', false) + '</span></span>';
     }
     if (n.t === 'pow') {
       if (isReady(n)) {
-        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">' + fmtNum(n.b.v) + '<sup>' + n.e + '</sup></button>';
+        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">' + fmtNum(n.b.v, true) + '<sup>' + n.e + '</sup></button>';
       }
-      return '<span class="k-node">' + renderKnekkNode(n.b, path + '.b') + '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="Opphøyd i ' + n.e + '"><sup>' + n.e + '</sup></button></span>';
+      return '<span class="k-node">' + renderKnekkNode(n.b, path + '.b', true) + '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="Opphøyd i ' + n.e + '"><sup>' + n.e + '</sup></button></span>';
     }
     if (n.t === 'bin') {
       if (n.op === 'frac') {
         if (isReady(n)) {
-          return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '"><span class="frac"><span>' + fmtNum(n.l.v) + '</span><span>' + fmtNum(n.r.v) + '</span></span></button>';
+          return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '"><span class="frac"><span>' + fmtNum(n.l.v, false) + '</span><span>' + fmtNum(n.r.v, false) + '</span></span></button>';
         }
-        return '<span class="k-node"><span class="frac"><span>' + renderKnekkNode(n.l, path + '.l') + '</span><span>' + renderKnekkNode(n.r, path + '.r') + '</span></span></span>';
+        return '<span class="k-node"><span class="frac"><span>' + renderKnekkNode(n.l, path + '.l', false) + '</span><span>' + renderKnekkNode(n.r, path + '.r', false) + '</span></span></span>';
       }
       var cls = 'k-node' + (sel ? ' active-sub' : '');
       return '<span class="' + cls + '">' +
-        renderKnekkNode(n.l, path + '.l') +
+        renderKnekkNode(n.l, path + '.l', false) +
         '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">' + opSymbol(n.op) + '</button>' +
-        renderKnekkNode(n.r, path + '.r') +
+        renderKnekkNode(n.r, path + '.r', true) +
         '</span>';
     }
     return '';
@@ -244,11 +239,11 @@
     if (!exprEl) return;
 
     if (kTree.t === 'num') {
-      exprEl.innerHTML = '<span class="k-done-val">= ' + fmtNum(kTree.v) + '</span>';
+      exprEl.innerHTML = '<span class="k-done-val">= ' + fmtNum(kTree.v, false) + '</span>';
       askEl.hidden = true;
       nextBtn.hidden = kRound >= KNEKK_ROUNDS.length - 1;
     } else {
-      exprEl.innerHTML = renderKnekkNode(kTree, 'r');
+      exprEl.innerHTML = renderKnekkNode(kTree, 'r', false);
       nextBtn.hidden = true;
       Array.prototype.forEach.call(exprEl.querySelectorAll('[data-kpath]'), function (btn) {
         btn.addEventListener('click', function () { onKnekkClick(btn.getAttribute('data-kpath'), btn); });
@@ -287,7 +282,7 @@
     var askEl = $('knekk-ask');
     var lblEl = $('knekk-ask-label');
     var inpEl = $('knekk-input');
-    lblEl.innerHTML = nodeToHtml(node);
+    lblEl.innerHTML = nodeToHtml(node, false);
     inpEl.value = '';
     askEl.hidden = false;
     inpEl.focus();
@@ -307,7 +302,7 @@
       return;
     }
     kTree = replaceAtPath(kTree, kSelectedPath, expected);
-    kTrace.push(nodeToHtml(kTree));
+    kTrace.push(nodeToHtml(kTree, false));
     kSelectedPath = null;
     $('knekk-ask').hidden = true;
 
@@ -326,7 +321,7 @@
   function startKnekk(idx) {
     kRound = idx;
     kTree = KNEKK_ROUNDS[idx].make();
-    kTrace = [nodeToHtml(kTree)];
+    kTrace = [nodeToHtml(kTree, false)];
     kSelectedPath = null;
     if ($('knekk-ask')) $('knekk-ask').hidden = true;
     showKnekkFb('', '');
@@ -335,116 +330,346 @@
   }
 
   // =========================================================================
-  // LAB 2: AREAL- OG FLISELAB (ALGEBRA)
+  // HJELPERE FOR LINEÆRE ALGEBRAUTTRYKK (ax + c)
   // =========================================================================
-  var utSplit = false;
+  function fmtBx(b) { return b === 1 ? 'x' : (b === -1 ? '−x' : (b < 0 ? '−' + Math.abs(b) + 'x' : b + 'x')); }
+
+  function fmtLin(xCoeff, cVal) {
+    var parts = [];
+    if (xCoeff !== 0) parts.push(fmtBx(xCoeff));
+    if (cVal !== 0) {
+      if (!parts.length) parts.push(cVal < 0 ? '−' + Math.abs(cVal) : String(cVal));
+      else parts.push((cVal > 0 ? '+ ' : '− ') + Math.abs(cVal));
+    }
+    return parts.length ? parts.join(' ') : '0';
+  }
+
+  // Parser lineære uttrykk med x og konstanter i vilkårlig rekkefølge, f.eks. "3x + 12", "12 + 3x", "-2x + 3", "x - 3"
+  function parseLin(raw) {
+    var s = String(raw || '').toLowerCase().replace(/[−–]/g, '-').replace(/[·×*]/g, '').replace(/\s+/g, '');
+    if (!s || !/^[0-9x+\-]+$/.test(s)) return null;
+    if (/[+\-]{2,}|[+\-]$/.test(s)) return null;
+    var tokens = s.match(/[+\-]?[^+\-]+/g);
+    if (!tokens) return null;
+    var x = 0, c = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (tk.indexOf('x') !== -1) {
+        var m = /^([+\-]?)(\d*)x$/.exec(tk);
+        if (!m) return null;
+        var sign = m[1] === '-' ? -1 : 1;
+        var coef = m[2] === '' ? 1 : Number(m[2]);
+        x += sign * coef;
+      } else {
+        var n = Number(tk);
+        if (!isFinite(n)) return null;
+        c += n;
+      }
+    }
+    return { x: x, c: c };
+  }
+
+  // =========================================================================
+  // LAB 2 – MODUS A: AKTIV GANG UT PARENTESER (FYLL REKTANGELET)
+  // =========================================================================
   var UT_CHALLENGES = [
     { a: 3, b: 1, c: 4 },
-    { a: 2, b: 3, c: 5 },
     { a: 4, b: 2, c: 3 },
+    { a: 2, b: 3, c: 5 },
     { a: 5, b: 1, c: 2 }
   ];
-  var utChalIdx = 0;
+  var utIdx = 0;
+  var utState = 'empty'; // 'empty' | 'hint' | 'guess' | 'ok'
+  var utGuess = null;
 
-  function fmtBx(b) { return b === 1 ? 'x' : b + 'x'; }
+  function renderUtRounds() {
+    var box = $('ut-rounds');
+    if (!box) return;
+    box.innerHTML = UT_CHALLENGES.map(function (ch, idx) {
+      var done = isSolved('demo_areal_ut_' + idx);
+      var on = idx === utIdx;
+      return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-uround="' + idx + '">' +
+        ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ')' + (done ? ' ✓' : '') + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-uround]'), function (b) {
+      b.addEventListener('click', function () { loadUtChallenge(Number(b.getAttribute('data-uround'))); });
+    });
+  }
 
   function renderUt() {
-    var aEl = $('ut-a'), bEl = $('ut-b'), cEl = $('ut-c');
-    if (!aEl) return;
-    var a = Number(aEl.value), b = Number(bEl.value), c = Number(cEl.value);
-    $('ut-a-val').textContent = a;
-    $('ut-b-val').textContent = b;
-    $('ut-c-val').textContent = c;
+    var stage = $('ut-stage');
+    if (!stage) return;
+    var ch = UT_CHALLENGES[utIdx];
+    var totalX = ch.a * ch.b, totalC = ch.a * ch.c;
+    var filledX = 0, filledC = 0;
+    if (utState === 'ok') { filledX = totalX; filledC = totalC; }
+    else if (utState === 'hint') { filledX = ch.b; filledC = ch.c; }
+    else if (utState === 'guess' && utGuess) { filledX = Math.max(0, utGuess.x); filledC = Math.max(0, utGuess.c); }
 
-    var xRows = '', uRows = '';
-    for (var r = 0; r < a; r++) {
+    var xRows = '', uRows = '', xi = 0, ci = 0;
+    for (var r = 0; r < ch.a; r++) {
       var xr = '', ur = '';
-      for (var i = 0; i < b; i++) xr += '<span class="tile tile-x">x</span>';
-      for (var j = 0; j < c; j++) ur += '<span class="tile tile-1">1</span>';
+      for (var i = 0; i < ch.b; i++) {
+        xi++;
+        if (xi <= filledX) xr += '<span class="tile tile-x">x</span>';
+        else if (utState === 'guess') xr += '<span class="tile tile-x tile-missing">?</span>';
+        else xr += '<span class="tile tile-x tile-empty"></span>';
+      }
+      for (var j = 0; j < ch.c; j++) {
+        ci++;
+        if (ci <= filledC) ur += '<span class="tile tile-1">1</span>';
+        else if (utState === 'guess') ur += '<span class="tile tile-1 tile-missing">?</span>';
+        else ur += '<span class="tile tile-1 tile-empty"></span>';
+      }
       xRows += '<div class="areal-row">' + xr + '</div>';
       uRows += '<div class="areal-row">' + ur + '</div>';
     }
 
-    $('ut-stage').innerHTML =
+    var splitCls = (utState === 'ok' || utState === 'hint') ? ' split' : '';
+    var tagX = utState === 'ok' ? (ch.a + ' · ' + fmtBx(ch.b) + ' = ' + totalX + 'x') : (utState === 'hint' ? (ch.a + ' rader med ' + fmtBx(ch.b)) : '');
+    var tagC = utState === 'ok' ? (ch.a + ' · ' + ch.c + ' = ' + totalC) : (utState === 'hint' ? (ch.a + ' rader med ' + ch.c) : '');
+
+    stage.innerHTML =
       '<div class="areal-wrap">' +
-        '<div class="areal-dim-y" title="Høyde">' + a + '</div>' +
-        '<div class="areal-groups' + (utSplit ? ' split' : '') + '">' +
+        '<div class="areal-dim-y" title="Høyde">' + ch.a + '</div>' +
+        '<div class="areal-groups' + splitCls + '">' +
           '<div class="areal-group">' +
-            '<div class="areal-dim-x">' + fmtBx(b) + '</div>' +
+            '<div class="areal-dim-x">' + fmtBx(ch.b) + '</div>' +
             '<div class="areal-grid">' + xRows + '</div>' +
-            '<div class="areal-area-tag">' + a + ' · ' + fmtBx(b) + ' = ' + (a * b) + 'x</div>' +
+            '<div class="areal-area-tag">' + tagX + '</div>' +
           '</div>' +
           '<div class="areal-group">' +
-            '<div class="areal-dim-x">+ ' + c + '</div>' +
+            '<div class="areal-dim-x">+ ' + ch.c + '</div>' +
             '<div class="areal-grid">' + uRows + '</div>' +
-            '<div class="areal-area-tag">' + a + ' · ' + c + ' = ' + (a * c) + '</div>' +
+            '<div class="areal-area-tag">' + tagC + '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
-
-    var prod = a + '(' + fmtBx(b) + ' + ' + c + ')';
-    if (utSplit) {
-      $('ut-formula').innerHTML = prod + ' = <span class="hl-x">' + a + ' · ' + fmtBx(b) + '</span> + <span class="hl-1">' + a + ' · ' + c + '</span> = <span class="hl-x">' + (a * b) + 'x</span> + <span class="hl-1">' + (a * c) + '</span>';
-    } else {
-      $('ut-formula').innerHTML = 'Hele rektangelet: <strong>' + prod + '</strong> <span style="font-weight:500;font-size:.9em;color:var(--on-surface-variant)">(trykk «Klipp opp rektangelet» for å dele arealet)</span>';
-    }
-
-    var splitBtn = $('ut-split-btn');
-    splitBtn.setAttribute('aria-pressed', utSplit ? 'true' : 'false');
-    splitBtn.textContent = utSplit ? 'Sett sammen igjen' : 'Klipp opp rektangelet';
   }
 
   function loadUtChallenge(idx) {
-    utChalIdx = idx % UT_CHALLENGES.length;
-    var ch = UT_CHALLENGES[utChalIdx];
-    $('ut-a').value = ch.a;
-    $('ut-b').value = ch.b;
-    $('ut-c').value = ch.c;
-    utSplit = false;
-    renderUt();
-    var done = isSolved('demo_areal_ut_' + utChalIdx);
-    $('ut-chal-q').textContent = 'Gang ut: ' + ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') =';
+    utIdx = idx % UT_CHALLENGES.length;
+    var ch = UT_CHALLENGES[utIdx];
+    utGuess = null;
+    utState = isSolved('demo_areal_ut_' + utIdx) ? 'ok' : 'empty';
+    $('ut-chal-q').textContent = ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') =';
     $('ut-chal-inp').value = '';
     var fb = $('ut-chal-fb');
-    if (done) {
+    if (utState === 'ok') {
       fb.className = 'feedback-box show ok';
-      fb.textContent = 'Du har allerede løst denne utfordringen.';
+      fb.textContent = 'Løst! ' + ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') = ' + (ch.a * ch.b) + 'x + ' + (ch.a * ch.c) + '.';
     } else {
       fb.className = 'feedback-box';
       fb.textContent = '';
     }
-  }
-
-  function normAlg(s) {
-    return String(s || '').toLowerCase().replace(/[−–]/g, '-').replace(/[·×*]/g, '').replace(/\s+/g, '');
+    renderUtRounds();
+    renderUt();
   }
 
   function checkUtChallenge(e) {
     e.preventDefault();
-    var ch = UT_CHALLENGES[utChalIdx];
-    var got = normAlg($('ut-chal-inp').value);
+    var ch = UT_CHALLENGES[utIdx];
     var ab = ch.a * ch.b, ac = ch.a * ch.c;
-    var ok1 = ab + 'x+' + ac;
-    var ok2 = ac + '+' + ab + 'x';
+    var parsed = parseLin($('ut-chal-inp').value);
     var fb = $('ut-chal-fb');
-    if (got === ok1 || got === ok2) {
-      var id = 'demo_areal_ut_' + utChalIdx;
+    if (!parsed) {
+      fb.className = 'feedback-box show err';
+      fb.textContent = 'Skriv et uttrykk som f.eks. ' + ab + 'x + ' + ac + '.';
+      return;
+    }
+    if (parsed.x === ab && parsed.c === ac) {
+      var id = 'demo_areal_ut_' + utIdx;
       var first = !isSolved(id);
       if (typeof awardTask === 'function') awardTask(id, 15);
-      utSplit = true;
+      utState = 'ok';
+      renderUtRounds();
       renderUt();
       fb.className = 'feedback-box show ok';
-      fb.textContent = 'Riktig! ' + ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') = ' + ab + 'x + ' + ac + '.' + (first ? ' +15 XP' : '');
-    } else if (got === ab + 'x+' + ch.c) {
-      fb.className = 'feedback-box show err';
-      fb.textContent = 'Nesten! Husk å gange ' + ch.a + ' med ' + ch.c + ' også – klikk «Klipp opp rektangelet» for å se hvorfor.';
+      fb.textContent = 'Fullt rektangel! ' + ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') = ' + ab + 'x + ' + ac + '.' + (first ? ' +15 XP' : '');
+      return;
+    }
+    utGuess = parsed;
+    utState = 'guess';
+    renderUt();
+    fb.className = 'feedback-box show err';
+    if (parsed.x === ab && parsed.c === ch.c) {
+      fb.textContent = 'Se på de røde rutene! Du glemte å gange ' + ch.a + ' med ' + ch.c + ' – det mangler ' + (ch.a - 1) + ' rader (' + (ac - ch.c) + ' ener-ruter)!';
+    } else if (parsed.c === ac && parsed.x === ch.b) {
+      fb.textContent = 'Se på de røde rutene! Du glemte å gange ' + ch.a + ' med ' + fmtBx(ch.b) + ' – det mangler ' + (ab - ch.b) + ' x-fliser!';
+    } else if (parsed.x > ab || parsed.c > ac) {
+      fb.textContent = 'Det ble for mange fliser! Sjekk hvor mange x-er og enere som får plass i ' + ch.a + ' rader.';
     } else {
-      fb.className = 'feedback-box show err';
-      fb.textContent = 'Ikke helt. Tell hvor mange x-fliser og 1-fliser det blir til sammen.';
+      fb.textContent = 'Rektangelet er ikke fullt ennå – se på de røde rutene som mangler og prøv igjen!';
     }
   }
 
-  // ---- Modus B: Faktoriser ----
+  // =========================================================================
+  // LAB 2 – MODUS B: MINUS FORAN PARENTES (FLIS-SNUING OG NULLPAR)
+  // =========================================================================
+  var MIN_ROUNDS = [
+    { expr: '−(2x − 3)', outX: 0, outC: 0, inX: 2, inC: -3 },
+    { expr: '5x − (2x + 3)', outX: 5, outC: 0, inX: 2, inC: 3 },
+    { expr: '4x + 2 − (x − 3)', outX: 4, outC: 2, inX: 1, inC: -3 },
+    { expr: '3x − 2 − (2x − 4)', outX: 3, outC: -2, inX: 2, inC: -4 }
+  ];
+  var minIdx = 0;
+  var minStep = 0; // 0 = før snuing, 1 = snudd (evt. med nullpar), 2 = nullpar fjernet
+  var minJustFlipped = false;
+
+  function tileHtml(kind, extraCls) {
+    var cls = extraCls ? ' ' + extraCls : '';
+    if (kind === 'px') return '<span class="tile tile-x' + cls + '">+x</span>';
+    if (kind === 'nx') return '<span class="tile tile-neg-x' + cls + '">−x</span>';
+    if (kind === 'p1') return '<span class="tile tile-1' + cls + '">+1</span>';
+    return '<span class="tile tile-neg-1' + cls + '">−1</span>';
+  }
+
+  function makeTiles(xCount, cCount, extraCls) {
+    var html = '';
+    var i;
+    for (i = 0; i < Math.abs(xCount); i++) html += tileHtml(xCount > 0 ? 'px' : 'nx', extraCls);
+    for (i = 0; i < Math.abs(cCount); i++) html += tileHtml(cCount > 0 ? 'p1' : 'n1', extraCls);
+    return html;
+  }
+
+  function nullPairsCount(r) {
+    var fx = -r.inX, fc = -r.inC;
+    var px = (r.outX * fx < 0) ? Math.min(Math.abs(r.outX), Math.abs(fx)) : 0;
+    var pc = (r.outC * fc < 0) ? Math.min(Math.abs(r.outC), Math.abs(fc)) : 0;
+    return { x: px, c: pc, total: px + pc };
+  }
+
+  function renderMinRounds() {
+    var box = $('min-rounds');
+    if (!box) return;
+    box.innerHTML = MIN_ROUNDS.map(function (r, idx) {
+      var done = isSolved('demo_areal_min_' + idx);
+      var on = idx === minIdx;
+      return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-mround="' + idx + '">' +
+        r.expr + (done ? ' ✓' : '') + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-mround]'), function (b) {
+      b.addEventListener('click', function () { loadMinRound(Number(b.getAttribute('data-mround'))); });
+    });
+  }
+
+  function renderMin() {
+    var stage = $('min-stage');
+    if (!stage) return;
+    var r = MIN_ROUNDS[minIdx];
+    var np = nullPairsCount(r);
+    var resX = r.outX - r.inX;
+    var resC = r.outC - r.inC;
+
+    $('min-expr-title').textContent = r.expr;
+    $('min-chal-q').textContent = r.expr + ' =';
+    $('min-flip-btn').hidden = minStep > 0;
+    $('min-cancel-btn').hidden = !(minStep === 1 && np.total > 0);
+
+    if (minStep === 0) {
+      var leftBox = (r.outX !== 0 || r.outC !== 0)
+        ? '<div class="min-group" aria-label="Utenfor parentesen">' + makeTiles(r.outX, r.outC) + '</div>'
+        : '';
+      stage.innerHTML =
+        '<div class="min-board">' +
+          leftBox +
+          '<div class="min-paren-wrap">' +
+            '<button type="button" class="min-sign" id="min-sign-btn" title="Klikk for å snu fortegnene i parentesen" aria-label="Minus foran parentesen – snu fortegn">−</button>' +
+            '<div class="min-paren-box" aria-label="Inni parentesen">' + makeTiles(r.inX, r.inC) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="min-status-line">Klikk på den røde <strong>−</strong>-knappen for å løse opp parentesen og snu fortegnene!</div>';
+      var signBtn = $('min-sign-btn');
+      if (signBtn) signBtn.addEventListener('click', doMinFlip);
+    } else if (minStep === 1) {
+      var fx = -r.inX, fc = -r.inC;
+      var flipCls = minJustFlipped ? 'flipped' : '';
+      var tiles = '';
+      // Bygg alle fliser og marker nullpar med grønn ring
+      var outXPos = r.outX > 0, outCPos = r.outC > 0;
+      var i;
+      for (i = 0; i < Math.abs(r.outX); i++) tiles += tileHtml(outXPos ? 'px' : 'nx', i < np.x ? 'pair-hl' : '');
+      for (i = 0; i < Math.abs(fx); i++) tiles += tileHtml(fx > 0 ? 'px' : 'nx', (i < np.x ? 'pair-hl ' : '') + flipCls);
+      for (i = 0; i < Math.abs(r.outC); i++) tiles += tileHtml(outCPos ? 'p1' : 'n1', i < np.c ? 'pair-hl' : '');
+      for (i = 0; i < Math.abs(fc); i++) tiles += tileHtml(fc > 0 ? 'p1' : 'n1', (i < np.c ? 'pair-hl ' : '') + flipCls);
+
+      var note = np.total > 0
+        ? '<div class="min-null-note">Fant ' + np.total + ' nullpar (+ og − med grønn ramme). Klikk «Fjern nullpar»!</div>'
+        : '<div class="min-status-line">Alle fortegn i parentesen er snudd! Tell flisene og skriv svaret under.</div>';
+
+      stage.innerHTML =
+        '<div class="min-board"><div class="min-group">' + tiles + '</div></div>' + note;
+      minJustFlipped = false;
+    } else {
+      stage.innerHTML =
+        '<div class="min-board"><div class="min-group">' + makeTiles(resX, resC) + '</div></div>' +
+        '<div class="min-null-note">Nullparene er borte! Nå ser du svaret rett på flisene – skriv det under.</div>';
+    }
+  }
+
+  function doMinFlip() {
+    if (minStep !== 0) return;
+    minStep = 1;
+    minJustFlipped = true;
+    renderMin();
+  }
+
+  function doMinCancel() {
+    if (minStep !== 1) return;
+    minStep = 2;
+    renderMin();
+  }
+
+  function loadMinRound(idx) {
+    minIdx = idx % MIN_ROUNDS.length;
+    minStep = 0;
+    minJustFlipped = false;
+    $('min-chal-inp').value = '';
+    var fb = $('min-chal-fb');
+    var r = MIN_ROUNDS[minIdx];
+    if (isSolved('demo_areal_min_' + minIdx)) {
+      fb.className = 'feedback-box show ok';
+      fb.textContent = 'Løst! ' + r.expr + ' = ' + fmtLin(r.outX - r.inX, r.outC - r.inC) + '.';
+    } else {
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+    }
+    renderMinRounds();
+    renderMin();
+  }
+
+  function checkMinChallenge(e) {
+    e.preventDefault();
+    var r = MIN_ROUNDS[minIdx];
+    var wantX = r.outX - r.inX, wantC = r.outC - r.inC;
+    var parsed = parseLin($('min-chal-inp').value);
+    var fb = $('min-chal-fb');
+    if (!parsed) {
+      fb.className = 'feedback-box show err';
+      fb.textContent = 'Skriv et uttrykk som f.eks. 3x − 3.';
+      return;
+    }
+    if (parsed.x === wantX && parsed.c === wantC) {
+      var id = 'demo_areal_min_' + minIdx;
+      var first = !isSolved(id);
+      if (typeof awardTask === 'function') awardTask(id, 15);
+      minStep = nullPairsCount(r).total > 0 ? 2 : 1;
+      renderMinRounds();
+      renderMin();
+      fb.className = 'feedback-box show ok';
+      fb.textContent = 'Riktig! ' + r.expr + ' = ' + fmtLin(wantX, wantC) + '.' + (first ? ' +15 XP' : '');
+    } else if (parsed.x === wantX && parsed.c === r.outC + r.inC) {
+      fb.className = 'feedback-box show err';
+      fb.textContent = 'Nesten! Husk at minustegnet foran parentesen snur fortegnet på det siste leddet også!';
+    } else {
+      fb.className = 'feedback-box show err';
+      fb.textContent = 'Ikke helt. Bruk «Snu fortegn» og «Fjern nullpar» for å se hvilke fliser som blir igjen.';
+    }
+  }
+
+  // =========================================================================
+  // LAB 2 – MODUS C: FAKTORISER
+  // =========================================================================
   var FAK_ROUNDS = [
     { bx: 6, c: 9 },
     { bx: 4, c: 8 },
@@ -555,22 +780,31 @@
           b.className = 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft');
         });
         $('areal-mode-ut').hidden = m !== 'ut';
+        $('areal-mode-min').hidden = m !== 'min';
         $('areal-mode-fak').hidden = m !== 'fak';
-        if (m === 'ut') renderUt(); else { renderFakRounds(); renderFak(); }
+        if (m === 'ut') renderUt();
+        else if (m === 'min') renderMin();
+        else { renderFakRounds(); renderFak(); }
       });
     });
 
-    ['ut-a', 'ut-b', 'ut-c'].forEach(function (id) {
-      $(id).addEventListener('input', renderUt);
-    });
-    $('ut-split-btn').addEventListener('click', function () { utSplit = !utSplit; renderUt(); });
     $('ut-chal-form').addEventListener('submit', checkUtChallenge);
-    $('ut-chal-next').addEventListener('click', function () { loadUtChallenge(utChalIdx + 1); });
+    $('ut-hint-btn').addEventListener('click', function () {
+      if (utState === 'ok') return;
+      utState = utState === 'hint' ? 'empty' : 'hint';
+      renderUt();
+    });
+
+    $('min-flip-btn').addEventListener('click', doMinFlip);
+    $('min-cancel-btn').addEventListener('click', doMinCancel);
+    $('min-reset-btn').addEventListener('click', function () { minStep = 0; renderMin(); });
+    $('min-chal-form').addEventListener('submit', checkMinChallenge);
 
     $('fak-minus').addEventListener('click', function () { if (fakRows > 1) { fakRows--; renderFak(); } });
     $('fak-plus').addEventListener('click', function () { if (fakRows < 6) { fakRows++; renderFak(); } });
 
     loadUtChallenge(0);
+    loadMinRound(0);
     renderFakRounds();
     renderFak();
   }
@@ -586,13 +820,16 @@
 
     function syncProgress() {
       renderKnekkRounds();
+      renderUtRounds();
+      renderMinRounds();
       renderFakRounds();
     }
     window.matte.hooks.render.push(syncProgress);
     window.matte.hooks.reset.push(function () {
       syncProgress();
       startKnekk(kRound);
-      loadUtChallenge(utChalIdx);
+      loadUtChallenge(utIdx);
+      loadMinRound(minIdx);
       fakRows = 1;
       renderFak();
     });
