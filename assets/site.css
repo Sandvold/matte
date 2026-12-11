@@ -1125,3 +1125,14 @@
       .tree-map.corners .tn.center b { font-size: max(11px, 1.6cqw); }
       .tree-map.corners .tn.center small { font-size: max(9px, 1.2cqw); }
     }
+
+    /* Introkort på forsiden */
+    .intro { margin-bottom: var(--space-lg); }
+    .intro-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+    .intro-chips li { padding: .45rem 1rem; border-radius: 999px; font-weight: 800; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; background: #cdeee5; color: #0b4a3d; }
+    .intro-chips li:nth-child(2) { background: #fbe3dc; color: #a2402a; }
+    .intro-chips li:nth-child(3) { background: #e4e6fb; color: #36409e; }
+    .intro-chips li:nth-child(4) { background: #dcf7e6; color: #1f6a3a; }
+    .intro-chips li:nth-child(5) { background: #cdeee5; color: #0b4a3d; }
+    .intro p { margin: 0; }
+    .intro .page-h { margin: 0 0 var(--space-sm) 0; }
