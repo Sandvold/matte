@@ -1,4 +1,4 @@
-# Matteportalen (matte.sandvold.as)
+# Matteportalen (sandvold.github.io/matte)
 
 Statisk nettsted på GitHub Pages, bygget på samme mal som naturfag.sandvold.as.
 

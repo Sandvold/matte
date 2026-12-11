@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(ROOT, 'src', 'pages.json'), encoding='utf8'))
+BASE = cfg.get('base', '')
 errors, warns = [], []
 
 
@@ -23,6 +24,7 @@ def warn(m): warns.append(m)
 
 def file_for(url_path):
     p = urllib.parse.unquote(url_path.split('#')[0].split('?')[0])
+    if BASE and p.startswith(BASE + '/'): p = p[len(BASE):]
     cand = os.path.join(ROOT, p.lstrip('/'))
     if p.endswith('/'): cand = os.path.join(cand, 'index.html')
     return cand if os.path.isfile(cand) else None
@@ -57,7 +59,7 @@ def static():
     if r.returncode: err('build --check: ' + r.stdout.strip())
     parsed, titles, descs = {}, {}, {}
     for pg in cfg['pages']:
-        f = file_for(pg['path'] if pg['path'].endswith('/') else pg['path'])
+        f = file_for(pg['path'])
         if not f: err(f'Mangler fil for {pg["path"]}'); continue
         d = parse(f); parsed[pg['path']] = d
         if d.h1 != 1: err(f'{pg["path"]}: {d.h1} stk h1 (skal være 1)')
@@ -68,7 +70,7 @@ def static():
         if len(d.ids) != len(set(d.ids)): err(f'{pg["path"]}: dobbelte id-er: ' + ', '.join(sorted({i for i in d.ids if d.ids.count(i) > 1})))
         titles.setdefault(d.title, []).append(pg['path']); descs.setdefault(d.meta.get('description'), []).append(pg['path'])
         txt = open(f, encoding='utf8').read()
-        if 'sandvold.github.io/matte' in txt: err(f'{pg["path"]}: gammel github.io-lenke')
+        if not BASE and 'sandvold.github.io/matte' in txt: err(f'{pg["path"]}: gammel github.io-lenke')
         if re.search(r'(src|href)="(assets)/', txt): err(f'{pg["path"]}: relativ ressursbane (bruk /assets/…)')
     for k, v in list(titles.items()) + list(descs.items()):
         if len(v) > 1: err('Samme tittel/beskrivelse på: ' + ', '.join(v))
@@ -100,11 +102,15 @@ def browser(shots):
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
+        def translate_path(self, path):
+            if BASE and path.startswith(BASE):
+                path = path[len(BASE):] or '/'
+            return super().translate_path(path)
     class S(socketserver.TCPServer):
         def handle_error(self, *a): pass
     srv = S(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    base = f'http://127.0.0.1:{port}'
+    base = f'http://127.0.0.1:{port}{BASE}'
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for w in (1280, 390):

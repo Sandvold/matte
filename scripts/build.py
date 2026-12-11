@@ -7,7 +7,7 @@
 Ikke rediger index.html, 8-trinn/index.html osv. for hånd: de overskrives.
 Rediger i src/ (pages.json, layout.html, header/footer, pages/*.html) eller assets/.
 """
-import hashlib, html, json, os, sys, datetime
+import hashlib, html, json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -174,6 +174,9 @@ def build():
         out = layout
         for k, v in repl.items():
             out = out.replace('{{' + k + '}}', v)
+        base = cfg.get('base', '')
+        if base:  # prosjektside på github.io/<repo>/: alle rot-stier får prefiks
+            out = re.sub(r'(href|src)="/(?!/)', lambda mo: f'{mo.group(1)}="{base}/', out)
         assert '{{' not in out.replace('{{sitenav}}', ''), f'Ubrukt plassholder i {page["path"]}'
         files[out_file(page['path'])] = out
     today = datetime.date.today().isoformat()

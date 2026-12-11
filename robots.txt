@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matte.sandvold.as/sitemap.xml
+Sitemap: https://sandvold.github.io/matte/sitemap.xml
