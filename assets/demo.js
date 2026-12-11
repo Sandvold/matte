@@ -37,14 +37,41 @@
   function sq(x) { return { t: 'sqrt', x: x }; }
   function par(x) { return { t: 'paren', x: x }; }
 
+  // Tilfeldige tall hver gang, men alltid hele tall, delinger som går opp og rota av kvadrattall.
+  function ri(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+
   var KNEKK_ROUNDS = [
-    { label: '1 · Lett', make: function () { return bin('+', num(3), bin('*', num(4), num(5))); } },
-    { label: '2 · Parentes', make: function () { return bin('+', bin('*', num(2), par(bin('-', num(7), num(3)))), num(5)); } },
-    { label: '3 · Negative tall', make: function () { return bin('+', bin('*', num(4), par(bin('-', num(2), num(5)))), num(15)); } },
-    { label: '4 · Potens', make: function () { return bin('+', num(3), bin('*', num(2), pow(par(bin('-', num(5), num(2))), 2))); } },
-    { label: '5 · Rot og brøk', make: function () { return bin('-', bin('+', sq(num(36)), bin('*', bin('frac', num(24), num(3)), num(2))), num(5)); } },
-    { label: '6 · Utfordring', make: function () { return bin('+', bin('*', num(2), par(bin('-', pow(num(3), 2), num(4)))), pow(par(bin('frac', num(18), num(6))), 2)); } }
+    { label: '1 · Lett', make: function () {
+      // a + b · c
+      return bin('+', num(ri(2, 9)), bin('*', num(ri(2, 9)), num(ri(2, 9))));
+    } },
+    { label: '2 · Parentes', make: function () {
+      // a · (b − c) + d
+      var b = ri(5, 9), c = ri(2, b - 2);
+      return bin('+', bin('*', num(ri(2, 6)), par(bin('-', num(b), num(c)))), num(ri(2, 9)));
+    } },
+    { label: '3 · Negative tall', make: function () {
+      // a · (b − c) + d med b < c, slik at parentesen blir negativ. Svaret er positivt.
+      var a = ri(2, 5), b = ri(1, 4), c = b + ri(2, 5);
+      return bin('+', bin('*', num(a), par(bin('-', num(b), num(c)))), num(a * (c - b) + ri(1, 9)));
+    } },
+    { label: '4 · Potens', make: function () {
+      // a + b · (c − d)²
+      var d = ri(1, 4), k = ri(2, 3);
+      return bin('+', num(ri(2, 9)), bin('*', num(ri(2, 4)), pow(par(bin('-', num(d + k), num(d))), 2)));
+    } },
+    { label: '5 · Rot og brøk', make: function () {
+      // (√r + (m·q / m) · k) − d
+      var r = ri(4, 9), m = ri(2, 6), q = ri(2, 6), k = ri(2, 4), tot = r + q * k;
+      return bin('-', bin('+', sq(num(r * r)), bin('*', bin('frac', num(m * q), num(m)), num(k))), num(ri(2, Math.min(9, tot - 1))));
+    } },
+    { label: '6 · Utfordring', make: function () {
+      // a · (b² − c) + (m·q / m)²
+      var b = ri(2, 4), m = ri(2, 6), q = ri(2, 4);
+      return bin('+', bin('*', num(ri(2, 4)), par(bin('-', pow(num(b), 2), num(ri(1, b * b - 1))))), pow(par(bin('frac', num(m * q), num(m))), 2));
+    } }
   ];
+  var kOrig = {};
 
   var kRound = 0;
   var kTree = null;
@@ -318,9 +345,11 @@
     renderKnekk();
   }
 
-  function startKnekk(idx) {
+  // again = true: samme uttrykk på nytt. Ellers trekkes nye tall.
+  function startKnekk(idx, again) {
     kRound = idx;
-    kTree = KNEKK_ROUNDS[idx].make();
+    if (!again || !kOrig[idx]) kOrig[idx] = JSON.stringify(KNEKK_ROUNDS[idx].make());
+    kTree = JSON.parse(kOrig[idx]);
     kTrace = [nodeToHtml(kTree, false)];
     kSelectedPath = null;
     if ($('knekk-ask')) $('knekk-ask').hidden = true;
@@ -578,7 +607,7 @@
             '<div class="min-paren-box" aria-label="Inni parentesen">' + makeTiles(r.inX, r.inC) + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="min-status-line">Klikk på den røde <strong>−</strong>-knappen for å løse opp parentesen og snu fortegnene!</div>';
+        '<div class="min-status-line">Klikk på den røde minusknappen (<strong>−</strong>) for å løse opp parentesen og snu fortegnene!</div>';
       var signBtn = $('min-sign-btn');
       if (signBtn) signBtn.addEventListener('click', doMinFlip);
     } else if (minStep === 1) {
@@ -813,7 +842,7 @@
     initTabs();
     $('knekk-ask').addEventListener('submit', submitKnekkStep);
     $('knekk-cancel').addEventListener('click', function () { kSelectedPath = null; $('knekk-ask').hidden = true; renderKnekk(); });
-    $('knekk-restart').addEventListener('click', function () { startKnekk(kRound); });
+    $('knekk-restart').addEventListener('click', function () { startKnekk(kRound, true); });
     $('knekk-next').addEventListener('click', function () { if (kRound < KNEKK_ROUNDS.length - 1) startKnekk(kRound + 1); });
     startKnekk(0);
     initAreal();
