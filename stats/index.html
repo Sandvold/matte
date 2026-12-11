@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistikk · Matteportalen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f8f7;
+    --surface: #ffffff;
+    --soft: #ebf3f1;
+    --soft2: #dfece9;
+    --ink: #13262b;
+    --ink2: #4b656c;
+    --line: #d4e3e0;
+    --primary: #0b7a6c;
+    --primary-soft: #e2f5f1;
+    --secondary: #6d48a3;
+    --secondary-soft: #f0e9fa;
+    --sky: #0077a8;
+    --sky-soft: #e3f3fa;
+    --ok: #157336;
+    --ok-soft: #dcfce7;
+    --warn: #9a5b00;
+    --warn-soft: #fef3c7;
+    --radius: 20px;
+    --shadow: 0 6px 24px rgb(19 38 43 / .06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    padding: 24px max(16px, env(safe-area-inset-left)) 48px;
+  }
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    gap: 22px;
+  }
+  .shell * { min-width: 0; }
+  .topbar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand { display: grid; gap: 4px; }
+  .kicker {
+    margin: 0;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink2);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -.015em;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn, button {
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 9px 16px;
+    min-height: 40px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color .15s, border-color .15s, transform .12s;
+  }
+  .btn:hover, button:hover { background: var(--soft); border-color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #096458; border-color: #096458; color: #fff; }
+  button[aria-pressed="true"] {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+  button:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    display: grid;
+    gap: 16px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .pill.sky { background: var(--sky-soft); color: var(--sky); }
+  .pill.sec { background: var(--secondary-soft); color: var(--secondary); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .kpi.accent { background: var(--primary-soft); }
+  .kpi.sky { background: var(--sky-soft); }
+  .kpi.sec { background: var(--secondary-soft); }
+  .kpi-label {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--ink2);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .kpi-num {
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: .82rem;
+    color: var(--ink2);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 820px) {
+    .two-col { grid-template-columns: 1fr; }
+    .topbar, .card { padding: 18px; }
+  }
+
+  /* Bar list for per-page visits */
+  .bar-list { display: grid; gap: 12px; }
+  .bar-row { display: grid; gap: 5px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: .92rem;
+  }
+  .bar-meta a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .bar-meta a:hover { color: var(--primary); text-decoration: underline; }
+  .bar-path { color: var(--ink2); font-size: .82rem; font-weight: 500; margin-left: 6px; }
+  .bar-val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .bar-pct { color: var(--ink2); font-weight: 600; font-size: .82rem; margin-left: 6px; }
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--soft2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    width: 0;
+    transition: width .45s ease;
+  }
+
+  /* Daily chart */
+  .chart-wrap {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: .85rem;
+    color: var(--ink2);
+  }
+  .legend { display: flex; gap: 14px; align-items: center; font-weight: 700; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  .chart-svg { width: 100%; height: 180px; display: block; overflow: visible; }
+  .empty-state {
+    background: var(--soft);
+    border: 1.5px dashed var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    color: var(--ink2);
+    font-size: .92rem;
+  }
+  .empty-state strong { color: var(--ink); }
+
+  /* Tables */
+  .tw { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+  th {
+    text-align: left;
+    color: var(--ink2);
+    font-weight: 700;
+    font-size: .76rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-bottom: 1.5px solid var(--line);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--soft2);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .pos {
+    display: inline-block;
+    min-width: 3.1em;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: .82rem;
+    background: var(--soft2);
+    color: var(--ink);
+  }
+  .pos.top3 { background: var(--ok-soft); color: var(--ok); }
+  .pos.top10 { background: var(--sky-soft); color: var(--sky); }
+  .pos.low { background: var(--warn-soft); color: var(--warn); }
+
+  .tips-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 8px;
+    color: var(--ink2);
+    font-size: .92rem;
+  }
+  .tips-list strong { color: var(--ink); }
+  .note { margin: 0; font-size: .86rem; color: var(--ink2); }
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <p class="kicker">Intern oversikt · Ikke søkbar</p>
+      <h1>Statistikk for Matteportalen</h1>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/">← Til forsiden</a>
+      <button type="button" id="skip" aria-pressed="false">Ikke tell mine besøk</button>
+      <a class="btn btn-primary" href="https://sandvold.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a>
+      <a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console ↗</a>
+    </div>
+  </header>
+
+  <!-- 1. Besøkstall (GoatCounter, sanntid) -->
+  <section class="card" aria-labelledby="gc-title">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Sanntid · GoatCounter</p>
+        <h2 id="gc-title">Sidevisninger og aktivitet</h2>
+      </div>
+      <span class="pill" id="gc-status">Henter tall…</span>
+    </div>
+
+    <div class="kpi-grid" aria-live="polite">
+      <div class="kpi accent">
+        <span class="kpi-label">Totalt</span>
+        <span class="kpi-num" id="gc-total">···</span>
+        <span class="kpi-sub">Alle sidevisninger totalt</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">I dag</span>
+        <span class="kpi-num" id="gc-today">···</span>
+        <span class="kpi-sub" id="gc-today-date">Dagens visninger</span>
+      </div>
+      <div class="kpi sky">
+        <span class="kpi-label">Siste 7 dager</span>
+        <span class="kpi-num" id="gc-7d">···</span>
+        <span class="kpi-sub" id="gc-7d-avg">Snitt per dag: ···</span>
+      </div>
+      <div class="kpi sec">
+        <span class="kpi-label">Siste 30 dager</span>
+        <span class="kpi-num" id="gc-30d">···</span>
+        <span class="kpi-sub" id="gc-30d-avg">Snitt per dag: ···</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="card-head" style="margin-bottom: 12px;">
+        <h3>Besøk per side (siste 30 dager)</h3>
+        <span class="note">Viser hvilke trinn og moduler elevene bruker mest</span>
+      </div>
+      <div class="bar-list" id="page-bars"></div>
+    </div>
+  </section>
+
+  <!-- 2. Google Search Console -->
+  <section class="card" aria-labelledby="gsc-title">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Søkesynlighet · Google Search Console</p>
+        <h2 id="gsc-title">Google-søk siste 28 dager</h2>
+      </div>
+      <span class="pill sky" id="gsc-updated">Laster søkedata…</span>
+    </div>
+
+    <div class="kpi-grid" id="gsc-kpis">
+      <div class="kpi accent">
+        <span class="kpi-label">Klikk fra Google</span>
+        <span class="kpi-num" id="gsc-clicks">–</span>
+        <span class="kpi-sub">Elever/lærere som klikket inn</span>
+      </div>
+      <div class="kpi sky">
+        <span class="kpi-label">Visninger i søk</span>
+        <span class="kpi-num" id="gsc-impr">–</span>
+        <span class="kpi-sub">Ganger siden dukket opp i Google</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Klikkrate (CTR)</span>
+        <span class="kpi-num" id="gsc-ctr">–</span>
+        <span class="kpi-sub">Andel visninger som ga klikk</span>
+      </div>
+      <div class="kpi sec">
+        <span class="kpi-label">Snittposisjon</span>
+        <span class="kpi-num" id="gsc-pos">–</span>
+        <span class="kpi-sub">1–10 = førstesiden i Google</span>
+      </div>
+    </div>
+
+    <!-- Daglig utvikling -->
+    <div class="chart-wrap" id="chart-box">
+      <div class="chart-head">
+        <strong>Utvikling dag for dag</strong>
+        <div class="legend">
+          <span><i class="dot" style="background: var(--sky);"></i>Visninger</span>
+          <span><i class="dot" style="background: var(--primary);"></i>Klikk</span>
+        </div>
+      </div>
+      <div id="daily-chart"></div>
+    </div>
+
+    <!-- Søkeord og Sider -->
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom: 10px;">Topp søkeord</h3>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr><th>Søkeord</th><th class="n">Klikk</th><th class="n">Visn.</th><th class="n">CTR</th><th class="n">Pos.</th></tr>
+            </thead>
+            <tbody id="qrows"><tr><td colspan="5" class="note">Laster…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 10px;">Sider i Google-søk</h3>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr><th>Side</th><th class="n">Klikk</th><th class="n">Visn.</th><th class="n">CTR</th><th class="n">Pos.</th></tr>
+            </thead>
+            <tbody id="prows"><tr><td colspan="5" class="note">Laster…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Automatiske SEO-innsikter -->
+    <div class="empty-state" id="seo-insights">
+      <strong>SEO-innsikt:</strong> Laster analyse…
+    </div>
+
+    <p class="note" id="gsc-note"></p>
+  </section>
+
+  <!-- 3. Portalstatus & personvern -->
+  <section class="card" aria-labelledby="info-title">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Oversikt og personvern</p>
+        <h2 id="info-title">Om tallene og sporing</h2>
+      </div>
+      <a class="btn" href="/sitemap.xml" target="_blank" rel="noopener">Åpne sitemap.xml ↗</a>
+    </div>
+    <ul class="tips-list">
+      <li><strong>Personvern:</strong> GoatCounter bruker ingen informasjonskapsler og lagrer ingen personopplysninger. Denne siden telles ikke selv og har <code>noindex, nofollow</code>.</li>
+      <li><strong>Forsinkelse i Google-tall:</strong> Google Search Console rapporterer normalt med 2–3 dagers forsinkelse. Dataene i <code>stats/gsc.json</code> oppdateres automatisk via GitHub Actions.</li>
+      <li><strong>Dine egne besøk:</strong> <span id="skipnote">Laster status…</span></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var BASE = "https://sandvold.goatcounter.com/counter/";
+  var PAGES = [
+    { path: "/", label: "Forsiden" },
+    { path: "/8-trinn/", label: "8. trinn (oversikt)" },
+    { path: "/8-trinn/kjemi/", label: "8. trinn · Grunnleggende kjemi" },
+    { path: "/9-trinn/", label: "9. trinn (oversikt)" },
+    { path: "/10-trinn/", label: "10. trinn (oversikt)" }
+  ];
+
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009"); }
+  function fmtDec(n, d) { return Number(n).toFixed(d).replace(".", ","); }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function isoDaysAgo(days) {
+    var d = new Date();
+    d.setDate(d.getDate() - days);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fetchCount(key, start, end) {
+    var q = start ? "?start=" + start + "&end=" + end : "";
+    return fetch(BASE + key + ".json" + q)
+      .then(function (r) {
+        if (r.status === 404) return 0;
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().then(function (j) { return parseInt(String(j.count || "0").replace(/\D/g, ""), 10) || 0; });
+      });
+  }
+
+  /* ---- 1. GoatCounter ---- */
+  var today = isoDaysAgo(0), d7 = isoDaysAgo(6), d30 = isoDaysAgo(29);
+  document.getElementById("gc-today-date").textContent = "Dato: " + today;
+
+  Promise.all([
+    fetchCount("TOTAL"),
+    fetchCount("TOTAL", today, today),
+    fetchCount("TOTAL", d7, today),
+    fetchCount("TOTAL", d30, today)
+  ]).then(function (res) {
+    document.getElementById("gc-total").textContent = fmt(res[0]);
+    document.getElementById("gc-today").textContent = fmt(res[1]);
+    document.getElementById("gc-7d").textContent = fmt(res[2]);
+    document.getElementById("gc-7d-avg").textContent = "Snitt: " + fmtDec(res[2] / 7, 1) + " / dag";
+    document.getElementById("gc-30d").textContent = fmt(res[3]);
+    document.getElementById("gc-30d-avg").textContent = "Snitt: " + fmtDec(res[3] / 30, 1) + " / dag";
+    var st = document.getElementById("gc-status");
+    st.textContent = "Live · oppdatert nå";
+    st.className = "pill ok";
+  }).catch(function () {
+    ["gc-total", "gc-today", "gc-7d", "gc-30d"].forEach(function (id) { document.getElementById(id).textContent = "–"; });
+    var st = document.getElementById("gc-status");
+    st.textContent = "Kunne ikke kontakte GoatCounter";
+    st.className = "pill warn";
+  });
+
+  // Per-page 30-day breakdown
+  Promise.all(PAGES.map(function (p) {
+    return fetchCount(encodeURIComponent(p.path), d30, today)
+      .then(function (n) { return { path: p.path, label: p.label, count: n }; })
+      .catch(function () { return { path: p.path, label: p.label, count: null }; });
+  })).then(function (rows) {
+    var box = document.getElementById("page-bars");
+    if (rows.every(function (r) { return r.count === null; })) {
+      box.innerHTML = '<p class="note">Klarte ikke å hente fordeling per side akkurat nå.</p>';
+      return;
+    }
+    rows.forEach(function (r) { if (r.count === null) r.count = 0; });
+    rows.sort(function (a, b) { return b.count - a.count; });
+    var sum = rows.reduce(function (s, r) { return s + r.count; }, 0);
+    var max = Math.max(1, rows[0].count);
+    box.innerHTML = rows.map(function (r) {
+      var pct = sum ? Math.round((r.count / sum) * 100) : 0;
+      var w = r.count ? Math.max(3, Math.round((r.count / max) * 100)) : 0;
+      return '<div class="bar-row">' +
+        '<div class="bar-meta">' +
+          '<div><a href="' + esc(r.path) + '">' + esc(r.label) + '</a><span class="bar-path">' + esc(r.path) + '</span></div>' +
+          '<div class="bar-val">' + fmt(r.count) + '<span class="bar-pct">(' + pct + ' %)</span></div>' +
+        '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+      '</div>';
+    }).join("");
+  });
+
+  /* ---- 2. Google Search Console ---- */
+  function posBadge(p) {
+    if (p === null || p === undefined) return "–";
+    var cls = p <= 3.5 ? "top3" : (p <= 10.5 ? "top10" : "low");
+    return '<span class="pos ' + cls + '">' + fmtDec(p, 1) + '</span>';
+  }
+
+  function renderDailyChart(daily) {
+    var host = document.getElementById("daily-chart");
+    if (!daily || !daily.length) {
+      host.innerHTML = '<div class="empty-state"><strong>Ingen daglige søkedata ennå.</strong> Så snart Google begynner å vise sidene i søkeresultatene, tegnes daglig graf for visninger og klikk automatisk her.</div>';
+      return;
+    }
+    var W = 760, H = 170, padL = 36, padR = 12, padT = 14, padB = 26;
+    var cw = W - padL - padR, ch = H - padT - padB;
+    var maxI = Math.max(1, Math.max.apply(null, daily.map(function (d) { return d.impressions; })));
+    var step = cw / Math.max(1, daily.length);
+    var bw = Math.max(4, Math.min(18, step * 0.6));
+    var bars = "", pts = [], labels = "";
+    daily.forEach(function (d, i) {
+      var x = padL + i * step + step / 2;
+      var ih = (d.impressions / maxI) * ch;
+      var ch2 = (d.clicks / maxI) * ch;
+      bars += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (padT + ch - ih).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + ih.toFixed(1) + '" rx="3" fill="#0077a8" opacity=".32"><title>' + esc(d.date) + ': ' + d.impressions + ' visninger, ' + d.clicks + ' klikk</title></rect>';
+      pts.push(x.toFixed(1) + "," + (padT + ch - ch2).toFixed(1));
+      if (i === 0 || i === daily.length - 1 || i === Math.floor(daily.length / 2)) {
+        labels += '<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#4b656c">' + esc(d.date.slice(5)) + '</text>';
+      }
+    });
+    var grid = '<line x1="' + padL + '" y1="' + (padT + ch) + '" x2="' + (W - padR) + '" y2="' + (padT + ch) + '" stroke="#d4e3e0" stroke-width="1"/>' +
+      '<text x="' + (padL - 6) + '" y="' + (padT + 8) + '" text-anchor="end" font-size="11" fill="#4b656c">' + fmt(maxI) + '</text>' +
+      '<text x="' + (padL - 6) + '" y="' + (padT + ch + 3) + '" text-anchor="end" font-size="11" fill="#4b656c">0</text>';
+    var line = '<polyline fill="none" stroke="#0b7a6c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(" ") + '"/>';
+    host.innerHTML = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daglige visninger og klikk fra Google">' + grid + bars + line + labels + '</svg>';
+  }
+
+  function renderInsights(g) {
+    var box = document.getElementById("seo-insights");
+    if (!g.impressions) {
+      box.innerHTML = '<strong>Hva ser vi etter her?</strong> Siden er helt fersk i Google Search Console (0 visninger i perioden). Tips: Be om indeksering av <code>/</code> og <code>/8-trinn/kjemi/</code> i Search Console. Så snart visninger kommer inn, vil denne boksen automatisk peke ut søkeord som ligger rett under førstesiden (posisjon 8–20) eller har lav klikkrate.';
+      return;
+    }
+    var tips = [];
+    var nearPage1 = (g.queries || []).filter(function (q) { return q.impressions >= 10 && q.position > 5 && q.position <= 20; });
+    if (nearPage1.length) {
+      tips.push("<strong>Lavthengende frukter (posisjon 6–20):</strong> «" + nearPage1.slice(0, 3).map(function (q) { return esc(q.query); }).join("», «") + "» får visninger — å styrke overskrifter/tekst på disse kan løfte dem til toppen.");
+    }
+    var lowCtr = (g.queries || []).filter(function (q) { return q.impressions >= 20 && q.position <= 10 && q.ctr < 0.03; });
+    if (lowCtr.length) {
+      tips.push("<strong>Lav klikkrate på førstesiden:</strong> «" + esc(lowCtr[0].query) + "» vises høyt opp, men få klikker. Vurder tydeligere tittel/beskrivelse.");
+    }
+    if (!tips.length) {
+      tips.push("<strong>God utvikling!</strong> Du har " + fmt(g.clicks) + " klikk fra " + fmt(g.impressions) + " visninger (" + fmtDec(g.ctr * 100, 1) + " % klikkrate) i perioden. Følg med på hvilke delemner som trekker flest søk for å prioritere nye oppgaver og egne undersider.");
+    }
+    box.innerHTML = tips.join("<br>");
+  }
+
+  fetch("gsc.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (g) {
+      document.getElementById("gsc-clicks").textContent = fmt(g.clicks || 0);
+      document.getElementById("gsc-impr").textContent = fmt(g.impressions || 0);
+      document.getElementById("gsc-ctr").textContent = fmtDec((g.ctr || 0) * 100, 1) + " %";
+      document.getElementById("gsc-pos").textContent = g.position === null ? "–" : fmtDec(g.position, 1);
+      document.getElementById("gsc-updated").textContent = "Oppdatert " + g.updated;
+
+      renderDailyChart(g.daily || []);
+
+      function paintTable(list, key, id, isPage) {
+        var el = document.getElementById(id);
+        if (!list || !list.length) {
+          el.innerHTML = '<tr><td colspan="5" class="note">Ingen data i denne perioden ennå.</td></tr>';
+          return;
+        }
+        el.innerHTML = list.map(function (r) {
+          var label = isPage ? (r[key].replace(/^https?:\/\/matte\.sandvold\.as/, "") || "/") : r[key];
+          var cell = isPage ? '<a href="' + esc(label) + '">' + esc(label) + '</a>' : esc(label);
+          return "<tr><td>" + cell + '</td><td class="n">' + fmt(r.clicks) + '</td><td class="n">' + fmt(r.impressions) + '</td><td class="n">' + fmtDec((r.ctr || 0) * 100, 1) + ' %</td><td class="n">' + posBadge(r.position) + "</td></tr>";
+        }).join("");
+      }
+
+      paintTable(g.queries, "query", "qrows", false);
+      paintTable(g.pages, "page", "prows", true);
+      renderInsights(g);
+      document.getElementById("gsc-note").textContent = "Periode: " + g.from + " til " + g.to + " · Eiendom: " + g.site + " · Sist hentet: " + g.updated + ".";
+    })
+    .catch(function () {
+      document.getElementById("gsc-updated").textContent = "Mangler gsc.json";
+      document.getElementById("gsc-updated").className = "pill warn";
+      document.getElementById("qrows").innerHTML = '<tr><td colspan="5" class="note">Kunne ikke laste søkedata.</td></tr>';
+      document.getElementById("prows").innerHTML = '<tr><td colspan="5" class="note">Kunne ikke laste søkedata.</td></tr>';
+    });
+
+  /* ---- 3. Skip own visits toggle ---- */
+  var btn = document.getElementById("skip"), note = document.getElementById("skipnote");
+  function paintSkip() {
+    var on = false;
+    try { on = localStorage.getItem("skipgc") === "t"; } catch (e) {}
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "✓ Dine besøk telles ikke" : "Ikke tell mine besøk";
+    note.textContent = on
+      ? "Denne nettleseren er utelukket fra GoatCounter-statistikken (trykk på knappen øverst for å telle igjen)."
+      : "Besøkene dine telles som normalt. Trykk «Ikke tell mine besøk» øverst hvis du vil utelukke denne nettleseren.";
+  }
+  btn.addEventListener("click", function () {
+    try {
+      if (localStorage.getItem("skipgc") === "t") localStorage.removeItem("skipgc");
+      else localStorage.setItem("skipgc", "t");
+    } catch (e) {
+      note.textContent = "Nettleseren tillater ikke lagring her.";
+      return;
+    }
+    paintSkip();
+  });
+  paintSkip();
+})();
+</script>
+</body>
+</html>

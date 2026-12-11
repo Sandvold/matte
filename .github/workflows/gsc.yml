@@ -1,0 +1,26 @@
+name: Search Console-statistikk
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth
+      - name: Hent data
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: python scripts/gsc.py
+      - name: Lagre hvis endret
+        run: |
+          git config user.name "gsc-bot"
+          git config user.email "gsc-bot@users.noreply.github.com"
+          git add stats/gsc.json
+          git diff --cached --quiet || (git commit -m "Oppdater søkestatistikk" && git push)
