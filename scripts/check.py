@@ -137,13 +137,15 @@ def browser(shots):
         if vis() != 2: err(f'Neste steg viste ikke steg 2 (synlige: {vis()})')
         page.click('#bokstavuttrykk [data-step=restart]')
         if vis() != 1: err('Start på nytt gikk ikke tilbake til steg 1')
-        # skrevet svar: feil svar gir ingen XP, riktig gir 10 XP bare én gang
+        # raske oppgaver: feil svar gir ingen XP, riktig gir 10 XP bare én gang
         page.goto(base + '/8-trinn/regnerekkefolge/', wait_until='load'); page.wait_for_timeout(400)
-        f1 = "form[data-task=regnerekkefolge_1]"
-        page.fill(f1 + ' input', '7'); page.click(f1 + ' button')
+        f1 = "form.oppg:nth-of-type(1)"
+        f1 = "form[data-task='sjekk_forer_1']"
+        ans = page.evaluate("document.querySelector('form.oppg').getAttribute('data-ans')").replace('\u2212', '-')
+        page.fill(f1 + ' input', '12345'); page.click(f1 + ' button')
         if page.evaluate("document.getElementById('hud-xp').textContent") != '0': err('Feil svar ga XP')
-        page.fill(f1 + ' input', '8'); page.click(f1 + ' button')
-        page.fill(f1 + ' input', '8'); page.click(f1 + ' button')
+        page.fill(f1 + ' input', ans); page.click(f1 + ' button')
+        page.fill(f1 + ' input', ans); page.click(f1 + ' button')
         xp = page.evaluate("document.getElementById('hud-xp').textContent")
         if xp != '10': err(f'Riktig svar skulle gi 10 XP bare én gang (fikk {xp})')
         # XP deles mellom sider
@@ -153,15 +155,30 @@ def browser(shots):
         ctx.close()
         # sjekker-funksjonen: likeverdige svar godtas
         ctx = P(); page = ctx.new_page(); page.goto(base + '/8-trinn/algebra/', wait_until='load')
-        cases = [({'type':'num','ans':8},'8,0','ok'),({'type':'frac','ans':'4/9'},'4/9','ok'),({'type':'frac','ans':'4/9'},'8/18','no'),
-                 ({'type':'alt','alts':['4(2a+3)']},'4(2a + 3)','ok')]
-        for t, raw, want in cases:
-            got = page.evaluate("([t, r]) => window.matte.checkAns(t, r)", [t, raw])
-            if got != want: err(f'checkAns({t}, {raw!r}) ga {got}, ventet {want}')
-        got = page.evaluate("window.matte.checkAns({type:'expr',fn:function(x,a,b){return 3*a+4*b},noParen:true,maxTerms:2}, '4b+3a')")
-        if got != 'ok': err(f'expr 4b+3a ga {got}')
-        got = page.evaluate("window.matte.checkAns({type:'expr',fn:function(x,a,b){return 3*a+4*b},noParen:true,maxTerms:2}, '5a+3b-2a+b')")
-        if got != 'struct': err(f'expr uforenklet ga {got}')
+        cases = [({'type':'num','ans':'8'},'8,0','ok'),({'type':'num','ans':'\u22122'},'-2','ok'),({'type':'frac','ans':'4/9'},'4/9','ok'),({'type':'frac','ans':'4/9'},'8/18','no'),
+                 ({'type':'alt','alts':['4(2a+3)']},'4(2a + 3)','ok'),({'type':'primfaktorer','ans':'2^2 \u00b7 3 \u00b7 7'},'2*2*3*7','ok'),({'type':'primfaktorer','ans':'2^2 \u00b7 3 \u00b7 7'},'7 \u00b7 3 \u00b7 4','no'),
+                 ({'type':'expr','ans':'3a + 4b','opts':{'noParen':True,'maxTerms':2}},'4b+3a','ok'),({'type':'expr','ans':'3a + 4b','opts':{'noParen':True,'maxTerms':2}},'5a+3b-2a+b','struct'),
+                 ({'type':'expr','ans':'3a + 4b','opts':{}},'3a+5b','no'),({'type':'expr','ans':'\u22124bx + x^2','opts':{}},'x^2-4xb','ok')]
+        for tt, raw, want in cases:
+            got = page.evaluate("([t, r]) => window.matte.checkAns(t, r)", [tt, raw])
+            if got != want: err(f'checkAns({tt}, {raw!r}) ga {got}, ventet {want}')
+        # alle raske oppgaver: det oppgitte svaret må godtas av sjekkeren
+        for pth in ('/8-trinn/regnerekkefolge/', '/8-trinn/algebra/'):
+            page.goto(base + pth, wait_until='load'); page.wait_for_timeout(300)
+            bad = page.evaluate("""() => Array.from(document.querySelectorAll('form.oppg')).filter(f => {
+                const alts = f.getAttribute('data-alts'), o = {};
+                (f.getAttribute('data-opts') || '').split(',').forEach(x => { if (x) { const kv = x.split('='); o[kv[0]] = kv.length > 1 ? Number(kv[1]) : true; } });
+                const t = { type: f.getAttribute('data-type'), ans: f.getAttribute('data-ans'), alts: alts ? alts.split('|') : null, opts: o };
+                return window.matte.checkAns(t, t.ans) !== 'ok'; }).map(f => f.getAttribute('data-task'))""")
+            if bad: err(f'{pth}: egne fasitsvar godtas ikke: {bad}')
+        # tankekartet på 8. trinn: zoom inn og ut
+        page.goto(base + '/8-trinn/', wait_until='load'); page.wait_for_timeout(300)
+        page.click('a.topic[data-cx="262"][data-cy="205"]'); page.wait_for_timeout(700)
+        if not page.evaluate("document.querySelector('.tree-map.corners').classList.contains('zoomed')"): err('Zoom inn virket ikke')
+        if not page.is_visible('.zoom-out'): err('Zoom ut-knappen vises ikke når kartet er zoomet')
+        page.click('.zoom-out'); page.wait_for_timeout(700)
+        if page.evaluate("document.querySelector('.tree-map.corners').classList.contains('zoomed')"): err('Zoom ut virket ikke')
+        if page.is_visible('.zoom-out'): err('Zoom ut-knappen vises uten zoom')
         ctx.close()
         b.close()
     srv.shutdown()

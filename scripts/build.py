@@ -81,9 +81,57 @@ def radial_map(m):
             f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
 
 
+CORNER_COLORS = ['#7fdcc9', '#ffb59e', '#aab4ff', '#f5d77a']
+def corners_map(m):
+    """Fire temaer i hjørnene, delemnene som løse noder rundt hvert tema. JS (matte.js) gir zoom inn og ut."""
+    import math
+    W, H = 1000, 780
+    centers = [(262, 205), (738, 205), (262, 575), (738, 575)]
+    boxes = []   # (x, y, halv bredde, halv høyde) for overlapp-sjekk
+    paths, nodes, lis = [], [], []
+    px = lambda v: f'{v / 10:.2f}%'
+    py = lambda v: f'{v / H * 100:.2f}%'
+    cxm, cym = 500, 390
+    nodes.append(f'<button type="button" class="tn center" data-zoom-out style="--tc:{m["color"]};left:{px(cxm)};top:{py(cym)};width:{px(150)}" aria-label="Vis alle temaene"><b>{esc(m["center"]["name"])}</b><small>{esc(m["center"]["short"])}</small></button>')
+    boxes.append(('midten', cxm, cym, 75, 28))
+    for i, t in enumerate(m['topics']):
+        col = CORNER_COLORS[i % 4]; tx, ty = centers[i]
+        paths.append(f'<path style="--tc:{col}" d="M{cxm},{cym} C{(cxm + tx) / 2:.0f},{cym} {tx},{(cym + ty) / 2:.0f} {tx},{ty}"/>')
+        n = len(t['children'])
+        # delemnene på en ellipse rundt temaet; annenhver node litt nærmere, så de ikke overlapper
+        for j, c in enumerate(t['children']):
+            ang = math.radians(-90 + (j + 0.5) * 360 / n + (180 / n if False else 0))
+            rx, ry = (186, 160) if j % 2 == 0 else (170, 108)
+            x, y = tx + rx * math.cos(ang), ty + ry * math.sin(ang)
+            paths.append(f'<path style="--tc:{col}" class="thin" d="M{tx},{ty} L{x:.0f},{y:.0f}"/>')
+            nodes.append(f'<a class="tn leaf" style="--tc:{col};left:{px(x)};top:{py(y)};width:{px(124)}" href="{c["href"]}">{esc(c["name"])}</a>')
+            boxes.append((c['name'], x, y, 62, 22))
+        soon = '<small class="snart">Kommer snart</small>' if t['soon'] else f'<small class="ant">{n} delemner</small>'
+        kort = f'<small class="kort">{esc(t["short"])}</small>'
+        apne = '<small class="apne">Åpne temaet →</small>'
+        cls = 'tn topic' + (' soon' if t['soon'] else '')
+        nodes.append(f'<a class="{cls}" data-cx="{tx}" data-cy="{ty}" style="--tc:{col};left:{px(tx)};top:{py(ty)};width:{px(176)}" href="{t["href"]}"><b>{esc(t["name"])}</b>{soon}{kort}{apne}</a>')
+        boxes.append((t["name"], tx, ty, 88, 31))
+        sub = ''.join(f'<li><a href="{c["href"]}">{esc(c["name"])}</a></li>' for c in t['children'])
+        lis.append(f'<li style="--tc:{col}"><a class="t" href="{t["href"]}"><b>{esc(t["name"])}</b> <span>{esc(t["short"])}</span></a>' + (f'<ul>{sub}</ul>' if sub else '') + '</li>')
+    # kontroll: ingen overlapp, alt innenfor tegneflaten
+    for a_i, a in enumerate(boxes):
+        assert 0 <= a[1] - a[3] and a[1] + a[3] <= W and 0 <= a[2] - a[4] and a[2] + a[4] <= H, f'utenfor kartet: {a[0]}'
+        for b in boxes[a_i + 1:]:
+            if abs(a[1] - b[1]) < a[3] + b[3] and abs(a[2] - b[2]) < a[4] + b[4]:
+                raise AssertionError(f'overlapp i kartet: {a[:3]} / {b[:3]}')
+    svg = f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">' + ''.join(paths) + '</svg>'
+    return (f'<div class="tree-map corners" data-h="{H}" style="--tc:{m["color"]};aspect-ratio:{W}/{H}" role="group" aria-label="{esc(m["label"])}">'
+            f'<div class="zoom-inner">{svg}' + ''.join(nodes) + '</div>'
+            '<button type="button" class="btn btn-soft btn-sm zoom-out" data-zoom-out hidden>← Zoom ut</button></div>\n'
+            f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
+
+
 def tree_map(name):
     """Tankekart (venstre mot høyre) fra src/maps/<name>.json. Barn-noder lenker rett til undersider/dyplenker."""
     m = json.loads(read('src', 'maps', name + '.json'))
+    if m.get('layout') == 'corners':
+        return corners_map(m)
     has_kids = any(t['children'] for t in m['topics'])
     if not has_kids:
         return radial_map(m)

@@ -1,7 +1,7 @@
 {
   "center": {
     "name": "8. trinn",
-    "short": "Regning og algebra"
+    "short": "Velg et tema"
   },
   "color": "#7fdcc9",
   "label": "Tankekart over temaene på 8. trinn",
@@ -38,7 +38,7 @@
           "href": "/8-trinn/regnerekkefolge/#kvadratrot"
         },
         {
-          "name": "Primtall og primtallsfaktorisering",
+          "name": "Primtall og faktorer",
           "href": "/8-trinn/regnerekkefolge/#primtall"
         },
         {
@@ -104,5 +104,6 @@
       "soon": true,
       "children": []
     }
-  ]
+  ],
+  "layout": "corners"
 }

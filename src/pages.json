@@ -28,7 +28,10 @@
         ]
       ],
       "priority": "0.8",
-      "changefreq": "weekly"
+      "changefreq": "weekly",
+      "scripts": [
+        "matte"
+      ]
     },
     {
       "path": "/8-trinn/regnerekkefolge/",

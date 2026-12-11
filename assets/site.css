@@ -1037,3 +1037,30 @@
     .bank-list li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--outline-variant); }
     .bank-list span { color: var(--on-surface-variant); }
     .leseklart { max-width: 62ch; line-height: 1.6; margin: 0; }
+    .oppg-boks { padding-top: var(--space-sm); }
+    .oppg-liste { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-md); }
+    .oppg-liste > li { line-height: 1.6; padding-left: .25em; }
+    .oppg-liste .o-tittel { margin: 0 0 .3rem; font-weight: 700; }
+    .oppg-liste .deler { margin: 0; padding-left: 1.5em; list-style: lower-alpha; display: grid; gap: .45rem; font-size: 1.05rem; }
+    .oppg-liste .deler li { padding-left: .2em; overflow-wrap: anywhere; }
+    .oppg-liste .utfordring { background: var(--warning-soft); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg); }
+    pre.kode { margin: .35rem 0 0; padding: var(--space-sm) var(--space-md); background: var(--surface-container-high); border-radius: var(--rounded); overflow-x: auto; font-size: .95rem; line-height: 1.5; }
+    .raske { display: grid; gap: var(--space-sm); }
+    details.oppgaver > summary { font-weight: 800; }
+
+    /* ---- Tankekart med fire hjørner og zoom (8. trinn) ---- */
+    .tree-map.corners .zoom-inner { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .6s var(--ease-out); }
+    .tree-map.corners svg path.thin { stroke-width: 1.4; opacity: .5; }
+    .tree-map.corners .tn.leaf { font-size: .74rem; line-height: 1.15; padding: .3rem .45rem; }
+    .tree-map.corners .tn.topic { padding: .45rem .6rem; }
+    .tree-map.corners .tn small.kort, .tree-map.corners .tn small.apne { display: none; }
+    .tree-map.corners .tn.on small.kort, .tree-map.corners .tn.on small.apne { display: block; }
+    .tree-map.corners .tn.on small.ant { display: none; }
+    .tree-map.corners .tn.on small.apne { font-weight: 800; color: var(--tc); }
+    .tree-map.corners .tn.on:hover small.apne { color: #0e1220; }
+    .tree-map.corners button.tn { cursor: pointer; font: inherit; }
+    .tree-map.corners .zoom-out { position: absolute; right: 14px; top: 14px; z-index: 5; }
+    .tree-map.corners.zoomed .zoom-out { display: inline-flex; }
+    .tree-map.corners.zoomed .tn:not(.leaf):not(.on):not(.center) { opacity: .35; }
+    @media (prefers-reduced-motion: reduce) { .tree-map.corners .zoom-inner { transition: none; } }
+    .tree-map.corners .zoom-out[hidden] { display: none; }
