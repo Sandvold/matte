@@ -198,6 +198,7 @@ def build():
             cur = page['path'] == t['path'] or (t['path'] != '/' and page['path'].startswith(t['path']))
             cls = 'btn btn-primary btn-sm' if cur else 'btn btn-soft btn-sm'
             out.append(f'<a class="{cls}" href="{t["path"]}"' + (' aria-current="page"' if cur else '') + f'>{esc(t["topnav"])}</a>')
+        out.append('<a class="btn btn-soft btn-sm" href="https://naturfag.sandvold.as/">Naturfag ↗</a>')
         return '<nav class="topnav" aria-label="Hovedmeny">' + ''.join(out) + '</nav>'
     files = {}
     css_v, core_v = ver('assets/site.css'), ver('assets/core.js')
