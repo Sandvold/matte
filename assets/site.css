@@ -1116,3 +1116,12 @@
     .tree-map.corners .tn.leaf.ikke-klar { border-style: dashed; opacity: .6; }
     .tree-map.corners a.tn.leaf.klar:hover, .tree-map.corners a.tn.leaf.klar:focus-visible { background: #fff; }
     .tree-list li.ikke-klar > a { opacity: .6; }
+    /* Skriften følger kartets bredde, så teksten alltid blir inni rutene */
+    @media (min-width: 900px) {
+      .tree-map.corners { container-type: inline-size; }
+      .tree-map.corners .tn.leaf { font-size: max(9px, 1.15cqw); padding-inline: .3em; line-height: 1.15; }
+      .tree-map.corners .tn.topic b { font-size: max(11px, 1.5cqw); }
+      .tree-map.corners .tn.topic small { font-size: max(9px, 1.2cqw); }
+      .tree-map.corners .tn.center b { font-size: max(11px, 1.6cqw); }
+      .tree-map.corners .tn.center small { font-size: max(9px, 1.2cqw); }
+    }
