@@ -1,6 +1,7 @@
 /* Matte-labben (demo). Kart over delemner. Faner: Se, Spill (Matte-detektiven), Test.
    Sakene og spørsmålene kommer fra /assets/lab-data.json (laget og regnet etter av gen/lab.py). */
 (function () {
+  if (!document.getElementById('lab-map')) return;
   var KEY = 'matte-lab-v1', seen = {};
   try { seen = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { seen = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} }

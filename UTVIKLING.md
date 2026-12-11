@@ -59,4 +59,4 @@ Kjøringen skriver hvor mange deloppgaver som ble regnet på nytt og hvor mange 
 
 ## Søk og Matte-labben (demo)
 - Søkeboksen (øverst til høyre) bruker `assets/sok.js` og `assets/sok.json`. Indeksen lages av `scripts/build.py` (`sok_index`) fra sider og delemner. `#tagg` søker i taggene (trinn, tema, delemne-id).
-- `/demo/claude/` er Matte-labben (noindex, ikke i sitemap, ikke lenket). Saker og testspørsmål lages av `python3 gen/lab.py` til `assets/lab-data.json`. Hver linje i hver sak regnes ut på nytt, og scriptet stopper ved feil. Spillmotoren ligger i `assets/lab.js`. `/demo/` er Antigravitys testlab.
+- Matte-labben er fane 3 på `/demo/` (noindex, ikke i sitemap, ikke lenket). Saker og testspørsmål lages av `python3 gen/lab.py` til `assets/lab-data.json`. Hver linje i hver sak regnes ut på nytt, og scriptet stopper ved feil. Spillmotoren ligger i `assets/lab.js`. Fane 1 og 2 på `/demo/` er Antigravitys labber.
