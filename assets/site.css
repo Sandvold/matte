@@ -1152,5 +1152,5 @@
     .site-res .tag { display: inline-block; margin: .25rem .3rem 0 0; padding: .05rem .55rem; border-radius: 999px; background: var(--primary-container); color: var(--on-primary-container); font-size: .74rem; font-weight: 700; }
     .site-res .tomt { padding: .7rem .8rem; color: var(--on-surface-variant); font-size: .9rem; }
     .site-res mark { background: var(--warning-soft); color: inherit; border-radius: .2em; }
-    .foot-right { display: flex; justify-content: flex-end; margin: .8rem 0 0; }
+    .topnav .naturfag-link { margin-left: auto; }
     @media (max-width: 700px) { .site-search { flex: 1 1 100%; } .site-res { width: 100%; } }

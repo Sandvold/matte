@@ -270,6 +270,24 @@
       "description": "Siden du leter etter finnes ikke. Gå til forsiden for matematikk på 8.–10. trinn.",
       "noindex": true,
       "sitemap": false
+    },
+    {
+      "path": "/demo/claude/",
+      "body": "demo-claude",
+      "title": "Matte-labben: regnerekkefølge (demo) | Matteportalen",
+      "og_title": "Matte-labben: regnerekkefølge (demo)",
+      "description": "Demoside: kart over delemner med steg-for-steg-eksempel, Matte-detektiven og korttest for regnerekkefølge på 8. trinn.",
+      "crumbs": [
+        [
+          "Matte-labben (demo)",
+          null
+        ]
+      ],
+      "scripts": [
+        "lab"
+      ],
+      "noindex": true,
+      "sitemap": false
     }
   ],
   "legacy_hashes": {},

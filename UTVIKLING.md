@@ -56,3 +56,7 @@ Før noe skrives, regner `gen/regler.py` hver deloppgave på nytt med sympy, uav
 - Ingen rå markup (`^`, `~`, `{ }`) og ingen programkode inne i teksten.
 
 Kjøringen skriver hvor mange deloppgaver som ble regnet på nytt og hvor mange som ble hoppet over (ord- og forklaringsoppgaver). Brudd stopper generatoren. Når du skriver en ny generator, må uttrykket stå som ren tekst i `text`, ellers hoppes det over og blir ikke kontrollert.
+
+## Søk og Matte-labben (demo)
+- Søkeboksen (øverst til høyre) bruker `assets/sok.js` og `assets/sok.json`. Indeksen lages av `scripts/build.py` (`sok_index`) fra sider og delemner. `#tagg` søker i taggene (trinn, tema, delemne-id).
+- `/demo/claude/` er Matte-labben (noindex, ikke i sitemap, ikke lenket). Saker og testspørsmål lages av `python3 gen/lab.py` til `assets/lab-data.json`. Hver linje i hver sak regnes ut på nytt, og scriptet stopper ved feil. Spillmotoren ligger i `assets/lab.js`. `/demo/` er Antigravitys testlab.
