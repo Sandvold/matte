@@ -245,6 +245,24 @@
       "changefreq": "monthly"
     },
     {
+      "path": "/demo/",
+      "body": "demo",
+      "title": "Testlab: interaktive matteideer (demo) | Matteportalen",
+      "og_title": "Testlab: interaktive matteideer (demo)",
+      "description": "Demoside for å teste nye, visuelle og interaktive måter å øve regnerekkefølge og algebra på ungdomsskolen.",
+      "crumbs": [
+        [
+          "Testlab (demo)",
+          null
+        ]
+      ],
+      "scripts": [
+        "demo"
+      ],
+      "noindex": true,
+      "sitemap": false
+    },
+    {
       "path": "/404.html",
       "body": "notfound",
       "title": "Siden finnes ikke | Matteportalen",
