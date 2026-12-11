@@ -1106,3 +1106,13 @@
     .flere { margin: var(--space-md) 0 0; }
     .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
     .ovelse[data-filter="lav"] .nivaa:not(.nivaa-lav), .ovelse[data-filter="middels"] .nivaa:not(.nivaa-middels), .ovelse[data-filter="hoy"] .nivaa:not(.nivaa-hoy) { display: none; }
+
+    /* Forsidekartet skal få plass på én skjerm, også zoomet inn */
+    @media (min-width: 900px) {
+      .tree-map.corners { width: min(100%, calc((100vh - 60px) * 1000 / 780)); margin-inline: auto; max-height: calc(100vh - 60px); }
+    }
+    /* Ferdige delemner har egen farge, de som ikke er laget ennå er dempet og stiplet */
+    .tree-map.corners .tn.leaf.klar { background: var(--tc); color: #0e1220; border-color: var(--tc); }
+    .tree-map.corners .tn.leaf.ikke-klar { border-style: dashed; opacity: .6; }
+    .tree-map.corners a.tn.leaf.klar:hover, .tree-map.corners a.tn.leaf.klar:focus-visible { background: #fff; }
+    .tree-list li.ikke-klar > a { opacity: .6; }

@@ -112,6 +112,7 @@
       cur = a; if (a) a.classList.add('on');
       map.classList.toggle('zoomed', !!a); out.hidden = !a;
       apply();
+      if (a && map.scrollIntoView) map.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     Array.prototype.forEach.call(map.querySelectorAll('a.topic[data-cx]'), function (a) {
       a.addEventListener('click', function (e) {

@@ -104,7 +104,8 @@ def corners_map(m):
             rx, ry = ((186, 160) if j % 2 == 0 else (170, 108)) if n > 6 else (190, 140)
             x, y = tx + rx * math.cos(ang), ty + ry * math.sin(ang)
             paths.append(f'<path style="--tc:{col}" class="thin" d="M{tx},{ty} L{x:.0f},{y:.0f}"/>')
-            nodes.append(f'<a class="tn leaf" style="--tc:{col};left:{px(x)};top:{py(y)};width:{px(124)}" href="{c["href"]}">{esc(c["name"])}</a>')
+            klar = c['href'] != t['href']   # egen side finnes
+            nodes.append(f'<a class="tn leaf {"klar" if klar else "ikke-klar"}" style="--tc:{col};left:{px(x)};top:{py(y)};width:{px(124)}" href="{c["href"]}">{esc(c["name"])}</a>')
             boxes.append((c['name'], x, y, 62, 22))
         soon = '<small class="snart">Kommer snart</small>' if t['soon'] else f'<small class="ant">{n} {esc(m.get('unit', 'delemner'))}</small>'
         kort = f'<small class="kort">{esc(t["short"])}</small>'
@@ -112,7 +113,7 @@ def corners_map(m):
         cls = 'tn topic' + (' soon' if t['soon'] else '')
         nodes.append(f'<a class="{cls}" data-cx="{tx}" data-cy="{ty}" style="--tc:{col};left:{px(tx)};top:{py(ty)};width:{px(176)}" href="{t["href"]}"><b>{esc(t["name"])}</b>{soon}{kort}{apne}</a>')
         boxes.append((t["name"], tx, ty, 88, 31))
-        sub = ''.join(f'<li><a href="{c["href"]}">{esc(c["name"])}</a></li>' for c in t['children'])
+        sub = ''.join(f'<li class="{"klar" if c["href"] != t["href"] else "ikke-klar"}"><a href="{c["href"]}">{esc(c["name"])}</a></li>' for c in t['children'])
         lis.append(f'<li style="--tc:{col}"><a class="t" href="{t["href"]}"><b>{esc(t["name"])}</b> <span>{esc(t["short"])}</span></a>' + (f'<ul>{sub}</ul>' if sub else '') + '</li>')
     # kontroll: ingen overlapp, alt innenfor tegneflaten
     for a_i, a in enumerate(boxes):
