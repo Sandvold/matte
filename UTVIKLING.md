@@ -22,3 +22,25 @@ Statisk nettsted på GitHub Pages, bygget på samme mal som naturfag.sandvold.as
 - Delemner får egen side først når statistikken viser at de trekker søk.
 - Aldri legg hemmeligheter (f.eks. Search Console-nøkkel) i repoet.
 - Nytt tema: ny post i `src/pages.json`, ny `src/pages/<tema>.html`, og legg til i `src/maps/<trinn>.json`.
+
+## Oppgavegenerator (`gen/`)
+
+Alle oppgaver på temasidene og øvesidene lages i kode. Svarene regnes ut av koden og vises aldri på sidene.
+
+- `gen/tasks.py` lager lav- og middels-oppgaver for alle delemner. `gen/hard.py` lager høy-oppgavene. `gen/gen3.py` har reglene, eksemplene og «Husk» for hvert delemne. `gen/gen_site.py` skriver `src/pages/<tema>.html` og `src/pages/<tema>-oppgaver.html`.
+- Kjør: `pip install sympy` og så `python3 gen/gen_site.py`, deretter `python3 scripts/build.py` og `python3 scripts/check.py --browser`.
+- Fasiten skrives til `../matte-fasit.json` (utenfor repoet) eller til stien i `MATTE_FASIT`. Den skal aldri inn i repoet, for nettstedet er offentlig.
+- Nytt delemne: legg det til i `gen3.py` (regler, eksempel, husk), skriv en `g_<id>` i `tasks.py` (lav og middels, med `raske`) og en `h_<id>` i `hard.py` (høy), og legg navn og kort tekst i `KORT` og `MAPNAME` i `gen_site.py`.
+- Nivå: lav er ferdighetstrening, middels er anvendelse og høy er vanskelige oppgaver (flere ledd, dypere nesting, som på prøver). Høy kan ta mål fra trinnet over og skal da merkes «Utfordring (9. trinn)».
+- Øvesiden bruker tre andre serier (`EXTRA_SEEDS`) og hopper over alle oppgaver som allerede står på temasiden.
+
+### Regler (samme som i /matte-oppgavesett)
+
+`gen/regler.py` kontrollerer reglene hver gang og stopper kjøringen ved brudd:
+
+- Divisjon skrives alltid med brøkstrek, aldri ÷ eller :. Komma som desimaltegn og · som gangetegn.
+- Svar er hele tall eller små, ferdig forkortede brøker (4/9 er greit, 13/117 ikke). Irrasjonale svar får desimaler, og oppgaven sier hvor mange. Kvadratrøtter går opp med mindre annet er sagt.
+- Er svaret feil eller stygt, endres tallene i oppgaven. Svaret justeres aldri.
+- Oppgaven må ha én tolkning og alle opplysningene. Ingen oppgave gjentas.
+- Vanskelighet er flere ledd og dypere nesting, ikke bare større tall.
+- Hallvards ordvalg: «Regn ut:», «Skriv som potens:», «Forkort brøkene:».

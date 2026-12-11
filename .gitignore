@@ -1,0 +1,5 @@
+gen/__pycache__/
+__pycache__/
+*.pyc
+fasit*.json
+matte-fasit.json
