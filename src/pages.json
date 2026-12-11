@@ -80,6 +80,51 @@
       }
     },
     {
+      "path": "/8-trinn/regnerekkefolge/oppgaver/",
+      "body": "regnerekkefolge-oppgaver",
+      "title": "Oppgaver i regnerekkefølge 8. trinn – lav til høy | Matteportalen",
+      "og_title": "Oppgaver i regnerekkefølge 8. trinn – lav, middels og høy",
+      "description": "Mange oppgaver i regnerekkefølge på 8. trinn, delt i lav, middels og høy nivå. Øv til prøve og tentamen. Gratis oppgaver for ungdomsskolen.",
+      "nav": "Regnerekkefølge",
+      "crumbs": [
+        [
+          "8. trinn",
+          "/8-trinn/"
+        ],
+        [
+          "Regnerekkefølge",
+          "/8-trinn/regnerekkefolge/"
+        ],
+        [
+          "Oppgaver",
+          null
+        ]
+      ],
+      "scripts": [
+        "matte"
+      ],
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "schema": {
+        "@type": "LearningResource",
+        "name": "Oppgaver i regnerekkefølge 8. trinn",
+        "inLanguage": "nb",
+        "educationalLevel": "Ungdomsskole, 8. trinn",
+        "learningResourceType": [
+          "oppgaver"
+        ],
+        "teaches": [
+          "regnerekkefølge",
+          "negative tall",
+          "potenser",
+          "kvadratrot",
+          "primtall",
+          "brøkregning"
+        ],
+        "isAccessibleForFree": true
+      }
+    },
+    {
       "path": "/8-trinn/algebra/",
       "body": "algebra",
       "title": "Algebra 8. trinn — bokstavregning og parenteser | Matteportalen",
@@ -109,6 +154,50 @@
         "learningResourceType": [
           "regler",
           "eksempel",
+          "oppgaver"
+        ],
+        "teaches": [
+          "bokstavuttrykk",
+          "parenteser",
+          "faktorisering",
+          "mønstre",
+          "algoritmer"
+        ],
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "path": "/8-trinn/algebra/oppgaver/",
+      "body": "algebra-oppgaver",
+      "title": "Oppgaver i algebra 8. trinn – lav til høy | Matteportalen",
+      "og_title": "Oppgaver i algebra 8. trinn – lav, middels og høy",
+      "description": "Mange oppgaver i algebra på 8. trinn, delt i lav, middels og høy nivå. Øv til prøve og tentamen. Gratis oppgaver for ungdomsskolen.",
+      "nav": "Algebra",
+      "crumbs": [
+        [
+          "8. trinn",
+          "/8-trinn/"
+        ],
+        [
+          "Algebra",
+          "/8-trinn/algebra/"
+        ],
+        [
+          "Oppgaver",
+          null
+        ]
+      ],
+      "scripts": [
+        "matte"
+      ],
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "schema": {
+        "@type": "LearningResource",
+        "name": "Oppgaver i algebra 8. trinn",
+        "inLanguage": "nb",
+        "educationalLevel": "Ungdomsskole, 8. trinn",
+        "learningResourceType": [
           "oppgaver"
         ],
         "teaches": [

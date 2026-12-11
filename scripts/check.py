@@ -171,6 +171,18 @@ def browser(shots):
                 const t = { type: f.getAttribute('data-type'), ans: f.getAttribute('data-ans'), alts: alts ? alts.split('|') : null, opts: o };
                 return window.matte.checkAns(t, t.ans) !== 'ok'; }).map(f => f.getAttribute('data-task'))""")
             if bad: err(f'{pth}: egne fasitsvar godtas ikke: {bad}')
+        # oversikten på temasiden: velg delemne i kartet
+        page.goto(base + '/8-trinn/regnerekkefolge/', wait_until='load'); page.wait_for_timeout(300)
+        page.click(".ov-kart button[data-panel=p-potenser]")
+        if page.is_visible('#p-forer'): err('Oversikten viser fortsatt første delemne etter klikk')
+        if not page.is_visible('#p-potenser'): err('Oversikten viser ikke valgt delemne')
+        # øvesiden: nivåfilter og lenker
+        page.goto(base + '/8-trinn/regnerekkefolge/oppgaver/', wait_until='load'); page.wait_for_timeout(300)
+        n_all = page.evaluate("Array.from(document.querySelectorAll('.nivaa')).filter(e => e.offsetParent !== null).length")
+        page.click("[data-filter=hoy]")
+        n_hoy = page.evaluate("Array.from(document.querySelectorAll('.nivaa')).filter(e => e.offsetParent !== null).length")
+        if not (n_hoy and n_hoy < n_all): err(f'Nivåfilteret virker ikke ({n_all} -> {n_hoy})')
+        if page.evaluate("Array.from(document.querySelectorAll('.nivaa')).some(e => e.offsetParent !== null && !e.classList.contains('nivaa-hoy'))"): err('Filter høy viser andre nivåer')
         # tankekartet på 8. trinn: zoom inn og ut
         page.goto(base + '/8-trinn/', wait_until='load'); page.wait_for_timeout(300)
         page.click('a.topic[data-cx="262"][data-cy="205"]'); page.wait_for_timeout(700)

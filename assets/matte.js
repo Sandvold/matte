@@ -124,9 +124,40 @@
     window.addEventListener('resize', apply);
   }
 
+  // Oversikt: velg delemne i kartet og se den korte gjennomgangen.
+  function initOversikt(box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        var p = document.getElementById(t.getAttribute('data-panel'));
+        if (p) p.hidden = !on;
+      });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t); }); });
+  }
+
+  // Øveside: vis alle nivåer eller bare ett.
+  function initFilter(root) {
+    var btns = Array.prototype.slice.call(root.querySelectorAll('[data-filter]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.setAttribute('data-filter', b.getAttribute('data-filter'));
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          x.className = 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft');
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(document.querySelectorAll('ol.steps'), initSteps);
     Array.prototype.forEach.call(document.querySelectorAll('form.oppg'), initTask);
     Array.prototype.forEach.call(document.querySelectorAll('.tree-map.corners'), initZoom);
+    Array.prototype.forEach.call(document.querySelectorAll('.oversikt'), initOversikt);
+    Array.prototype.forEach.call(document.querySelectorAll('.ovelse'), initFilter);
   });
 })();

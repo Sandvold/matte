@@ -1065,3 +1065,44 @@
     @media (prefers-reduced-motion: reduce) { .tree-map.corners .zoom-inner { transition: none; } }
     .tree-map.corners .zoom-out[hidden] { display: none; }
     .steps s { text-decoration-thickness: 2px; text-decoration-color: #c0392b; opacity: .75; }
+
+    /* ---- Oversikt øverst på temasiden: kart til venstre, kort gjennomgang til høyre ---- */
+    .oversikt { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+    .ov-kart { position: relative; aspect-ratio: 1000 / 700; border-radius: 28px; overflow: hidden;
+      background: radial-gradient(120% 110% at 50% -10%, #2c2554 0%, #1a1737 55%, #121028 100%); }
+    .ov-kart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ov-kart svg path { fill: none; stroke: var(--tc); stroke-width: 2.2; opacity: .7; vector-effect: non-scaling-stroke; }
+    .ov-kart .tn { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; color: #fff; background: #1d1a3d; border: 2px solid var(--tc); border-radius: 999px; padding: .3rem .5rem;
+      line-height: 1.15; font-family: var(--font-body); font-size: .8rem; font-weight: 700; }
+    .ov-kart button.tn { cursor: pointer; }
+    .ov-kart button.tn:hover, .ov-kart button.tn:focus-visible, .ov-kart button.tn[aria-selected="true"] { background: var(--tc); color: #0e1220; outline: none; }
+    .ov-kart .center { background: var(--tc); color: #0e1220; border-radius: 22px; padding: .5rem .6rem; }
+    .ov-kart .center b { font-size: .95rem; font-weight: 800; }
+    .ov-kart .center small { font-size: .74rem; font-weight: 500; }
+    .ov-panels { background: var(--surface-container-low); border-left: 5px solid var(--primary); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .ov-panel[hidden] { display: none; }
+    .ov-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+    .ov-n { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--on-surface-variant); }
+    .ov-title { margin: var(--space-sm) 0 .2rem; font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+    .ov-kort { margin: 0 0 var(--space-sm); color: var(--on-surface-variant); line-height: 1.6; }
+    .ov-list { margin: 0 0 var(--space-sm); padding-left: 1.2em; display: grid; gap: .35rem; line-height: 1.5; }
+    .ov-panel .box p { margin: 0; line-height: 1.55; }
+    .ov-btns { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+    @media (max-width: 899px) {
+      .oversikt { grid-template-columns: 1fr; }
+      .ov-kart { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: .4rem; padding: var(--space-md); }
+      .ov-kart svg, .ov-kart .center { display: none; }
+      .ov-kart .tn { position: static !important; transform: none !important; width: auto !important; }
+    }
+
+    /* ---- Nivå: lav, middels, høy ---- */
+    .nivaa { margin-top: var(--space-md); }
+    .nivaa-h { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .chip { display: inline-block; padding: .15rem .7rem; border-radius: 999px; font-weight: 800; font-size: .85rem; }
+    .chip.lav { background: #cdeee5; color: #0b4a3d; }
+    .chip.middels { background: #ffe7a3; color: #5a4300; }
+    .chip.hoy { background: #ffc7b8; color: #6b1d0a; }
+    .flere { margin: var(--space-md) 0 0; }
+    .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .ovelse[data-filter="lav"] .nivaa:not(.nivaa-lav), .ovelse[data-filter="middels"] .nivaa:not(.nivaa-middels), .ovelse[data-filter="hoy"] .nivaa:not(.nivaa-hoy) { display: none; }
