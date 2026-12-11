@@ -1136,3 +1136,21 @@
     .intro-chips li:nth-child(5) { background: #cdeee5; color: #0b4a3d; }
     .intro p { margin: 0; }
     .intro .page-h { margin: 0 0 var(--space-sm) 0; }
+
+    /* Søkeboks øverst til høyre, Naturfag-lenke nederst til høyre */
+    .site-search { position: relative; flex: 0 1 13rem; min-width: 11rem; margin-left: auto; }
+    .topbar > .brand-row { flex: 1 1 auto; }
+    .site-search > i, .site-search > svg { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); width: 1.05rem; height: 1.05rem; color: var(--outline); pointer-events: none; }
+    .site-search input { width: 100%; box-sizing: border-box; padding: .6rem 1rem .6rem 2.45rem; border-radius: var(--rounded-full); border: 1.5px solid var(--outline-variant); background: var(--surface-container); color: var(--on-surface); font: inherit; font-size: .92rem; }
+    .site-search input:focus { outline: 2px solid var(--focus); outline-offset: 1px; background: var(--surface-container-low); }
+    .site-res { position: absolute; right: 0; top: calc(100% + .45rem); width: min(27rem, 92vw); max-height: 65vh; overflow: auto; background: var(--surface-container-low); border-radius: var(--rounded); box-shadow: var(--shadow-pink-deep); padding: .4rem; z-index: 60; }
+    .site-res[hidden] { display: none; }
+    .site-res a { display: block; padding: .55rem .75rem; border-radius: .7rem; color: var(--on-surface); text-decoration: none; }
+    .site-res a:hover, .site-res a.on { background: var(--surface-container); }
+    .site-res b { display: block; font-size: .95rem; }
+    .site-res small { display: block; color: var(--on-surface-variant); font-size: .8rem; line-height: 1.35; margin-top: .1rem; }
+    .site-res .tag { display: inline-block; margin: .25rem .3rem 0 0; padding: .05rem .55rem; border-radius: 999px; background: var(--primary-container); color: var(--on-primary-container); font-size: .74rem; font-weight: 700; }
+    .site-res .tomt { padding: .7rem .8rem; color: var(--on-surface-variant); font-size: .9rem; }
+    .site-res mark { background: var(--warning-soft); color: inherit; border-radius: .2em; }
+    .foot-right { display: flex; justify-content: flex-end; margin: .8rem 0 0; }
+    @media (max-width: 700px) { .site-search { flex: 1 1 100%; } .site-res { width: 100%; } }

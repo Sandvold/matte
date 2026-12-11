@@ -174,6 +174,32 @@ def tree_map(name):
             f'      <ul class="tree-list" style="--tc:{m["color"]}" aria-label="{esc(m["label"])}">' + ''.join(lis) + '</ul>')
 
 
+def sok_index(cfg, files):
+    """Søkeindeks for søkeboksen øverst: sider og delemner med #tagger. Bygges av de ferdige sidene."""
+    label = {}
+    for pg in cfg['pages']:
+        if pg.get('nav'):
+            label[pg['path']] = pg['nav']
+    rows = []
+    strip = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+    for pg in cfg['pages']:
+        if pg.get('noindex') or pg['path'] in ('/', '/404.html'):
+            continue
+        segs = [x for x in pg['path'].strip('/').split('/') if x]
+        name = label.get(pg['path']) or (pg.get('crumbs') or [[pg['title']]])[-1][0]
+        if segs and segs[-1] == 'oppgaver':
+            name = label.get('/' + '/'.join(segs[:-1]) + '/', name) + ' – oppgaver'
+        rows.append({'t': name, 'u': pg['path'], 'k': segs + ['side'], 'x': pg['description']})
+        html_page = files[out_file(pg['path'])]
+        for mo in re.finditer(r'<article class="card delemne" id="([\w-]+)">(.*?)</article>', html_page, re.S):
+            head = re.search(r'<p class="kicker">(.*?)</p>\s*<h2>(.*?)</h2>', mo.group(2), re.S)
+            if not head:
+                continue
+            rows.append({'t': ('Øv: ' if segs[-1] == 'oppgaver' else '') + strip(head.group(2)), 'u': pg['path'] + '#' + mo.group(1),
+                         'k': segs + ['delemne', mo.group(1)], 'x': strip(mo.group(2))[:1200], 'p': name})
+    return json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + '\n'
+
+
 def build():
     cfg = json.loads(read('src', 'pages.json'))
     layout = read('src', 'layout.html')
@@ -198,10 +224,9 @@ def build():
             cur = page['path'] == t['path'] or (t['path'] != '/' and page['path'].startswith(t['path']))
             cls = 'btn btn-primary btn-sm' if cur else 'btn btn-soft btn-sm'
             out.append(f'<a class="{cls}" href="{t["path"]}"' + (' aria-current="page"' if cur else '') + f'>{esc(t["topnav"])}</a>')
-        out.append('<a class="btn btn-soft btn-sm" href="https://naturfag.sandvold.as/">Naturfag ↗</a>')
         return '<nav class="topnav" aria-label="Hovedmeny">' + ''.join(out) + '</nav>'
     files = {}
-    css_v, core_v = ver('assets/site.css'), ver('assets/core.js')
+    css_v, core_v, sok_v = ver('assets/site.css'), ver('assets/core.js'), ver('assets/sok.js')
     for page in cfg['pages']:
         body = read('src', 'pages', page['body'] + '.html').rstrip('\n')
         import re as _re
@@ -217,7 +242,7 @@ def build():
             'title': esc(page['title']), 'description': esc(page['description']), 'url': url,
             'og_title': esc(page.get('og_title', page['title'])), 'site_name': esc(cfg['name']),
             'robots': '<meta name="robots" content="noindex,follow">\n  ' if page.get('noindex') else '',
-            'favicon': favicon.strip(), 'css_v': css_v, 'core_v': core_v, 'jsonld': jsonld(cfg, page),
+            'favicon': favicon.strip(), 'css_v': css_v, 'core_v': core_v, 'sok_v': sok_v, 'jsonld': jsonld(cfg, page),
             'header': header.replace('{{topnav}}', topnav(page)), 'crumbs': crumbs_html(page), 'body': body, 'footer': footer,
             'scripts': scripts, 'legacy': legacy,
         }
@@ -229,6 +254,7 @@ def build():
             out = re.sub(r'(href|src)="/(?!/)', lambda mo: f'{mo.group(1)}="{base}/', out)
         assert '{{' not in out.replace('{{sitenav}}', ''), f'Ubrukt plassholder i {page["path"]}'
         files[out_file(page['path'])] = out
+    files['assets/sok.json'] = sok_index(cfg, files)
     today = datetime.date.today().isoformat()
     urls = ''.join(
         f'  <url>\n    <loc>{cfg["site"]}{p["path"]}</loc>\n    <lastmod>{p.get("lastmod", today)}</lastmod>\n'

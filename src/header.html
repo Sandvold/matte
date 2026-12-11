@@ -14,6 +14,11 @@
           </button>
         </div>
       </div>
+      <form class="site-search" role="search" id="site-search" onsubmit="return false">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" id="site-q" placeholder="Søk eller bruk #tagg" aria-label="Søk på siden. Bruk #tagg for å finne temaer" autocomplete="off" enterkeyhint="search" aria-controls="site-res" aria-expanded="false">
+        <div class="site-res" id="site-res" hidden></div>
+      </form>
       <div class="hud-stats">
         <div class="xp-pill" aria-live="polite">
           <i data-lucide="sparkles" aria-hidden="true"></i>

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
   <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=ef198e8f">
+  <link rel="stylesheet" href="/assets/site.css?v=52fc54f8">
 </head>
 <body>
   <div class="page-shell">
@@ -45,6 +45,11 @@
           </button>
         </div>
       </div>
+      <form class="site-search" role="search" id="site-search" onsubmit="return false">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" id="site-q" placeholder="Søk eller bruk #tagg" aria-label="Søk på siden. Bruk #tagg for å finne temaer" autocomplete="off" enterkeyhint="search" aria-controls="site-res" aria-expanded="false">
+        <div class="site-res" id="site-res" hidden></div>
+      </form>
       <div class="hud-stats">
         <div class="xp-pill" aria-live="polite">
           <i data-lucide="sparkles" aria-hidden="true"></i>
@@ -58,7 +63,7 @@
           Nullstill fremdrift
         </button>
       </div>
-          <nav class="topnav" aria-label="Hovedmeny"><a class="btn btn-soft btn-sm" href="/">Forside</a><a class="btn btn-soft btn-sm" href="/8-trinn/">8. trinn</a><a class="btn btn-soft btn-sm" href="/9-trinn/">9. trinn</a><a class="btn btn-soft btn-sm" href="/10-trinn/">10. trinn</a><a class="btn btn-soft btn-sm" href="https://naturfag.sandvold.as/">Naturfag ↗</a></nav>
+          <nav class="topnav" aria-label="Hovedmeny"><a class="btn btn-soft btn-sm" href="/">Forside</a><a class="btn btn-soft btn-sm" href="/8-trinn/">8. trinn</a><a class="btn btn-soft btn-sm" href="/9-trinn/">9. trinn</a><a class="btn btn-soft btn-sm" href="/10-trinn/">10. trinn</a></nav>
     </header>
 
     <main>
@@ -88,8 +93,10 @@
         <a href="/9-trinn/">9. trinn</a>
         <a href="/10-trinn/">10. trinn</a>
       </nav>
+      <p class="foot-right"><a class="btn btn-soft btn-sm" href="https://naturfag.sandvold.as/">Naturfag ↗</a></p>
     </footer>
   </div>
   <script src="/assets/core.js?v=6eeccb15"></script>
+  <script defer src="/assets/sok.js?v=7abe68e1"></script>
 </body>
 </html>
