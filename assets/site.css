@@ -1064,3 +1064,4 @@
     .tree-map.corners.zoomed .tn:not(.leaf):not(.on):not(.center) { opacity: .35; }
     @media (prefers-reduced-motion: reduce) { .tree-map.corners .zoom-inner { transition: none; } }
     .tree-map.corners .zoom-out[hidden] { display: none; }
+    .steps s { text-decoration-thickness: 2px; text-decoration-color: #c0392b; opacity: .75; }

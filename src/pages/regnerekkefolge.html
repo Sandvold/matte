@@ -195,8 +195,8 @@
 
       <article class="card delemne" id="potenser">
   <div><p class="kicker">Delemne 5</p><h2>Potenser</h2></div>
-  <div class="box"><b class="lbl">Regler</b><ul><li>5<sup>3</sup> = 5 · 5 · 5 = 125. Tallet nede er grunntallet. Tallet oppe er eksponenten.</li><li>Gange: legg sammen eksponentene. 5<sup>2</sup> · 5<sup>3</sup> = 5<sup>5</sup>.</li><li>Dele: trekk fra eksponentene. <span class="frac"><span>4<sup>9</sup></span><span>4<sup>6</sup></span></span> = 4<sup>3</sup>.</li><li>Eksponent 0 gir 1: 11<sup>0</sup> = 1. Negativ eksponent: 3<sup>−3</sup> = <span class="frac"><span>1</span><span>3<sup>3</sup></span></span>.</li><li>Reglene gjelder bare når grunntallet er det samme.</li></ul></div>
-  <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
+  <div class="box"><b class="lbl">Regler</b><ul><li>5<sup>3</sup> = 5 · 5 · 5 = 125. Tallet nede er grunntallet. Tallet oppe er eksponenten.</li><li>Gange: legg sammen eksponentene. 5<sup>2</sup> · 5<sup>3</sup> = 5<sup>5</sup>.</li><li>Dele: trekk fra eksponentene. <span class="frac"><span>4<sup>9</sup></span><span>4<sup>6</sup></span></span> = 4<sup>3</sup>.</li><li>Eksponent 0 gir 1: 11<sup>0</sup> = 1. Negativ eksponent: 3<sup>−3</sup> = <span class="frac"><span>1</span><span>3<sup>3</sup></span></span>.</li><li>Forkorte: like faktorer oppe og nede stryker hverandre. <span class="frac"><span>4 · 4 · 4</span><span>4 · 4</span></span> = 4.</li><li>Reglene gjelder bare når grunntallet er det samme.</li></ul></div>
+  <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
       <li><span class="n">1</span><span class="e"><span class="frac"><span>5<sup>2</sup> · 5<sup>3</sup></span><span>5<sup>4</sup></span></span> + 2 · 3<sup>2</sup></span><span class="w">To ledd. I det første leddet er grunntallet det samme.</span></li>
@@ -212,7 +212,55 @@
       <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
     </div>
   </div>
-  <div class="box husk"><b class="lbl">Husk</b><ul><li>Potens regnes før gange: 2 · 3<sup>2</sup> = 2 · 9 = 18.</li><li>4<sup>3</sup> er ikke 4 · 3. Det er 4 · 4 · 4 = 64.</li></ul></div>
+  <p class="kicker">Eksempel 2. Forkorte med samme grunntall, steg for steg</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>4<sup>9</sup></span><span>4<sup>6</sup></span></span></span><span class="w">Samme grunntall oppe og nede. Vi skriver potensene ut.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4</span><span>4 · 4 · 4 · 4 · 4 · 4</span></span></span><span class="w">4<sup>9</sup> er ni firere. 4<sup>6</sup> er seks firere.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span><s>4 · 4 · 4 · 4 · 4 · 4</s> · 4 · 4 · 4</span><span><s>4 · 4 · 4 · 4 · 4 · 4</s></span></span></span><span class="w">Vi forkorter. Hver 4 oppe stryker en 4 nede. Seks par forsvinner.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span>4 · 4 · 4</span><span>1</span></span></span><span class="w">Nede er alle firerne strøket. Det står 1 igjen.</span></li>
+      <li><span class="n">5</span><span class="e">= 4 · 4 · 4 = 4<sup>3</sup></span><span class="w">Tre firere igjen. Det er det samme som 9 − 6 = 3.</span></li>
+      <li><span class="n">6</span><span class="e">= 64</span><span class="w">4 · 4 · 4 = 64.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 3. Forkorte med to grunntall</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>2<sup>5</sup> · 3<sup>4</sup></span><span>2<sup>3</sup> · 3<sup>6</sup></span></span></span><span class="w">To ulike grunntall. Vi forkorter ett grunntall om gangen.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>2<sup>5</sup></span><span>2<sup>3</sup></span></span> · <span class="frac"><span>3<sup>4</sup></span><span>3<sup>6</sup></span></span></span><span class="w">Del opp i én brøk for hvert grunntall.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span>2 · 2 · <s>2 · 2 · 2</s></span><span><s>2 · 2 · 2</s></span></span> · <span class="frac"><span><s>3 · 3 · 3 · 3</s></span><span><s>3 · 3 · 3 · 3</s> · 3 · 3</span></span></span><span class="w">Skriv ut og stryk like faktorer oppe og nede.</span></li>
+      <li><span class="n">4</span><span class="e">= 2 · 2 · <span class="frac"><span>1</span><span>3 · 3</span></span></span><span class="w">Igjen: to toere oppe og to treere nede.</span></li>
+      <li><span class="n">5</span><span class="e">= <span class="frac"><span>2<sup>2</sup></span><span>3<sup>2</sup></span></span></span><span class="w">Skriv som én brøk.</span></li>
+      <li><span class="n">6</span><span class="e">= <span class="frac"><span>4</span><span>9</span></span></span><span class="w">2<sup>2</sup> = 4 og 3<sup>2</sup> = 9. Brøken kan ikke forkortes mer.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 4. Når det blir flest nede</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>2<sup>2</sup> · 2<sup>3</sup></span><span>2<sup>8</sup></span></span></span><span class="w">Samme grunntall. Start med telleren.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>2<sup>5</sup></span><span>2<sup>8</sup></span></span></span><span class="w">Gange: legg sammen eksponentene. 2 + 3 = 5.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span><s>2 · 2 · 2 · 2 · 2</s></span><span><s>2 · 2 · 2 · 2 · 2</s> · 2 · 2 · 2</span></span></span><span class="w">Skriv ut og stryk fem toere oppe mot fem toere nede.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span>1</span><span>2 · 2 · 2</span></span></span><span class="w">Tre toere igjen nede.</span></li>
+      <li><span class="n">5</span><span class="e">= <span class="frac"><span>1</span><span>2<sup>3</sup></span></span></span><span class="w">Samme som 2<sup>−3</sup>.</span></li>
+      <li><span class="n">6</span><span class="e">= <span class="frac"><span>1</span><span>8</span></span></span><span class="w">2<sup>3</sup> = 8.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <div class="box husk"><b class="lbl">Husk</b><ul><li>Potens regnes før gange: 2 · 3<sup>2</sup> = 2 · 9 = 18.</li><li>4<sup>3</sup> er ikke 4 · 3. Det er 4 · 4 · 4 = 64.</li><li>Du kan bare forkorte faktorer, ikke ledd. <span class="frac"><span>2 · 5</span><span>2 · 3</span></span> = <span class="frac"><span>5</span><span>3</span></span>, men <span class="frac"><span>2 + 5</span><span>2 + 3</span></span> kan ikke forkortes.</li></ul></div>
   <details class="curriculum-details oppgaver"><summary>Oppgaver (16)</summary>
     <div class="oppg-boks">
     <ol class="oppg-liste">
