@@ -28,7 +28,7 @@ Ikke ferdig ennå ("Kommer snart"): 8. trinn Likninger og ulikheter og Funksjone
 
 ## Regler fra Kristoffer
 - **Utseendet endres ikke uten at han ber om det.** Mindre er mer. Ikke vær proaktiv med store endringer midt i en gjennomgang. Vis skjermbilder før store designendringer.
-- Ikke podcast, sanger, tegneserier eller quiz-spill i matteportalen. Ikke gjenta samme spill på flere sider.
+- Ikke podcast, sanger eller tegneserier i matteportalen. Ikke gjenta samme spill på flere sider.
 - Alltid sjekk mobil (390 px). Alle tekster må ligge inni rutene i tankekartene.
 - Én `h1` per side. Tittel 30–70 tegn, beskrivelse 60–170 tegn. Absolutte ressursstier. Viktig tekst som statisk HTML.
 - XP gis med `awardTask(id, poeng)` én gang per id.
