@@ -386,12 +386,41 @@
       <article class="card delemne" id="brok">
   <div><p class="kicker">Delemne 8</p><h2>Brøkregning</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>Primtallsfaktoriser teller og nevner. Stryk like faktorer oppe og nede.</li><li>Gange brøker: stryk like faktorer først. Gang så teller med teller og nevner med nevner.</li><li>Dele på en brøk: snu den bakerste brøken og gang.</li><li>Svaret skal være ferdig forkortet. La det stå som brøk.</li></ul></div>
-  <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
+  <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
       <li><span class="n">1</span><span class="e"><span class="frac"><span>10</span><span>3</span></span> · <span class="frac"><span>21</span><span>14</span></span></span><span class="w">Vi vil stryke like faktorer før vi ganger.</span></li>
       <li><span class="n">2</span><span class="e">= <span class="frac"><span>2 · 5</span><span>3</span></span> · <span class="frac"><span>3 · 7</span><span>2 · 7</span></span></span><span class="w">Vi primtallsfaktoriserer. 10 = 2 · 5, 21 = 3 · 7 og 14 = 2 · 7.</span></li>
       <li><span class="n">3</span><span class="e">= 5</span><span class="w">Vi stryker 2, 3 og 7 oppe og nede. Det står 5 igjen.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 2. Forkorte en brøk</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>84</span><span>126</span></span></span><span class="w">Vi primtallsfaktoriserer teller og nevner.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>2 · 2 · 3 · 7</span><span>2 · 3 · 3 · 7</span></span></span><span class="w">84 = 2 · 2 · 3 · 7 og 126 = 2 · 3 · 3 · 7.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span><s>2</s> · 2 · <s>3</s> · <s>7</s></span><span><s>2</s> · <s>3</s> · 3 · <s>7</s></span></span></span><span class="w">Vi stryker like faktorer oppe og nede: 2, 3 og 7.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span>2</span><span>3</span></span></span><span class="w">Det står 2 igjen oppe og 3 igjen nede. Brøken kan ikke forkortes mer.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 3. Dele med en brøk</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>8</span><span>15</span></span> delt på <span class="frac"><span>4</span><span>5</span></span></span><span class="w">Vi snur den bakerste brøken og ganger.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>8</span><span>15</span></span> · <span class="frac"><span>5</span><span>4</span></span></span><span class="w"><span class="frac"><span>4</span><span>5</span></span> snus til <span class="frac"><span>5</span><span>4</span></span>.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span>2 · 2 · 2</span><span>3 · 5</span></span> · <span class="frac"><span>5</span><span>2 · 2</span></span></span><span class="w">Vi primtallsfaktoriserer: 8 = 2 · 2 · 2, 15 = 3 · 5 og 4 = 2 · 2.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span><s>2 · 2</s> · 2</span><span>3 · <s>5</s></span></span> · <span class="frac"><span><s>5</s></span><span><s>2 · 2</s></span></span></span><span class="w">Vi stryker to toere og en femmer, på tvers av brøkene.</span></li>
+      <li><span class="n">5</span><span class="e">= <span class="frac"><span>2</span><span>3</span></span></span><span class="w">Det står 2 igjen oppe og 3 igjen nede.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
