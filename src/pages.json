@@ -11,7 +11,10 @@
       "topnav": "Forside",
       "nav": "Forside",
       "priority": "1.0",
-      "changefreq": "weekly"
+      "changefreq": "weekly",
+      "scripts": [
+        "matte"
+      ]
     },
     {
       "path": "/8-trinn/",

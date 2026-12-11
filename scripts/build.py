@@ -86,7 +86,7 @@ def corners_map(m):
     """Fire temaer i hjørnene, delemnene som løse noder rundt hvert tema. JS (matte.js) gir zoom inn og ut."""
     import math
     W, H = 1000, 780
-    centers = [(262, 205), (738, 205), (262, 575), (738, 575)]
+    centers = [(262, 205), (738, 205), (262, 575), (738, 575)] if len(m['topics']) == 4 else [(262, 205), (738, 205), (500, 585)]
     boxes = []   # (x, y, halv bredde, halv høyde) for overlapp-sjekk
     paths, nodes, lis = [], [], []
     px = lambda v: f'{v / 10:.2f}%'
@@ -101,12 +101,12 @@ def corners_map(m):
         # delemnene på en ellipse rundt temaet; annenhver node litt nærmere, så de ikke overlapper
         for j, c in enumerate(t['children']):
             ang = math.radians(-90 + (j + 0.5) * 360 / n + (180 / n if False else 0))
-            rx, ry = (186, 160) if j % 2 == 0 else (170, 108)
+            rx, ry = ((186, 160) if j % 2 == 0 else (170, 108)) if n > 6 else (190, 140)
             x, y = tx + rx * math.cos(ang), ty + ry * math.sin(ang)
             paths.append(f'<path style="--tc:{col}" class="thin" d="M{tx},{ty} L{x:.0f},{y:.0f}"/>')
             nodes.append(f'<a class="tn leaf" style="--tc:{col};left:{px(x)};top:{py(y)};width:{px(124)}" href="{c["href"]}">{esc(c["name"])}</a>')
             boxes.append((c['name'], x, y, 62, 22))
-        soon = '<small class="snart">Kommer snart</small>' if t['soon'] else f'<small class="ant">{n} delemner</small>'
+        soon = '<small class="snart">Kommer snart</small>' if t['soon'] else f'<small class="ant">{n} {esc(m.get('unit', 'delemner'))}</small>'
         kort = f'<small class="kort">{esc(t["short"])}</small>'
         apne = '<small class="apne">Åpne temaet →</small>'
         cls = 'tn topic' + (' soon' if t['soon'] else '')

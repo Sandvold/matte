@@ -1,10 +1,11 @@
 {
   "center": {
     "name": "Matematikk",
-    "short": "8.–10. trinn"
+    "short": "Velg et trinn"
   },
   "color": "#7fdcc9",
   "label": "Tankekart over matematikk på ungdomsskolen",
+  "layout": "corners",
   "topics": [
     {
       "id": "8",
@@ -12,7 +13,24 @@
       "short": "Regnerekkefølge, algebra, likninger og funksjoner.",
       "href": "/8-trinn/",
       "soon": false,
-      "children": []
+      "children": [
+        {
+          "name": "Regnerekkefølge",
+          "href": "/8-trinn/regnerekkefolge/"
+        },
+        {
+          "name": "Algebra",
+          "href": "/8-trinn/algebra/"
+        },
+        {
+          "name": "Likninger og ulikheter",
+          "href": "/8-trinn/"
+        },
+        {
+          "name": "Funksjoner",
+          "href": "/8-trinn/"
+        }
+      ]
     },
     {
       "id": "9",
@@ -20,7 +38,28 @@
       "short": "Geometri, sannsynlighet, statistikk og måleenheter.",
       "href": "/9-trinn/",
       "soon": false,
-      "children": []
+      "children": [
+        {
+          "name": "Plangeometri",
+          "href": "/9-trinn/"
+        },
+        {
+          "name": "Romgeometri",
+          "href": "/9-trinn/"
+        },
+        {
+          "name": "Sannsynlighet",
+          "href": "/9-trinn/"
+        },
+        {
+          "name": "Statistikk",
+          "href": "/9-trinn/"
+        },
+        {
+          "name": "Sammensatte måleenheter",
+          "href": "/9-trinn/"
+        }
+      ]
     },
     {
       "id": "10",
@@ -28,7 +67,29 @@
       "short": "Likningssett, algebra, økonomi, funksjoner og modellering.",
       "href": "/10-trinn/",
       "soon": false,
-      "children": []
+      "children": [
+        {
+          "name": "Likningssett",
+          "href": "/10-trinn/"
+        },
+        {
+          "name": "Mer algebra",
+          "href": "/10-trinn/"
+        },
+        {
+          "name": "Personlig økonomi",
+          "href": "/10-trinn/"
+        },
+        {
+          "name": "Funksjoner",
+          "href": "/10-trinn/"
+        },
+        {
+          "name": "Modellering og Python",
+          "href": "/10-trinn/"
+        }
+      ]
     }
-  ]
+  ],
+  "unit": "temaer"
 }
