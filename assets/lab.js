@@ -1,6 +1,6 @@
-// Matteportalen – interaktiv testlab (/demo/):
+// Matteportalen – felles motor for «Prøv selv»-laber:
 // 1. Knekk uttrykket (regnerekkefølge og føring steg for steg)
-// 2. Areal- og fliselab (aktiv utganging, minus foran parentes med flis-snuing/nullpar, og faktorisering)
+// 2. Fliselab (aktiv utganging, minus foran parentes med flis-snuing/nullpar, og faktorisering)
 (function () {
   window.matte = window.matte || { hooks: { boot: [], render: [], reset: [] } };
 
@@ -9,10 +9,11 @@
   function isSolved(id) { return typeof appState !== 'undefined' && appState.solvedIds.indexOf(id) !== -1; }
 
   // =========================================================================
-  // FANER MELLOM LABBENE
+  // FANER PÅ /demo/ (kun hvis siden har [data-demo-tab])
   // =========================================================================
   function initTabs() {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-demo-tab]'));
+    if (!tabs.length) return;
     tabs.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-demo-tab');
@@ -217,27 +218,28 @@
     if (n.t === 'paren') return '<span class="k-node k-paren">(' + renderKnekkNode(n.x, path + '.x', false) + ')</span>';
     if (n.t === 'sqrt') {
       if (isReady(n)) {
-        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">√<span class="rad">' + fmtNum(n.x.v, false) + '</span></button>';
+        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="Kvadratrot av ' + fmtNum(n.x.v, false) + '">√<span class="rad">' + fmtNum(n.x.v, false) + '</span></button>';
       }
       return '<span class="k-node">√<span class="rad">' + renderKnekkNode(n.x, path + '.x', false) + '</span></span>';
     }
     if (n.t === 'pow') {
       if (isReady(n)) {
-        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">' + fmtNum(n.b.v, true) + '<sup>' + n.e + '</sup></button>';
+        return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="' + fmtNum(n.b.v, false) + ' opphøyd i ' + n.e + '">' + fmtNum(n.b.v, true) + '<sup>' + n.e + '</sup></button>';
       }
       return '<span class="k-node">' + renderKnekkNode(n.b, path + '.b', true) + '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="Opphøyd i ' + n.e + '"><sup>' + n.e + '</sup></button></span>';
     }
     if (n.t === 'bin') {
       if (n.op === 'frac') {
         if (isReady(n)) {
-          return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '"><span class="frac"><span>' + fmtNum(n.l.v, false) + '</span><span>' + fmtNum(n.r.v, false) + '</span></span></button>';
+          return '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="' + fmtNum(n.l.v, false) + ' delt på ' + fmtNum(n.r.v, false) + '"><span class="frac"><span>' + fmtNum(n.l.v, false) + '</span><span>' + fmtNum(n.r.v, false) + '</span></span></button>';
         }
         return '<span class="k-node"><span class="frac"><span>' + renderKnekkNode(n.l, path + '.l', false) + '</span><span>' + renderKnekkNode(n.r, path + '.r', false) + '</span></span></span>';
       }
+      var opName = n.op === '+' ? 'pluss' : (n.op === '-' ? 'minus' : 'gange');
       var cls = 'k-node' + (sel ? ' active-sub' : '');
       return '<span class="' + cls + '">' +
         renderKnekkNode(n.l, path + '.l', false) +
-        '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '">' + opSymbol(n.op) + '</button>' +
+        '<button type="button" class="k-op-btn' + (sel ? ' selected' : '') + '" data-kpath="' + path + '" aria-label="' + opName + '">' + opSymbol(n.op) + '</button>' +
         renderKnekkNode(n.r, path + '.r', true) +
         '</span>';
     }
@@ -248,7 +250,7 @@
     var box = $('knekk-rounds');
     if (!box) return;
     box.innerHTML = KNEKK_ROUNDS.map(function (r, idx) {
-      var done = isSolved('demo_knekk_' + idx);
+      var done = isSolved('lab_knekk_' + (idx + 1));
       var on = idx === kRound;
       return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-kround="' + idx + '">' +
         r.label + (done ? ' ✓' : '') + '</button>';
@@ -263,7 +265,7 @@
     var traceEl = $('knekk-trace');
     var askEl = $('knekk-ask');
     var nextBtn = $('knekk-next');
-    if (!exprEl) return;
+    if (!exprEl || !kTree) return;
 
     if (kTree.t === 'num') {
       exprEl.innerHTML = '<span class="k-done-val">= ' + fmtNum(kTree.v, false) + '</span>';
@@ -334,7 +336,7 @@
     $('knekk-ask').hidden = true;
 
     if (kTree.t === 'num') {
-      var taskId = 'demo_knekk_' + kRound;
+      var taskId = 'lab_knekk_' + (kRound + 1);
       var first = !isSolved(taskId);
       if (typeof awardTask === 'function') awardTask(taskId, 15);
       showKnekkFb('ok', 'Knekt på ' + (kTrace.length - 1) + ' steg! Se den ferdige føringen under.' + (first ? ' +15 XP' : ''));
@@ -347,6 +349,7 @@
 
   // again = true: samme uttrykk på nytt. Ellers trekkes nye tall.
   function startKnekk(idx, again) {
+    if (!$('knekk-expr')) return;
     kRound = idx;
     if (!again || !kOrig[idx]) kOrig[idx] = JSON.stringify(KNEKK_ROUNDS[idx].make());
     kTree = JSON.parse(kOrig[idx]);
@@ -356,6 +359,15 @@
     showKnekkFb('', '');
     renderKnekkRounds();
     renderKnekk();
+  }
+
+  function initKnekk() {
+    if (!$('knekk-expr')) return;
+    $('knekk-ask').addEventListener('submit', submitKnekkStep);
+    $('knekk-cancel').addEventListener('click', function () { kSelectedPath = null; $('knekk-ask').hidden = true; renderKnekk(); });
+    $('knekk-restart').addEventListener('click', function () { startKnekk(kRound, true); });
+    $('knekk-next').addEventListener('click', function () { if (kRound < KNEKK_ROUNDS.length - 1) startKnekk(kRound + 1); });
+    startKnekk(0);
   }
 
   // =========================================================================
@@ -373,7 +385,6 @@
     return parts.length ? parts.join(' ') : '0';
   }
 
-  // Parser lineære uttrykk med x og konstanter i vilkårlig rekkefølge, f.eks. "3x + 12", "12 + 3x", "-2x + 3", "x - 3"
   function parseLin(raw) {
     var s = String(raw || '').toLowerCase().replace(/[−–]/g, '-').replace(/[·×*]/g, '').replace(/\s+/g, '');
     if (!s || !/^[0-9x+\-]+$/.test(s)) return null;
@@ -408,14 +419,14 @@
     { a: 5, b: 1, c: 2 }
   ];
   var utIdx = 0;
-  var utState = 'empty'; // 'empty' | 'hint' | 'guess' | 'ok'
+  var utState = 'empty';
   var utGuess = null;
 
   function renderUtRounds() {
     var box = $('ut-rounds');
     if (!box) return;
     box.innerHTML = UT_CHALLENGES.map(function (ch, idx) {
-      var done = isSolved('demo_areal_ut_' + idx);
+      var done = isSolved('lab_areal_ut_' + (idx + 1));
       var on = idx === utIdx;
       return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-uround="' + idx + '">' +
         ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ')' + (done ? ' ✓' : '') + '</button>';
@@ -477,10 +488,11 @@
   }
 
   function loadUtChallenge(idx) {
+    if (!$('ut-stage')) return;
     utIdx = idx % UT_CHALLENGES.length;
     var ch = UT_CHALLENGES[utIdx];
     utGuess = null;
-    utState = isSolved('demo_areal_ut_' + utIdx) ? 'ok' : 'empty';
+    utState = isSolved('lab_areal_ut_' + (utIdx + 1)) ? 'ok' : 'empty';
     $('ut-chal-q').textContent = ch.a + '(' + fmtBx(ch.b) + ' + ' + ch.c + ') =';
     $('ut-chal-inp').value = '';
     var fb = $('ut-chal-fb');
@@ -507,7 +519,7 @@
       return;
     }
     if (parsed.x === ab && parsed.c === ac) {
-      var id = 'demo_areal_ut_' + utIdx;
+      var id = 'lab_areal_ut_' + (utIdx + 1);
       var first = !isSolved(id);
       if (typeof awardTask === 'function') awardTask(id, 15);
       utState = 'ok';
@@ -542,7 +554,7 @@
     { expr: '3x − 2 − (2x − 4)', outX: 3, outC: -2, inX: 2, inC: -4 }
   ];
   var minIdx = 0;
-  var minStep = 0; // 0 = før snuing, 1 = snudd (evt. med nullpar), 2 = nullpar fjernet
+  var minStep = 0;
   var minJustFlipped = false;
 
   function tileHtml(kind, extraCls) {
@@ -572,7 +584,7 @@
     var box = $('min-rounds');
     if (!box) return;
     box.innerHTML = MIN_ROUNDS.map(function (r, idx) {
-      var done = isSolved('demo_areal_min_' + idx);
+      var done = isSolved('lab_areal_min_' + (idx + 1));
       var on = idx === minIdx;
       return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-mround="' + idx + '">' +
         r.expr + (done ? ' ✓' : '') + '</button>';
@@ -614,7 +626,6 @@
       var fx = -r.inX, fc = -r.inC;
       var flipCls = minJustFlipped ? 'flipped' : '';
       var tiles = '';
-      // Bygg alle fliser og marker nullpar med grønn ring
       var outXPos = r.outX > 0, outCPos = r.outC > 0;
       var i;
       for (i = 0; i < Math.abs(r.outX); i++) tiles += tileHtml(outXPos ? 'px' : 'nx', i < np.x ? 'pair-hl' : '');
@@ -650,13 +661,14 @@
   }
 
   function loadMinRound(idx) {
+    if (!$('min-stage')) return;
     minIdx = idx % MIN_ROUNDS.length;
     minStep = 0;
     minJustFlipped = false;
     $('min-chal-inp').value = '';
     var fb = $('min-chal-fb');
     var r = MIN_ROUNDS[minIdx];
-    if (isSolved('demo_areal_min_' + minIdx)) {
+    if (isSolved('lab_areal_min_' + (minIdx + 1))) {
       fb.className = 'feedback-box show ok';
       fb.textContent = 'Løst! ' + r.expr + ' = ' + fmtLin(r.outX - r.inX, r.outC - r.inC) + '.';
     } else {
@@ -675,11 +687,11 @@
     var fb = $('min-chal-fb');
     if (!parsed) {
       fb.className = 'feedback-box show err';
-      fb.textContent = 'Skriv et uttrykk som f.eks. 3x − 3.';
+      fb.textContent = 'Skriv et uttrykk som f.eks. 2x − 1.';
       return;
     }
     if (parsed.x === wantX && parsed.c === wantC) {
-      var id = 'demo_areal_min_' + minIdx;
+      var id = 'lab_areal_min_' + (minIdx + 1);
       var first = !isSolved(id);
       if (typeof awardTask === 'function') awardTask(id, 15);
       minStep = nullPairsCount(r).total > 0 ? 2 : 1;
@@ -693,6 +705,43 @@
     } else {
       fb.className = 'feedback-box show err';
       fb.textContent = 'Ikke helt. Bruk «Snu fortegn» og «Fjern nullpar» for å se hvilke fliser som blir igjen.';
+    }
+  }
+
+  function initArealGangeUt() {
+    if (!$('ut-stage') && !$('min-stage')) return;
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-areal-mode]'));
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = btn.getAttribute('data-areal-mode');
+        modeBtns.forEach(function (b) {
+          var on = b === btn;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.className = 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft');
+        });
+        if ($('areal-mode-ut')) $('areal-mode-ut').hidden = m !== 'ut';
+        if ($('areal-mode-min')) $('areal-mode-min').hidden = m !== 'min';
+        if (m === 'ut') renderUt();
+        else if (m === 'min') renderMin();
+      });
+    });
+
+    if ($('ut-chal-form')) {
+      $('ut-chal-form').addEventListener('submit', checkUtChallenge);
+      $('ut-hint-btn').addEventListener('click', function () {
+        if (utState === 'ok') return;
+        utState = utState === 'hint' ? 'empty' : 'hint';
+        renderUt();
+      });
+      loadUtChallenge(0);
+    }
+
+    if ($('min-chal-form')) {
+      $('min-flip-btn').addEventListener('click', doMinFlip);
+      $('min-cancel-btn').addEventListener('click', doMinCancel);
+      $('min-reset-btn').addEventListener('click', function () { minStep = 0; renderMin(); });
+      $('min-chal-form').addEventListener('submit', checkMinChallenge);
+      loadMinRound(0);
     }
   }
 
@@ -713,7 +762,7 @@
     var box = $('fak-rounds');
     if (!box) return;
     box.innerHTML = FAK_ROUNDS.map(function (r, idx) {
-      var done = isSolved('demo_areal_fak_' + idx);
+      var done = isSolved('lab_areal_fak_' + (idx + 1));
       var on = idx === fakIdx;
       return '<button type="button" class="btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft') + '" data-fround="' + idx + '">' +
         r.bx + 'x + ' + r.c + (done ? ' ✓' : '') + '</button>';
@@ -789,7 +838,7 @@
       fb.className = 'feedback-box show';
       fb.textContent = 'Flisene går opp i ' + r + ' rader: ' + r + '(' + fmtBx(qx) + ' + ' + qc + '). Men kan du lage enda flere rader for å faktorisere helt?';
     } else {
-      var id = 'demo_areal_fak_' + fakIdx;
+      var id = 'lab_areal_fak_' + (fakIdx + 1);
       var first = !isSolved(id);
       if (typeof awardTask === 'function') awardTask(id, 15);
       fb.className = 'feedback-box show ok';
@@ -798,54 +847,22 @@
     }
   }
 
-  function initAreal() {
-    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-areal-mode]'));
-    modeBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var m = btn.getAttribute('data-areal-mode');
-        modeBtns.forEach(function (b) {
-          var on = b === btn;
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          b.className = 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-soft');
-        });
-        $('areal-mode-ut').hidden = m !== 'ut';
-        $('areal-mode-min').hidden = m !== 'min';
-        $('areal-mode-fak').hidden = m !== 'fak';
-        if (m === 'ut') renderUt();
-        else if (m === 'min') renderMin();
-        else { renderFakRounds(); renderFak(); }
-      });
-    });
-
-    $('ut-chal-form').addEventListener('submit', checkUtChallenge);
-    $('ut-hint-btn').addEventListener('click', function () {
-      if (utState === 'ok') return;
-      utState = utState === 'hint' ? 'empty' : 'hint';
-      renderUt();
-    });
-
-    $('min-flip-btn').addEventListener('click', doMinFlip);
-    $('min-cancel-btn').addEventListener('click', doMinCancel);
-    $('min-reset-btn').addEventListener('click', function () { minStep = 0; renderMin(); });
-    $('min-chal-form').addEventListener('submit', checkMinChallenge);
-
+  function initArealFak() {
+    if (!$('fak-stage')) return;
     $('fak-minus').addEventListener('click', function () { if (fakRows > 1) { fakRows--; renderFak(); } });
     $('fak-plus').addEventListener('click', function () { if (fakRows < 6) { fakRows++; renderFak(); } });
-
-    loadUtChallenge(0);
-    loadMinRound(0);
     renderFakRounds();
     renderFak();
   }
 
+  // Eksporter generator-test for uavhengig kontroll
+  window.matte.labTest = { rounds: KNEKK_ROUNDS, validPaths: validPaths, getByPath: getByPath, evalReady: evalReady, replaceAtPath: replaceAtPath };
+
   document.addEventListener('DOMContentLoaded', function () {
     initTabs();
-    $('knekk-ask').addEventListener('submit', submitKnekkStep);
-    $('knekk-cancel').addEventListener('click', function () { kSelectedPath = null; $('knekk-ask').hidden = true; renderKnekk(); });
-    $('knekk-restart').addEventListener('click', function () { startKnekk(kRound, true); });
-    $('knekk-next').addEventListener('click', function () { if (kRound < KNEKK_ROUNDS.length - 1) startKnekk(kRound + 1); });
-    startKnekk(0);
-    initAreal();
+    initKnekk();
+    initArealGangeUt();
+    initArealFak();
 
     function syncProgress() {
       renderKnekkRounds();
@@ -856,11 +873,10 @@
     window.matte.hooks.render.push(syncProgress);
     window.matte.hooks.reset.push(function () {
       syncProgress();
-      startKnekk(kRound);
-      loadUtChallenge(utIdx);
-      loadMinRound(minIdx);
-      fakRows = 1;
-      renderFak();
+      if ($('knekk-expr')) startKnekk(kRound, true);
+      if ($('ut-stage')) loadUtChallenge(utIdx);
+      if ($('min-stage')) loadMinRound(minIdx);
+      if ($('fak-stage')) { fakRows = 1; renderFak(); }
     });
   });
 })();

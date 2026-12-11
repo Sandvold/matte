@@ -92,7 +92,7 @@ def static():
     want = {cfg['site'] + p['path'] for p in cfg['pages'] if p.get('sitemap', True) and not p.get('noindex')}
     if in_sm != want: err(f'sitemap avviker: {sorted(in_sm ^ want)}')
     # js-filer har gyldig syntaks (node)
-    for js in ('core', 'matte'):
+    for js in ('core', 'matte', 'lab', 'sok'):
         r = subprocess.run(['node', '--check', os.path.join(ROOT, 'assets', js + '.js')], capture_output=True, text=True)
         if r.returncode: err(f'assets/{js}.js: {r.stderr.strip()[:300]}')
 

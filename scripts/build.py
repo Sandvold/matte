@@ -191,12 +191,13 @@ def sok_index(cfg, files):
             name = label.get('/' + '/'.join(segs[:-1]) + '/', name) + ' – oppgaver'
         rows.append({'t': name, 'u': pg['path'], 'k': segs + ['side'], 'x': pg['description']})
         html_page = files[out_file(pg['path'])]
-        for mo in re.finditer(r'<article class="card delemne" id="([\w-]+)">(.*?)</article>', html_page, re.S):
-            head = re.search(r'<p class="kicker">(.*?)</p>\s*<h2>(.*?)</h2>', mo.group(2), re.S)
+        for mo in re.finditer(r'<article class="card (delemne|lab-card)" id="([\w-]+)">(.*?)</article>', html_page, re.S):
+            head = re.search(r'<p class="kicker">(.*?)</p>\s*<h2>(.*?)</h2>', mo.group(3), re.S)
             if not head:
                 continue
-            rows.append({'t': ('Øv: ' if segs[-1] == 'oppgaver' else '') + strip(head.group(2)), 'u': pg['path'] + '#' + mo.group(1),
-                         'k': segs + ['delemne', mo.group(1)], 'x': strip(mo.group(2))[:1200], 'p': name})
+            kind = 'lab' if mo.group(1) == 'lab-card' else 'delemne'
+            rows.append({'t': ('Øv: ' if segs[-1] == 'oppgaver' else '') + strip(head.group(2)), 'u': pg['path'] + '#' + mo.group(2),
+                         'k': segs + [kind, mo.group(2)], 'x': strip(mo.group(3))[:1200], 'p': name})
     return json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
@@ -232,6 +233,8 @@ def build():
         body = read('src', 'pages', page['body'] + '.html').rstrip('\n')
         import re as _re
         body = _re.sub(r'\{\{map:(\w+)\}\}', lambda mo: tree_map(mo.group(1)), body)
+        body = _re.sub(r'\{\{lab:([\w-]+)\}\}', lambda mo: read('src', 'labs', mo.group(1) + '.html').rstrip('\n'), body)
+        styles = ''.join(f'  <link rel="stylesheet" href="/assets/{n}.css?v={ver(f"assets/{n}.css")}">\n' for n in page.get('styles', []))
         scripts = ''.join(f'  <script src="/assets/{n}.js?v={ver(f"assets/{n}.js")}"></script>\n' for n in page.get('scripts', []))
         legacy = ''
         if page.get('legacy'):
@@ -243,7 +246,7 @@ def build():
             'title': esc(page['title']), 'description': esc(page['description']), 'url': url,
             'og_title': esc(page.get('og_title', page['title'])), 'site_name': esc(cfg['name']),
             'robots': '<meta name="robots" content="noindex,follow">\n  ' if page.get('noindex') else '',
-            'favicon': favicon.strip(), 'css_v': css_v, 'core_v': core_v, 'sok_v': sok_v, 'jsonld': jsonld(cfg, page),
+            'favicon': favicon.strip(), 'css_v': css_v, 'core_v': core_v, 'sok_v': sok_v, 'styles': styles, 'jsonld': jsonld(cfg, page),
             'header': header.replace('{{topnav}}', topnav(page)), 'crumbs': crumbs_html(page), 'body': body, 'footer': footer,
             'scripts': scripts, 'legacy': legacy,
         }

@@ -58,4 +58,23 @@ Før noe skrives, regner `gen/regler.py` hver deloppgave på nytt med sympy, uav
 Kjøringen skriver hvor mange deloppgaver som ble regnet på nytt og hvor mange som ble hoppet over (ord- og forklaringsoppgaver). Brudd stopper generatoren. Når du skriver en ny generator, må uttrykket stå som ren tekst i `text`, ellers hoppes det over og blir ikke kontrollert.
 
 ## Søk
-- Søkeboksen (øverst til høyre) bruker `assets/sok.js` og `assets/sok.json`. Indeksen lages av `scripts/build.py` (`sok_index`) fra sider og delemner. `#tagg` søker i taggene (trinn, tema, delemne-id).
+- Søkeboksen (øverst til høyre) bruker `assets/sok.js` og `assets/sok.json`. Indeksen lages av `scripts/build.py` (`sok_index`) fra sider, delemner og `lab-card`-kort. `#tagg` søker i taggene (trinn, tema, delemne-id, `lab`).
+
+## Prøv selv
+- **Malene** ligger i `src/labs/<navn>.html` (ren HTML uten inline `<style>`):
+  - `src/labs/knekk.html` – «Knekk uttrykket» (plassert som eget kort `#knekk` etter delemne 2 på `/8-trinn/regnerekkefolge/`).
+  - `src/labs/areal-gange-ut.html` – Fliselab for utganging og minus foran parentes (inne i `#gange-ut` på `/8-trinn/algebra/`).
+  - `src/labs/areal-faktorisere.html` – Fliselab for faktorisering (inne i `#faktorisere` på `/8-trinn/algebra/`).
+- **Plassholder:** `{{lab:<navn>}}` i `src/pages/*.html` byttes ut av `scripts/build.py` med innholdet i `src/labs/<navn>.html`. For genererte temasider skriver `gen/gen_site.py` plassholderen via `DELEMNE_LAB` (inne i et delemne) eller `ETTER_LAB` (eget kort etter et delemne, med knapp i `.nav-pills`).
+- **Kode og stil:** Felles motor i `assets/lab.js` og felles stilark i `assets/lab.css`. Begge lastes bare på sider som har `"styles": ["lab"]` og `"lab"` i `"scripts"` i `src/pages.json`. Demosiden `/demo/` (`noindex: true`, `sitemap: false`) bruker de samme plassholderne som testbenk.
+- **Legge til ny lab på et nytt tema:**
+  1. Lag `src/labs/<navn>.html` (uten inline `<style>`, bruk temaets CSS-variabler i `assets/lab.css`).
+  2. Legg logikken i `assets/lab.js` (initialiser bare når labens elementer finnes i DOM, og koble på `window.matte.hooks.render` og `reset`).
+  3. Registrer plassholderen i `DELEMNE_LAB` eller `ETTER_LAB` i `gen/gen_site.py`, og legg `"styles": ["lab"]` + `"lab"` i `"scripts"` i `src/pages.json`.
+  4. Kjør `python3 gen/gen_site.py`, `python3 scripts/build.py` og `python3 scripts/check.py --browser`.
+- **Stabile XP-id-er** (`awardTask(id, 15)` gir poeng én gang per id):
+  - `lab_knekk_1` … `lab_knekk_6` (Knekk uttrykket, 6 runder)
+  - `lab_areal_ut_1` … `lab_areal_ut_4` (Gang ut parenteser, 4 oppgaver)
+  - `lab_areal_min_1` … `lab_areal_min_4` (Minus foran parentes, 4 oppgaver)
+  - `lab_areal_fak_1` … `lab_areal_fak_5` (Faktoriser, 5 oppgaver)
+

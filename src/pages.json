@@ -53,8 +53,12 @@
           null
         ]
       ],
+      "styles": [
+        "lab"
+      ],
       "scripts": [
-        "matte"
+        "matte",
+        "lab"
       ],
       "priority": "0.9",
       "changefreq": "weekly",
@@ -141,8 +145,12 @@
           null
         ]
       ],
+      "styles": [
+        "lab"
+      ],
       "scripts": [
-        "matte"
+        "matte",
+        "lab"
       ],
       "priority": "0.9",
       "changefreq": "weekly",
@@ -256,8 +264,11 @@
           null
         ]
       ],
+      "styles": [
+        "lab"
+      ],
       "scripts": [
-        "demo"
+        "lab"
       ],
       "noindex": true,
       "sitemap": false

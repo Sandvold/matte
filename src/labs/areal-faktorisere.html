@@ -1,0 +1,31 @@
+  <section class="lab-box" id="lab-faktorisere" aria-labelledby="lab-faktorisere-h">
+    <div class="lab-head-row">
+      <div>
+        <p class="kicker">Prøv selv · Faktorisere</p>
+        <h3 id="lab-faktorisere-h">Fliselab: Bygg rektangelet</h3>
+      </div>
+    </div>
+
+    <div id="areal-mode-fak" class="areal-mode">
+      <p class="leseklart">Å faktorisere er å samle løse fliser til <strong>ett helt rektangel</strong> med så mange rader som mulig. Prøv deg frem med antall rader – se når alle flisene smekker på plass uten rester.</p>
+
+      <div class="lab-rounds" id="fak-rounds" role="group" aria-label="Velg faktoriseringsoppgave"></div>
+
+      <div class="fak-bar">
+        <div class="fak-target">
+          <span class="kicker">Uttrykk som skal faktoriseres</span>
+          <strong id="fak-expr-title">6x + 9</strong>
+        </div>
+        <div class="fak-stepper" role="group" aria-label="Velg antall rader">
+          <button type="button" class="btn btn-soft btn-sm" id="fak-minus" aria-label="Én rad mindre">−</button>
+          <span class="fak-rows-label"><strong id="fak-rows-val">1</strong> <span id="fak-rows-word">rad</span></span>
+          <button type="button" class="btn btn-soft btn-sm" id="fak-plus" aria-label="Én rad mer">+</button>
+        </div>
+      </div>
+
+      <div class="areal-stage" id="fak-stage"></div>
+      <div class="feedback-box show" id="fak-fb" role="status" aria-live="polite"></div>
+    </div>
+
+    <p class="lab-cross"><a class="btn btn-soft btn-sm" href="#gange-ut">← Tilbake til gange ut</a></p>
+  </section>

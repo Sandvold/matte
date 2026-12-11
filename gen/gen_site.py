@@ -126,6 +126,9 @@ def stepblock(steps, label):
           '    </div>', '  </div>']
     return o
 
+DELEMNE_LAB = {"gange-ut": "areal-gange-ut", "faktorisere": "areal-faktorisere"}
+ETTER_LAB = {"regnerekkefolge": ("regnerekkefolge", "knekk", "Prøv selv: Knekk uttrykket")}
+
 def delemne(d, n, key):
     o = [f'<article class="card delemne" id="{d["id"]}">',
          f'  <div><p class="kicker">Delemne {n}</p><h2>{H(d["t"])}</h2></div>',
@@ -133,6 +136,8 @@ def delemne(d, n, key):
     o += stepblock(d["steps"], "Eksempel" + (" 1" if d.get("more") else "") + ". Klikk deg gjennom ett steg om gangen")
     for label, st in d.get("more", []):
         o += stepblock(st, label)
+    if d["id"] in DELEMNE_LAB:
+        o.append(f'{{{{lab:{DELEMNE_LAB[d["id"]]}}}}}')
     if d["husk"]:
         o.append('  <div class="box husk"><b class="lbl">Husk</b><ul>' + ''.join(f'<li>{H(r)}</li>' for r in d["husk"]) + '</ul></div>')
     o.append(tasks_html(d["id"], key))
@@ -176,8 +181,17 @@ def oversikt(cfg):
 
 def page(cfg):
     D = cfg["D"]; key = cfg["key"]
-    nav = ''.join(f'<a class="btn btn-soft btn-sm" href="#{d["id"]}">{H(d["t"])}</a>' for d in D)
-    arts = '\n\n      '.join(delemne(d, i, key) for i, d in enumerate(D, 1))
+    etter = ETTER_LAB.get(key)
+    nav_parts = []
+    art_parts = []
+    for i, d in enumerate(D, 1):
+        nav_parts.append(f'<a class="btn btn-soft btn-sm" href="#{d["id"]}">{H(d["t"])}</a>')
+        art_parts.append(delemne(d, i, key))
+        if etter and d["id"] == etter[0]:
+            nav_parts.append(f'<a class="btn btn-soft btn-sm" href="#{etter[1]}">{H(etter[2])}</a>')
+            art_parts.append(f'{{{{lab:{etter[1]}}}}}')
+    nav = ''.join(nav_parts)
+    arts = '\n\n      '.join(art_parts)
     return f'''    <section class="theme-page" id="tema" aria-labelledby="{key}-head">
       <div class="brand-row" style="justify-content: space-between;">
         <div>

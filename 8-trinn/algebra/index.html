@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
   <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="/assets/site.css?v=eab66905">
+  <link rel="stylesheet" href="/assets/lab.css?v=efaba512">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Matematikk", "item": "https://matte.sandvold.as/"}, {"@type": "ListItem", "position": 2, "name": "8. trinn", "item": "https://matte.sandvold.as/8-trinn/"}, {"@type": "ListItem", "position": 3, "name": "Algebra", "item": "https://matte.sandvold.as/8-trinn/algebra/"}]}, {"@type": "LearningResource", "name": "Algebra 8. trinn", "inLanguage": "nb", "educationalLevel": "Ungdomsskole, 8. trinn", "learningResourceType": ["regler", "eksempel", "oppgaver"], "teaches": ["bokstavuttrykk", "parenteser", "faktorisering", "mønstre", "algoritmer"], "isAccessibleForFree": true, "url": "https://matte.sandvold.as/8-trinn/algebra/", "description": "Lær algebra på 8. trinn: bokstavuttrykk, trekke sammen, gange ut parenteser, faktorisere og mønstre. Eksempler steg for steg og oppgaver. Gratis."}]}</script>
 </head>
 <body>
@@ -291,6 +292,73 @@
       <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
     </div>
   </div>
+  <section class="lab-box" id="lab-gange-ut" aria-labelledby="lab-gange-ut-h">
+    <div class="lab-head-row">
+      <div>
+        <p class="kicker">Prøv selv · Gange ut parenteser</p>
+        <h3 id="lab-gange-ut-h">Fliselab: Gang ut og minus foran parentes</h3>
+      </div>
+      <div class="lab-submodes" role="group" aria-label="Velg modus i fliselaben">
+        <button type="button" class="btn btn-primary btn-sm" data-areal-mode="ut" aria-pressed="true">Gang ut parenteser</button>
+        <button type="button" class="btn btn-soft btn-sm" data-areal-mode="min" aria-pressed="false">Minus foran parentes</button>
+      </div>
+    </div>
+
+    <div id="areal-mode-ut" class="areal-mode">
+      <p class="leseklart">Se på rammen av rektangelet og <strong>gang ut parentesen selv</strong>. Hvis du glemmer å gange med det siste leddet, ser du med én gang hvilke rader som mangler.</p>
+
+      <div class="lab-rounds" id="ut-rounds" role="group" aria-label="Velg utgangingsoppgave"></div>
+
+      <div class="areal-stage" id="ut-stage"></div>
+
+      <div class="box areal-challenge">
+        <b class="lbl">Fyll rektangelet: skriv det utgangte uttrykket</b>
+        <div class="areal-chal-row">
+          <span id="ut-chal-q" class="areal-chal-q"></span>
+          <form id="ut-chal-form" class="areal-chal-form" novalidate>
+            <input type="text" id="ut-chal-inp" autocomplete="off" placeholder="f.eks. 2x + 6" aria-label="Skriv det utgangte uttrykket">
+            <button type="submit" class="btn btn-primary btn-sm">Sjekk</button>
+            <button type="button" class="btn btn-soft btn-sm" id="ut-hint-btn">Vis hint</button>
+          </form>
+        </div>
+        <div class="feedback-box" id="ut-chal-fb" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="areal-mode-min" class="areal-mode" hidden>
+      <p class="leseklart">Grønne og gule fliser er <strong>positive</strong> (+x, +1). Røde fliser er <strong>negative</strong> (−x, −1). Et minustegn foran en parentes <em>snur fortegnet</em> på alle flisene inni – og en pluss- og minusflis opphever hverandre (nullpar).</p>
+
+      <div class="lab-rounds" id="min-rounds" role="group" aria-label="Velg oppgave med minus foran parentes"></div>
+
+      <div class="min-top-bar">
+        <div>
+          <span class="kicker">Uttrykk</span>
+          <div class="min-expr-title" id="min-expr-title"></div>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="min-flip-btn">Snu fortegn i parentesen (−)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="min-cancel-btn" hidden>Fjern nullpar (+ og −)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="min-reset-btn">Start på nytt</button>
+        </div>
+      </div>
+
+      <div class="areal-stage min-stage" id="min-stage"></div>
+
+      <div class="box areal-challenge">
+        <b class="lbl">Skriv det forenklede svaret</b>
+        <div class="areal-chal-row">
+          <span id="min-chal-q" class="areal-chal-q"></span>
+          <form id="min-chal-form" class="areal-chal-form" novalidate>
+            <input type="text" id="min-chal-inp" autocomplete="off" placeholder="f.eks. 2x + 1" aria-label="Skriv det forenklede uttrykket">
+            <button type="submit" class="btn btn-primary btn-sm">Sjekk</button>
+          </form>
+        </div>
+        <div class="feedback-box" id="min-chal-fb" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p class="lab-cross"><a class="btn btn-soft btn-sm" href="#faktorisere">Prøv faktorisering →</a></p>
+  </section>
   <div class="box husk"><b class="lbl">Husk</b><ul><li>Pass på fortegnet: 3(x − 2) = 3x − 6, ikke 3x − 2.</li></ul></div>
   <details class="curriculum-details oppgaver"><summary>Oppgaver (25). Lav, middels og høy</summary>
     <div class="oppg-boks">
@@ -365,6 +433,37 @@
       <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
     </div>
   </div>
+  <section class="lab-box" id="lab-faktorisere" aria-labelledby="lab-faktorisere-h">
+    <div class="lab-head-row">
+      <div>
+        <p class="kicker">Prøv selv · Faktorisere</p>
+        <h3 id="lab-faktorisere-h">Fliselab: Bygg rektangelet</h3>
+      </div>
+    </div>
+
+    <div id="areal-mode-fak" class="areal-mode">
+      <p class="leseklart">Å faktorisere er å samle løse fliser til <strong>ett helt rektangel</strong> med så mange rader som mulig. Prøv deg frem med antall rader – se når alle flisene smekker på plass uten rester.</p>
+
+      <div class="lab-rounds" id="fak-rounds" role="group" aria-label="Velg faktoriseringsoppgave"></div>
+
+      <div class="fak-bar">
+        <div class="fak-target">
+          <span class="kicker">Uttrykk som skal faktoriseres</span>
+          <strong id="fak-expr-title">6x + 9</strong>
+        </div>
+        <div class="fak-stepper" role="group" aria-label="Velg antall rader">
+          <button type="button" class="btn btn-soft btn-sm" id="fak-minus" aria-label="Én rad mindre">−</button>
+          <span class="fak-rows-label"><strong id="fak-rows-val">1</strong> <span id="fak-rows-word">rad</span></span>
+          <button type="button" class="btn btn-soft btn-sm" id="fak-plus" aria-label="Én rad mer">+</button>
+        </div>
+      </div>
+
+      <div class="areal-stage" id="fak-stage"></div>
+      <div class="feedback-box show" id="fak-fb" role="status" aria-live="polite"></div>
+    </div>
+
+    <p class="lab-cross"><a class="btn btn-soft btn-sm" href="#gange-ut">← Tilbake til gange ut</a></p>
+  </section>
   <div class="box husk"><b class="lbl">Husk</b><ul><li>Feil: <span class="frac"><span>3a + 6</span><span>3</span></span> = a + 6. Riktig: <span class="frac"><span>3(a + 2)</span><span>3</span></span> = a + 2.</li></ul></div>
   <details class="curriculum-details oppgaver"><summary>Oppgaver (26). Lav, middels og høy</summary>
     <div class="oppg-boks">
@@ -621,5 +720,6 @@ print(s)</code></pre>
   <script src="/assets/core.js?v=6eeccb15"></script>
   <script defer src="/assets/sok.js?v=7abe68e1"></script>
   <script src="/assets/matte.js?v=a7a2f617"></script>
+  <script src="/assets/lab.js?v=90b21d19"></script>
 </body>
 </html>

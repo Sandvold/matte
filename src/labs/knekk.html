@@ -1,0 +1,45 @@
+<article class="card lab-card" id="knekk">
+  <div class="lab-head-row">
+    <div>
+      <p class="kicker">Prøv selv · Regnerekkefølge</p>
+      <h2>Prøv selv: Knekk uttrykket</h2>
+    </div>
+    <div class="lab-rounds" id="knekk-rounds" role="group" aria-label="Velg oppgave"></div>
+  </div>
+  <p class="leseklart">Klikk på den delen av uttrykket som skal regnes ut <strong>først</strong>. Når du regner riktig, krymper uttrykket én linje ned – akkurat slik du fører i kladdeboka. Runde 1–2 bruker regnerekkefølge og parenteser, og runde 3–6 tar med negative tall, potenser, røtter og brøk.</p>
+
+  <div class="knekk-stage" id="knekk-stage">
+    <div class="knekk-expr" id="knekk-expr" aria-live="polite"></div>
+
+    <form class="knekk-ask" id="knekk-ask" hidden novalidate>
+      <span class="knekk-ask-label" id="knekk-ask-label"></span>
+      <span class="knekk-eq">=</span>
+      <input type="text" inputmode="text" id="knekk-input" autocomplete="off" placeholder="?" aria-label="Svar på delregnestykket">
+      <button type="submit" class="btn btn-primary btn-sm">Regn ut</button>
+      <button type="button" class="btn btn-soft btn-sm" id="knekk-cancel">Avbryt</button>
+    </form>
+
+    <div class="feedback-box" id="knekk-fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="knekk-bottom">
+    <div class="box knekk-trace-box">
+      <b class="lbl">Føring i boka</b>
+      <ol class="knekk-trace" id="knekk-trace"></ol>
+    </div>
+    <div class="box knekk-rules-box">
+      <b class="lbl">Rekkefølgen</b>
+      <ol class="knekk-rule-list">
+        <li>Parenteser først</li>
+        <li>Potens og kvadratrot</li>
+        <li>Gange og dele (venstre → høyre)</li>
+        <li>Pluss og minus (venstre → høyre)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="lab-actions">
+    <button type="button" class="btn btn-soft btn-sm" id="knekk-restart">Start oppgaven på nytt</button>
+    <button type="button" class="btn btn-primary btn-sm" id="knekk-next" hidden>Neste oppgave →</button>
+  </div>
+</article>
