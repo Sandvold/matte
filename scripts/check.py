@@ -155,7 +155,7 @@ def browser(shots):
         ctx.close()
         # sjekker-funksjonen: likeverdige svar godtas
         ctx = P(); page = ctx.new_page(); page.goto(base + '/8-trinn/algebra/', wait_until='load')
-        cases = [({'type':'num','ans':'8'},'8,0','ok'),({'type':'num','ans':'\u22122'},'-2','ok'),({'type':'frac','ans':'4/9'},'4/9','ok'),({'type':'frac','ans':'4/9'},'8/18','no'),
+        cases = [({'type':'num','ans':'8'},'8,0','ok'),({'type':'num','ans':'\u22122'},'-2','ok'),({'type':'frac','ans':'4/9'},'4/9','ok'),({'type':'frac','ans':'4/9'},'8/18','short'),
                  ({'type':'alt','alts':['4(2a+3)']},'4(2a + 3)','ok'),({'type':'primfaktorer','ans':'2^2 \u00b7 3 \u00b7 7'},'2*2*3*7','ok'),({'type':'primfaktorer','ans':'2^2 \u00b7 3 \u00b7 7'},'7 \u00b7 3 \u00b7 4','no'),
                  ({'type':'expr','ans':'3a + 4b','opts':{'noParen':True,'maxTerms':2}},'4b+3a','ok'),({'type':'expr','ans':'3a + 4b','opts':{'noParen':True,'maxTerms':2}},'5a+3b-2a+b','struct'),
                  ({'type':'expr','ans':'3a + 4b','opts':{}},'3a+5b','no'),({'type':'expr','ans':'\u22124bx + x^2','opts':{}},'x^2-4xb','ok')]

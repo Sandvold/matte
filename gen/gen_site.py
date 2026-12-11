@@ -16,7 +16,7 @@ EXTRA_SEEDS = [101, 202, 303]
 def H(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"~([^~]+)~", r"<s>\1</s>", s)
-    s = re.sub(r"\^(-?\d+)", lambda m: "<sup>" + m[1].replace("-", "−") + "</sup>", s)
+    s = re.sub(r"\^(-?\d+|[a-z])", lambda m: "<sup>" + m[1].replace("-", "−") + "</sup>", s)
     s = re.sub(r"√\[([^\]]+)\]", r'√<span class="rad">\1</span>', s)
     s = re.sub(r"\{([^{}|]+)\|([^{}|]+)\}", r'<span class="frac"><span>\1</span><span>\2</span></span>', s)
     return s

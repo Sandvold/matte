@@ -730,7 +730,7 @@ def g_faktorisere(rng):
     O.append(opp("Faktoriser så mye som mulig.", [fpu(["a", "b"]) for _ in range(3)]))
     O.append(opp("Faktoriser så mye som mulig.", [fpu(["x", "y"], 2, 12) for _ in range(3)]))
     O.append(opp("Faktoriser så mye som mulig. Sjekk ved å gange ut igjen.", [fpu(["a", "b"], 3, 6) for _ in range(3)]))
-    O.append(opp("Faktoriser så mye som mulig. Se etter felles bokstaver også.", [fpu(["a", "x"], 2, 6, 2) for _ in range(3)]))
+    O.append(opp("Faktoriser så mye som mulig. Ikke alle uttrykk har felles bokstaver.", [fpu(["a", "x"], 2, 6, 2) for _ in range(3)]))
     ds = []
     for g, k, u in rng.sample([(2, 2, 5), (3, 2, 4), (5, 2, 5), (3, 3, 2), (4, 2, 3), (2, 3, 4), (6, 2, 1)], 3):
         num = f"{g * k}x + {g * k * u}"
@@ -791,7 +791,7 @@ def g_monstre(rng):
     ds = []
     for _ in range(3):
         base, d = rng.randint(3, 6), rng.choice([3, 4, 5]); nn = rng.choice([10, 20, 30])
-        ds.append(part(f"Figur 1 er bygd av {base + d} tikkestikker. Hver ny figur trenger {d} tikkestikker mer enn den forrige. Hvor mange tikkestikker trenger figur {nn}?", base + d * nn))
+        ds.append(part(f"Figur 1 er bygd av {base + d} fyrstikker. Hver ny figur trenger {d} fyrstikker mer enn den forrige. Hvor mange fyrstikker trenger figur {nn}?", base + d * nn))
     O.append(opp("Figurer.", ds))
     ut = opp("Utfordring", [part("Rekka 1, 4, 9, 16, 25, … øker ikke like mye hver gang. Skriv en regel for tall nummer n, og finn tall nummer 12.", "n^2, 144")])
     sq, s, d = seq(4); k = s - d
@@ -825,9 +825,9 @@ def g_programmering(rng):
         cp(f"x = {rng.randint(1, 20)}\nif x % 2 == 0:\n    print(\"partall\")\nelse:\n    print(\"oddetall\")"),
         cp(f"for i in range(1, 7):\n    if i % 3 == 0:\n        print(i)")]))
     O.append(opp("Skriv selv. Løs oppgaven med en egen algoritme, og skriv den med ord eller kode.", [
-        part("Lag en algoritme som skriver ut de fem første tallene i rekka 3n − 1.", ", ".join(str(3 * i - 1) for i in range(1, 6))),
+        part("Lag en algoritme i Python, eller som en stegvis oppskrift med ord, som skriver ut de fem første tallene i rekka 3n − 1.", ", ".join(str(3 * i - 1) for i in range(1, 6))),
         part(f"Lag en algoritme som regner ut summen av tallene fra 1 til {rng.choice([10, 20, 100])}. (Test den med et lite tall først.)", None),
-        part("Hva må du endre i denne algoritmen for å få ut de ti første tallene i rekka 4n − 1?  for n in range(1, 6): print(4 * n - 1)", "range(1, 11)")]))
+        part("Hva må du endre i denne algoritmen for å få ut de ti første tallene i rekka 4n − 1?", "range(1, 11)", code="for n in range(1, 6):\n    print(4 * n - 1)")]))
     O[-1]["deler"][1]["ans"] = str(sum(range(1, int(re.search(r"fra 1 til (\d+)", O[-1]["deler"][1]["text"])[1]) + 1)))
     ut = opp("Utfordring", [cp("x = 1\nfor i in range(10):\n    x = x * 2\nprint(x)", "Programmet dobler et tall ti ganger. Hva skriver det ut?")])
     code1 = f"x = {rng.randint(2, 6)}\nfor i in range({rng.randint(3, 4)}):\n    x = x * 2\nprint(x)"

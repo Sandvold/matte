@@ -69,7 +69,7 @@ RE = [
          ("= 5 + 2 · 9", "5^1 = 5. Potensen 3^2 = 9 regnes før gange."),
          ("= 5 + 18", "2 · 9 = 18."),
          ("= 23", "5 + 18 = 23.")],
-  husk=["Potens regnes før gange: 2 · 3^2 = 2 · 9 = 18.", "4^3 er ikke 4 · 3. Det er 4 · 4 · 4 = 64.", "Du kan bare forkorte faktorer, ikke ledd. {2 · 5|2 · 3} = {5|3}, men {2 + 5|2 + 3} kan ikke forkortes."]),
+  husk=["Potens regnes før gange: 2 · 3^2 = 2 · 9 = 18.", "4^3 er ikke 4 · 3. Det er 4 · 4 · 4 = 64.", "Negativ eksponent gjør ikke tallet negativt. 2^-3 er {1|8}, ikke −8.", "Du kan bare forkorte faktorer, ikke ledd. {2 · 5|2 · 3} = {5|3}, men {2 + 5|2 + 3} kan ikke forkortes."]),
  dict(id="kvadratrot", t="Kvadratrot", book=f"{BG_}, kapittel 6, oppgave 6.1–6.5",
   rules=["√[49] = 7, fordi 7 · 7 = 49.", "Kvadratrot er det motsatte av å opphøye i andre.", "Rottegnet virker som en parentes. Regn ut det som står under, først.", "Rot ganger rot: √[8] · √[2] = √[16] = 4.", "Kvadrattall du bør kunne: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 og 144."],
   steps=[("3 · √[49] − √[10^2 − 64]", "To ledd. Det som står under rottegnet, regnes først."),

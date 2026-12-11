@@ -19,7 +19,13 @@
     var s = norm(raw), ans = norm(t.ans || '');
     if (!s) return 'no';
     if (t.type === 'num') { var v = Number(s.replace(',', '.')); return isFinite(v) && Math.abs(v - Number(ans.replace(',', '.'))) < 1e-9 ? 'ok' : 'no'; }
-    if (t.type === 'frac') return s.replace(/\*/g, '') === ans ? 'ok' : 'no';
+    if (t.type === 'frac') {
+      var sf = s.replace(/\*/g, '');
+      if (sf === ans) return 'ok';
+      var m1 = /^(-?\d+)\/(\d+)$/.exec(sf), m2 = /^(-?\d+)\/(\d+)$/.exec(ans);
+      if (m1 && m2 && Number(m1[2]) && Number(m1[1]) * Number(m2[2]) === Number(m2[1]) * Number(m1[2])) return 'short';
+      return 'no';
+    }
     if (t.type === 'alt') {
       var list = (t.alts && t.alts.length ? t.alts : [t.ans]).map(function (a) { return norm(a).replace(/\*/g, ''); });
       return list.indexOf(s.replace(/\*/g, '')) >= 0 ? 'ok' : 'no';
@@ -88,7 +94,7 @@
       } else {
         tries++;
         fb.className = 'feedback-box show err';
-        fb.textContent = r === 'struct' ? 'Verdien stemmer, men du er ikke ferdig. Trekk sammen eller faktoriser helt.' : 'Ikke helt. Regn en gang til i kladdeboka og prøv igjen.';
+        fb.textContent = r === 'short' ? 'Verdien stemmer, men brøken kan forkortes mer.' : r === 'struct' ? 'Verdien stemmer, men du er ikke ferdig. Trekk sammen eller faktoriser helt.' : 'Ikke helt. Regn en gang til i kladdeboka og prøv igjen.';
         if (hint && tries >= 2) hint.classList.add('show');
       }
     }

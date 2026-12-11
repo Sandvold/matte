@@ -200,7 +200,7 @@ def h_kvadratrot(rng):
         return part(f"Regn ut √[{a} + {b}] og √[{a}] + √[{b}]. Er de like? Svar med begge tallene og ja eller nei.", f"{math.isqrt(a + b) if math.isqrt(a + b) ** 2 == a + b else 'ikke et helt tall'} og {math.isqrt(a) + math.isqrt(b)}, nei")
     def c3():
         n = rng.choice([2, 3, 5, 6, 7])
-        return part(f"Bruk lommeregner. Finn √[{n}] med to desimaler.", f"{math.sqrt(n):.2f}".replace(".", ","))
+        return part(f"Bruk lommeregner. Finn √[{n}] og rund av til to desimaler.", f"{math.sqrt(n):.2f}".replace(".", ","))
     O.append(opp("Overslag og kontroll.", uniq(rng, [c1, c2, c3], seen)))
     return O
 
@@ -526,7 +526,7 @@ def h_faktorisere(rng):
     for _ in range(3):
         txt, ans, *_ = mk_poly()
         ds.append(part("Faktoriser så mye som mulig: " + txt, ans))
-    O.append(opp("Faktoriser så mye som mulig. Se etter felles tall og felles bokstaver.", ds))
+    O.append(opp("Faktoriser så mye som mulig. Se etter felles tall, og felles bokstaver når det finnes.", ds))
     ds = []
     for _ in range(3):
         for _t in range(200):
