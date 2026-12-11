@@ -56,3 +56,113 @@ def titler(s):
     if re.fullmatch(verb + r"[^.]*\.", s) and s.count(".") == 1:
         return s[:-1] + ":"
     return s
+
+
+# ---------------------------------------------------------------------------
+# Uavhengig regnekontroll. Leser teksten slik elevene ser den, regner selv med
+# sympy og sammenligner med svaret generatoren har laget.
+# ---------------------------------------------------------------------------
+import sympy as sp
+from sympy.parsing.sympy_parser import (parse_expr, standard_transformations, implicit_multiplication_application,
+                                        rationalize)
+
+_TR = standard_transformations + (implicit_multiplication_application, rationalize)
+_LOKAL = {c: sp.Symbol(c) for c in "abcdefghijklmnopqrstuvwxyz"}
+_ORD = re.compile(r"\b(og|er|på|av|for|til|en|et|med|som|når|så|om|det|den|de)\b|[?.:!]")
+
+
+def _py(s):
+    """Elevtekst med markup -> uttrykk sympy forstår. None hvis det ikke er et rent regnestykke."""
+    if _ORD.search(s): return None
+    if re.search(r"[A-Za-zæøåÆØÅ]{3,}", s): return None
+    s = s.replace("−", "-").replace("·", "*").replace("^", "**")
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
+    for _ in range(8):
+        s = re.sub(r"\{([^{}|]+)\|([^{}|]+)\}", r"((\1)/(\2))", s)
+        s = re.sub(r"√\[([^\[\]]+)\]", r"sqrt(\1)", s)
+    if re.search(r"[{}|\[\]~=,;]", s): return None
+    if not re.fullmatch(r"[0-9a-z+\-*/().\s]+", s): return None
+    return s
+
+
+def _parse(s, ev=True):
+    p = _py(s)
+    if p is None: return None
+    try:
+        return parse_expr(p, local_dict=_LOKAL, transformations=_TR, evaluate=ev)
+    except Exception:
+        return None
+
+
+def _faktorer(e):
+    return list(e.args) if e.is_Mul else [e]
+
+
+def _ferdig_faktorisert(e):
+    """Svaret er et produkt der ingen parentes har en felles faktor igjen."""
+    if not e.is_Mul: return False
+    for f in _faktorer(e):
+        base = f.base if f.is_Pow else f
+        if base.is_Add:
+            b = sp.sympify(str(sp.expand(base)), locals=_LOKAL)   # evaluert form, uten rester fra evaluate=False
+            if sp.factor_terms(b) != b: return False
+    return True
+
+
+def _felles_bokstav(e):
+    ledd = sp.Add.make_args(sp.expand(e))
+    sym = [t.free_symbols for t in ledd]
+    return bool(sym) and bool(set.intersection(*sym))
+
+
+def sjekk_regning(grupper):
+    feil, tall = [], dict(sjekket=0, hoppet=0)
+    sett = set()
+    for navn, L in grupper:
+        for did, nivaaer in L.items():
+            for niv in ("lav", "middels", "hoy"):
+                for opp in nivaaer[niv]:
+                    tittel = opp["tittel"]
+                    for p in opp["deler"]:
+                        sted = f"{navn}/{did}/{niv}"
+                        t, a = p["text"], p["ans"]
+                        if (t, a) in sett: continue
+                        sett.add((t, a))
+                        # tekst og kode: ingen rå markup eller kode inne i teksten
+                        if re.search(r"\^(?!-?\d|[a-z])", t) or t.count("{") != t.count("}") or t.count("~") % 2:
+                            feil.append(f"{sted}: ugyldig markup i «{t[:60]}»")
+                        if re.search(r"\bfor \w+ in |print\(|range\(", t) and not p.get("code"):
+                            feil.append(f"{sted}: programkode ligger i teksten, ikke i kodeblokk: «{t[:60]}»")
+                        # påstand i tittelen må stemme
+                        if re.search(r"felles bokstav", tittel) and not re.search(r"[Ii]kke alle|når det finnes", tittel):
+                            e = _parse(t)
+                            if e is not None and not _felles_bokstav(e):
+                                feil.append(f"{sted}: tittelen sier «felles bokstaver», men «{t}» har ingen")
+                        # regn ut selv
+                        e = _parse(t)
+                        svar = svar_rå = None
+                        if re.fullmatch(r"[0-9a-z+\-*/().\s^,−·]+", a) or re.fullmatch(r"\{[^{}|]+\|[^{}|]+\}", a):
+                            svar = _parse(a)
+                            svar_rå = _parse(a, ev=False)   # beholder 28(b − 1) som produkt
+                        if e is None or svar is None:
+                            tall["hoppet"] += 1; continue
+                        tall["sjekket"] += 1
+                        try:
+                            samme = sp.simplify(e - svar) == 0
+                        except Exception:
+                            tall["hoppet"] += 1; tall["sjekket"] -= 1; continue
+                        tl = tittel.lower()
+                        if "forkort" in tl or "telleren" in tl:
+                            ok = samme
+                        elif e.free_symbols or svar.free_symbols:
+                            if "faktoriser" in tl:
+                                ok = samme and svar_rå is not None and _ferdig_faktorisert(svar_rå)
+                            elif "gang ut" in tl or "trekk sammen" in tl:
+                                ok = samme and sp.expand(svar) == svar
+                            else:
+                                ok = samme
+                        else:
+                            ok = samme
+                        if not ok:
+                            feil.append(f"{sted}: «{t[:60]}» gir ikke «{a}» ({tittel[:40]})")
+    return feil, tall

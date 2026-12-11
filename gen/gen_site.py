@@ -264,6 +264,9 @@ if __name__ == "__main__":
     dump_fasit(fasit)
     grupper = [("tema", TASKS)] + [(n, L) for n, L in PUBLISERT.items()]
     feil, adv = regler.sjekk_alle(grupper)
+    f2, tall = regler.sjekk_regning(grupper)
+    feil += f2
+    print(f"Regnekontroll: {tall['sjekket']} deloppgaver regnet på nytt uavhengig, {tall['hoppet']} hoppet over (tekst, forklaringer, åpne svar)")
     for a in adv: print("ADVARSEL", a)
     if feil:
         for f in feil[:40]: print("FEIL", f)

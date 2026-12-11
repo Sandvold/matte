@@ -655,12 +655,15 @@ def paren_expr(rng, kind):
         inner = f"{u.name} {'+' if m > 0 else '−'} {abs(m) if abs(m) != 1 else ''}b"
         return f"{u.name}({inner})", u * (u + m * b_)
     if kind == "two":
+      while True:
         k1, k2 = rng.randint(2, 5), rng.randint(2, 5); m1, m2 = rng.randint(1, 8), rng.randint(1, 8) * rng.choice([-1, 1])
         c1, c2 = rng.randint(1, 4), rng.randint(1, 4)
         e1 = c1 * a_ + m1; e2 = c2 * a_ + m2
-        s = f"{k1}({fmt_poly(e1)})" + (" + " if rng.random() < 0.5 else " − ")
-        sign = 1 if " + " in s else -1
-        return s + f"{k2}({fmt_poly(e2)})", k1 * e1 + sign * k2 * e2
+        sign = 1 if rng.random() < 0.5 else -1
+        s = f"{k1}({fmt_poly(e1)})" + (" + " if sign == 1 else " − ")
+        res = k1 * e1 + sign * k2 * e2
+        if res.has(a_) and sp.expand(res).coeff(a_) != 0:   # a-leddene skal ikke ta hverandre
+            return s + f"{k2}({fmt_poly(e2)})", res
 def g_gange_ut(rng):
     O = []
     usedt = set()

@@ -44,3 +44,15 @@ Alle oppgaver på temasidene og øvesidene lages i kode. Svarene regnes ut av ko
 - Oppgaven må ha én tolkning og alle opplysningene. Ingen oppgave gjentas.
 - Vanskelighet er flere ledd og dypere nesting, ikke bare større tall.
 - Hallvards ordvalg: «Regn ut:», «Skriv som potens:», «Forkort brøkene:».
+
+### Regnekontroll (`regler.sjekk_regning`)
+
+Før noe skrives, regner `gen/regler.py` hver deloppgave på nytt med sympy, uavhengig av generatoren. Den leser teksten slik elevene ser den (brøker, røtter, potenser, bokstavuttrykk) og sammenligner med svaret. Den sjekker i tillegg at svaret passer til det oppgaven ber om:
+
+- «Faktoriser»: svaret er et produkt og har ingen felles faktor igjen i parentesen.
+- «Gang ut» og «Trekk sammen»: svaret er helt utgangt og sammentrukket.
+- «Forkort»: verdien er lik, og svaret er forkortet.
+- Tittelen kan ikke love «felles bokstaver» hvis leddene ikke har det.
+- Ingen rå markup (`^`, `~`, `{ }`) og ingen programkode inne i teksten.
+
+Kjøringen skriver hvor mange deloppgaver som ble regnet på nytt og hvor mange som ble hoppet over (ord- og forklaringsoppgaver). Brudd stopper generatoren. Når du skriver en ny generator, må uttrykket stå som ren tekst i `text`, ellers hoppes det over og blir ikke kontrollert.
