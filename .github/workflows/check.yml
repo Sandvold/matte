@@ -2,7 +2,7 @@ name: Sjekk nettstedet
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'assets/**', 'scripts/**', '*.html', '*/index.html', 'sitemap.xml']
+    paths: ['src/**', 'assets/**', 'scripts/**', 'gen/**', '*.html', '**/index.html', 'sitemap.xml']
   pull_request:
 jobs:
   check:

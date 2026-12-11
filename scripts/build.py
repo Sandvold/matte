@@ -100,7 +100,7 @@ def corners_map(m):
         n = len(t['children'])
         # delemnene på en ellipse rundt temaet; annenhver node litt nærmere, så de ikke overlapper
         for j, c in enumerate(t['children']):
-            ang = math.radians(-90 + (j + 0.5) * 360 / n + (180 / n if False else 0))
+            ang = math.radians(-90 + (j + 0.5) * 360 / n)
             rx, ry = ((186, 160) if j % 2 == 0 else (170, 108)) if n > 6 else (190, 140)
             x, y = tx + rx * math.cos(ang), ty + ry * math.sin(ang)
             paths.append(f'<path style="--tc:{col}" class="thin" d="M{tx},{ty} L{x:.0f},{y:.0f}"/>')
@@ -109,7 +109,7 @@ def corners_map(m):
             boxes.append((c['name'], x, y, 62, 22))
         soon = '<small class="snart">Kommer snart</small>' if t['soon'] else f'<small class="ant">{n} {esc(m.get('unit', 'delemner'))}</small>'
         kort = f'<small class="kort">{esc(t["short"])}</small>'
-        apne = '<small class="apne">Åpne temaet →</small>'
+        apne = '<small class="apne">' + ('Åpne trinnet →' if m.get('unit') == 'temaer' else 'Åpne temaet →') + '</small>'
         cls = 'tn topic' + (' soon' if t['soon'] else '')
         nodes.append(f'<a class="{cls}" data-cx="{tx}" data-cy="{ty}" style="--tc:{col};left:{px(tx)};top:{py(ty)};width:{px(176)}" href="{t["href"]}"><b>{esc(t["name"])}</b>{soon}{kort}{apne}</a>')
         boxes.append((t["name"], tx, ty, 88, 31))
@@ -208,7 +208,7 @@ def build():
         scripts = ''.join(f'  <script src="/assets/{n}.js?v={ver(f"assets/{n}.js")}"></script>\n' for n in page.get('scripts', []))
         legacy = ''
         if page.get('legacy'):
-            legacy = ('  <script>/* Gamle lenker fra enkeltsideversjonen (#kjemi-hoved osv.) sendes til riktig side */\n'
+            legacy = ('  <script>/* Gamle lenker fra enkeltsideversjonen (gamle #-ankre) sendes til riktig side */\n'
                       '  (function(){var m=' + json.dumps(cfg['legacy_hashes'], ensure_ascii=False) + ';\n'
                       '  function go(){var h=location.hash.replace("#","");if(m[h])location.replace(m[h]);}go();addEventListener("hashchange",go);})();</script>\n')
         url = cfg['site'] + page['path']

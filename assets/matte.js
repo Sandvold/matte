@@ -163,6 +163,24 @@
   document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(document.querySelectorAll('ol.steps'), initSteps);
     Array.prototype.forEach.call(document.querySelectorAll('form.oppg'), initTask);
+    // Viser hva eleven allerede har løst, og tømmer boksene når fremdriften nullstilles
+    function visLost() {
+      Array.prototype.forEach.call(document.querySelectorAll('form.oppg'), function (f) {
+        var fb = f.querySelector('.feedback-box');
+        if (!fb) return;
+        if (appState.solvedIds.indexOf(f.getAttribute('data-task')) !== -1) {
+          fb.className = 'feedback-box show ok';
+          fb.textContent = 'Riktig! Du har løst denne.';
+        } else if (fb.classList.contains('ok')) {
+          fb.className = 'feedback-box';
+          fb.textContent = '';
+          var inp = f.querySelector('input'); if (inp) inp.value = '';
+        }
+      });
+    }
+    window.matte.hooks.render.push(visLost);
+    window.matte.hooks.reset.push(visLost);
+    visLost();
     Array.prototype.forEach.call(document.querySelectorAll('.tree-map.corners'), initZoom);
     Array.prototype.forEach.call(document.querySelectorAll('.oversikt'), initOversikt);
     Array.prototype.forEach.call(document.querySelectorAll('.ovelse'), initFilter);

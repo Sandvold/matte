@@ -71,8 +71,9 @@ function runHooks(name) {
       }
       btn.dataset.armed = 'false';
       btn.textContent = 'Nullstill fremdrift';
+      var valgtTema = appState.theme;
       appState = { xp: 0, solvedIds: [] };
-      if (appState.theme) setTheme(appState.theme);
+      if (valgtTema) { appState.theme = valgtTema; setTheme(valgtTema); }
       updateHud();
       runHooks('render');
       runHooks('reset');

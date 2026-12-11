@@ -139,7 +139,6 @@ def browser(shots):
         if vis() != 1: err('Start på nytt gikk ikke tilbake til steg 1')
         # raske oppgaver: feil svar gir ingen XP, riktig gir 10 XP bare én gang
         page.goto(base + '/8-trinn/regnerekkefolge/', wait_until='load'); page.wait_for_timeout(400)
-        f1 = "form.oppg:nth-of-type(1)"
         f1 = "form[data-task='sjekk_forer_1']"
         ans = page.evaluate("document.querySelector('form.oppg').getAttribute('data-ans')").replace('\u2212', '-')
         page.fill(f1 + ' input', '12345'); page.click(f1 + ' button')
