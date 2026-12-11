@@ -1,5 +1,5 @@
 {
-  "site": "https://sandvold.github.io/matte",
+  "site": "https://matte.sandvold.as",
   "name": "Matteportalen",
   "pages": [
     {
@@ -255,5 +255,5 @@
     }
   ],
   "legacy_hashes": {},
-  "base": "/matte"
+  "base": ""
 }
