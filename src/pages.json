@@ -257,8 +257,7 @@
         ]
       ],
       "scripts": [
-        "demo",
-        "rotjakt"
+        "demo"
       ],
       "noindex": true,
       "sitemap": false

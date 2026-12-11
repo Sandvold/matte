@@ -3,7 +3,7 @@
         <div>
           <span class="badge">Testlab · Ikke søkbar</span>
           <h1 class="page-h" id="demo-head">Interaktive <em>ideer</em> for Matteportalen</h1>
-          <p class="leseklart">Her tester vi nye, visuelle måter å øve matematikk på – én skreddersydd lab per tema. Klikk deg gjennom forslagene under.</p>
+          <p class="leseklart">Her tester vi nye, visuelle måter å øve matematikk på – én skreddersydd lab per tema. Klikk deg gjennom begge forslagene under.</p>
         </div>
         <a class="btn btn-soft btn-sm" href="/">Til forsiden</a>
       </div>
@@ -14,9 +14,6 @@
         </button>
         <button type="button" class="btn btn-soft" role="tab" id="tab-areal" aria-selected="false" aria-controls="panel-areal" data-demo-tab="areal">
           2. Algebra: Areal- og fliselab
-        </button>
-        <button type="button" class="btn btn-soft" role="tab" id="tab-rot" aria-selected="false" aria-controls="panel-rot" data-demo-tab="rot">
-          3. Kvadratrot: Rotjakten
         </button>
       </div>
 
@@ -163,19 +160,6 @@
         </div>
       </article>
 
-      <!-- =============================================================== -->
-      <!-- LAB 3: ROTJAKTEN (KVADRATROT)                                    -->
-      <!-- =============================================================== -->
-      <article class="card demo-card" id="panel-rot" role="tabpanel" aria-labelledby="tab-rot" hidden>
-        <div class="demo-head-row">
-          <div>
-            <span class="badge">Kvadratrot · utforsk</span>
-            <h2>Rotjakten: dra i hagebedet</h2>
-            <p class="leseklart">Du får vite hvor mange fliser bedet skal ha. Dra i hjørnet til bedet er kvadratisk og har akkurat så mange fliser. Siden du ender på, er kvadratroten.</p>
-          </div>
-        </div>
-        <div id="rot-app" class="rot-app"><noscript><p>Rotjakten trenger JavaScript.</p></noscript></div>
-      </article>
     </section>
 
     <style>
@@ -526,41 +510,4 @@
       }
 
 
-      /* Rotjakten */
-      .rot-app { max-width: 62rem; }
-      .r-top { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
-      .r-prikker { display: inline-flex; gap: .35rem; }
-      .r-prikk { width: .8rem; height: .8rem; border-radius: 50%; background: var(--outline-variant); }
-      .r-prikk.ok { background: var(--positive); }
-      .r-prikk.na { background: var(--primary); box-shadow: 0 0 0 3px var(--primary-container); }
-      .r-oppdrag { font-size: 1.12rem; line-height: 1.5; margin: .5rem 0 .8rem; }
-      .r-bed2 { display: flex; align-items: flex-end; gap: .6rem; margin-bottom: .8rem; font-weight: 800; }
-      .r-bed2 span { display: grid; place-items: center; background: #7bc96f; color: #0d3b17; border-radius: 4px; min-width: 2.2rem; min-height: 2.2rem; }
-      .r-bed2 em { font-style: normal; font-size: 1.3rem; }
-      .r-spill { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
-      .r-brett { background: #dff0d0; border-radius: var(--rounded); padding: .6rem; touch-action: none; }
-      #rot-svg { width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; cursor: nwse-resize; }
-      .r-bakke { fill: #eaf5df; stroke: #c9e2b8; stroke-width: .03; }
-      .r-flis.a { fill: #5fb85a; } .r-flis.b { fill: #6cc466; }
-      .r-flis { stroke: #3f8f3c; stroke-width: .04; }
-      .r-rand { fill: #a8e6a1; opacity: .9; stroke: #3f8f3c; stroke-width: .04; stroke-dasharray: .2 .15; }
-      .r-gjerde { fill: none; stroke: #7a4a1d; stroke-width: .16; stroke-linejoin: round; }
-      .r-hank { fill: #fff; stroke: #7a4a1d; stroke-width: .12; cursor: grab; }
-      .r-hank:focus-visible { outline: none; stroke: var(--primary); stroke-width: .25; }
-      .r-tick { font-size: .55px; fill: #6b8a5c; text-anchor: middle; }
-      .r-tick.pa { fill: #1d5a1b; font-weight: 700; }
-      .r-regn { margin: 0; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .r-regn small { display: block; font-size: .78rem; font-weight: 500; color: var(--on-surface-variant); }
-      .r-meter { position: relative; height: 14px; background: var(--surface-container-high); border-radius: 9px; margin: .8rem 0 .3rem; overflow: visible; }
-      .r-meter i { display: block; height: 100%; background: #5fb85a; border-radius: 9px; }
-      .r-meter b { position: absolute; top: -5px; width: 4px; height: 24px; background: var(--secondary); border-radius: 2px; transform: translateX(-2px); }
-      .r-status { margin: 0 0 .8rem; font-weight: 700; }
-      .r-knapper { display: flex; gap: .4rem; flex-wrap: wrap; }
-      .r-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
-      .r-msg { margin-top: .9rem; padding: .7rem .9rem; border-radius: var(--rounded); line-height: 1.5; }
-      .r-msg.ok { background: var(--positive-soft); color: #0c3d1d; }
-      .r-msg.no { background: var(--error-soft); color: #5c1010; }
-      .r-slutt { text-align: center; padding: 1.5rem 0; }
-      .r-stor { font-size: 1.8rem; font-weight: 800; }
-      @media (max-width: 760px) { .r-spill { grid-template-columns: 1fr; } .r-regn { font-size: 1.35rem; } }
     </style>
