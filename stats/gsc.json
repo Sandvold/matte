@@ -1,13 +1,19 @@
 {
- "updated": "2026-12-12",
- "from": "2026-11-12",
- "to": "2026-12-09",
+ "updated": "2026-12-13",
+ "from": "2026-11-13",
+ "to": "2026-12-10",
  "site": "sc-domain:matte.sandvold.as",
  "clicks": 0,
  "impressions": 0,
  "queries": [],
  "pages": [],
- "daily": [],
+ "daily": [
+  {
+   "date": "2026-12-10",
+   "clicks": 0,
+   "impressions": 0
+  }
+ ],
  "ctr": 0,
  "position": null
 }
