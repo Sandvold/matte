@@ -78,3 +78,9 @@ Kjøringen skriver hvor mange deloppgaver som ble regnet på nytt og hvor mange 
   - `lab_areal_min_1` … `lab_areal_min_4` (Minus foran parentes, 4 oppgaver)
   - `lab_areal_fak_1` … `lab_areal_fak_5` (Faktoriser, 5 oppgaver)
 
+
+## Eksempler med farger og figurer
+- Eksemplene (`steps` og `more` i `gen/gen3.py`) overstyres av `gen/eks.py`. Hvert steg er `(uttrykk, forklaring, figur)`. Figur er valgfri og vises sammen med steget. `vis` er en figur over eksemplene («Se det for deg»).
+- Markup: `⟦o:tekst⟧` farge (o oransje, g grønn, b blå, p lilla, r rød), `⟦u:19⟧` to streker under svaret, `~x~` stryking. Samme farge i uttrykk og forklaring betyr at tingene hører sammen.
+- Figurene ligger i `gen/vis.py` (tallinje, areal, faktortre, kvadrater, grupperte ledd, buer, tabeller). De er vanlig HTML/SVG, ingen bilder. CSS ligger nederst i `assets/site.css`.
+- `eks.kontroller` regner hvert eksempel på nytt med sympy. Er en linje ikke lik første uttrykk, stopper generatoren. Bruk `chk=False` for eksempler med tekst eller ulikheter.

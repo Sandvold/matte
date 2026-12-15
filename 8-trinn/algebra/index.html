@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
   <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=eab66905">
+  <link rel="stylesheet" href="/assets/site.css?v=2673b8da">
   <link rel="stylesheet" href="/assets/lab.css?v=efaba512">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Matematikk", "item": "https://matte.sandvold.as/"}, {"@type": "ListItem", "position": 2, "name": "8. trinn", "item": "https://matte.sandvold.as/8-trinn/"}, {"@type": "ListItem", "position": 3, "name": "Algebra", "item": "https://matte.sandvold.as/8-trinn/algebra/"}]}, {"@type": "LearningResource", "name": "Algebra 8. trinn", "inLanguage": "nb", "educationalLevel": "Ungdomsskole, 8. trinn", "learningResourceType": ["regler", "eksempel", "oppgaver"], "teaches": ["bokstavuttrykk", "parenteser", "faktorisering", "mønstre", "algoritmer"], "isAccessibleForFree": true, "url": "https://matte.sandvold.as/8-trinn/algebra/", "description": "Lær algebra på 8. trinn: bokstavuttrykk, trekke sammen, gange ut parenteser, faktorisere og mønstre. Eksempler steg for steg og oppgaver. Gratis."}]}</script>
 </head>
@@ -84,13 +84,28 @@
       <article class="card delemne" id="bokstavuttrykk">
   <div><p class="kicker">Delemne 1</p><h2>Bokstavuttrykk</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>En bokstav står for et tall som kan variere. Den kalles en variabel.</li><li>Fem mer enn et tall: a + 5. Tre mindre enn et tall: a − 3.</li><li>Tre ganger så mye: 3a. Halvparten av et tall: <span class="frac"><span>a</span><span>2</span></span>.</li><li>Vi skriver 3 · a = 3a og a · b = ab. Tallet står foran bokstaven.</li></ul></div>
-  <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
+  <div class="vis"><b class="lbl">Se det for deg</b><div class="kort"><div class="kt"><span class="ka">fem mer enn et tall</span><span class="kp">→</span><span class="kb2">a + 5</span></div><div class="kt"><span class="ka">tre mindre enn et tall</span><span class="kp">→</span><span class="kb2">a − 3</span></div><div class="kt"><span class="ka">tre ganger så mye</span><span class="kp">→</span><span class="kb2">3a</span></div><div class="kt"><span class="ka">halvparten</span><span class="kp">→</span><span class="kb2"><span class="frac"><span>a</span><span>2</span></span></span></div></div></div>
+  <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
-      <li><span class="n">1</span><span class="e">3a − 2</span><span class="w">Finn verdien av uttrykket når a = 5.</span></li>
-      <li><span class="n">2</span><span class="e">= 3 · 5 − 2</span><span class="w">Vi setter 5 inn der a står. 3a betyr 3 · a.</span></li>
-      <li><span class="n">3</span><span class="e">= 15 − 2</span><span class="w">Gange kommer før minus. 3 · 5 = 15.</span></li>
-      <li><span class="n">4</span><span class="e">= 13</span><span class="w">15 − 2 = 13.</span></li>
+      <li><span class="n">1</span><span class="e">3a − 2</span><span class="w">Vi skal finne verdien av uttrykket når a = 5. Bokstaven er som en tom boks. Vi fyller den med et tall.</span></li>
+      <li><span class="n">2</span><span class="e">= 3 · <span class="c-o">5</span> − 2</span><span class="w">Vi setter 5 inn der a står. 3a betyr 3 · a.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-g">15</span> − 2</span><span class="w">Gange kommer før minus. 3 · 5 = <span class="c-g">15</span>.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="c-u">13</span></span><span class="w">15 − 2 = 13.</span><span class="f"><div class="vtab"><table><tr><th>a</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>3a − 2</td><td>1</td><td>4</td><td>7</td><td>10</td><td>13</td></tr></table></div></span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 2. Fra tekst til uttrykk</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e">Mia er x år. Broren er 3 år eldre.</span><span class="w">Vi finner uttrykket for alderen til broren. Først prøver vi med noen tall.</span><span class="f"><div class="vtab"><table><tr><th>Mia</th><th>10</th><th>12</th><th>14</th><th>x</th></tr><tr><td>Broren</td><td>10 + 3 = 13</td><td>12 + 3 = 15</td><td>14 + 3 = 17</td><td>x + 3</td></tr></table></div></span></li>
+      <li><span class="n">2</span><span class="e">10 → 10 + 3 = 13</span><span class="w">Når Mia er 10, er broren 13.</span></li>
+      <li><span class="n">3</span><span class="e">12 → 12 + 3 = 15</span><span class="w">Når Mia er 12, er broren 15.</span></li>
+      <li><span class="n">4</span><span class="e">x → <span class="c-o">x + 3</span></span><span class="w">Samme regel hver gang: legg til 3. Når Mia er x år, er broren <span class="c-o">x + 3</span> år.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -145,12 +160,28 @@
       <article class="card delemne" id="trekke-sammen">
   <div><p class="kicker">Delemne 2</p><h2>Trekke sammen</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>a + a = 2a og 3a − a = 2a.</li><li>Bare like ledd kan trekkes sammen: 3ab + 2ab = 5ab.</li><li>a + b, a + 3 og a<sup>2</sup> + a kan ikke trekkes sammen.</li><li>Tegnet foran et ledd hører til leddet. Flytter du leddet, flytter tegnet med.</li></ul></div>
-  <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
+  <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
       <li><span class="n">1</span><span class="e">3a + 2b + 2a − 3b + 4b</span><span class="w">Vi leter etter like ledd. Ledd med a hører sammen, og ledd med b hører sammen.</span></li>
-      <li><span class="n">2</span><span class="e">= 3a + 2a + 2b − 3b + 4b</span><span class="w">Vi sorterer leddene. Tegnet flytter med leddet.</span></li>
-      <li><span class="n">3</span><span class="e">= 5a + 3b</span><span class="w">3a + 2a = 5a. 2b − 3b + 4b = 3b.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="c-o">3a</span> + <span class="c-g">2b</span> + <span class="c-o">2a</span> − <span class="c-g">3b</span> + <span class="c-g">4b</span></span><span class="w">Vi gir hver bokstav sin farge. Oransje er a. Grønn er b. Tegnet foran leddet hører til leddet.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-o">3a + 2a</span> + <span class="c-g">2b − 3b + 4b</span></span><span class="w">Vi sorterer. Tegnet flytter med leddet.</span><span class="f"><div class="grupper"><div class="gr b-o"><div class="chips"><span class="chip b-o">3a</span><span class="chip b-o">+ 2a</span></div><div class="res">= 5a</div></div><div class="gr b-g"><div class="chips"><span class="chip b-g">2b</span><span class="chip b-g">− 3b</span><span class="chip b-g">+ 4b</span></div><div class="res">= 3b</div></div></div></span></li>
+      <li><span class="n">4</span><span class="e">= <span class="c-o">5a</span> + <span class="c-g">3b</span></span><span class="w">3 + 2 = 5. Og 2 − 3 + 4 = 3.</span></li>
+      <li><span class="n">5</span><span class="e"><span class="c-u">5a + 3b</span></span><span class="w">Vi kan ikke trekke sammen a og b. Da er vi ferdige.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 2. Ulik eksponent</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e">x<sup>2</sup> + 3x + 2x<sup>2</sup> − x</span><span class="w">x<sup>2</sup> og x er ikke like ledd. De får hver sin farge.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="c-o">x<sup>2</sup></span> + <span class="c-g">3x</span> + <span class="c-o">2x<sup>2</sup></span> − <span class="c-g">x</span></span><span class="w">Oransje: x<sup>2</sup>. Grønn: x. Leddet −x er det samme som −1x.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-o">x<sup>2</sup> + 2x<sup>2</sup></span> + <span class="c-g">3x − x</span></span><span class="w">Vi sorterer.</span><span class="f"><div class="grupper"><div class="gr b-o"><div class="chips"><span class="chip b-o">x<sup>2</sup></span><span class="chip b-o">+ 2x<sup>2</sup></span></div><div class="res">= 3x<sup>2</sup></div></div><div class="gr b-g"><div class="chips"><span class="chip b-g">3x</span><span class="chip b-g">− x</span></div><div class="res">= 2x</div></div></div></span></li>
+      <li><span class="n">4</span><span class="e">= <span class="c-u">3x<sup>2</sup> + 2x</span></span><span class="w">1 + 2 = 3, og 3 − 1 = 2. x<sup>2</sup> og x blir stående hver for seg.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -204,13 +235,16 @@
       <article class="card delemne" id="gange-dele">
   <div><p class="kicker">Delemne 3</p><h2>Gange og dele med bokstaver</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>Tall ganges med tall, og bokstaver med bokstaver: 3a · 4b = 12ab.</li><li>a · a = a<sup>2</sup>. Det er ikke det samme som 2a.</li><li>Når du deler: skriv ut alle faktorene og stryk like faktorer oppe og nede.</li><li>a<sup>2</sup> + a<sup>2</sup> = 2a<sup>2</sup>, men a<sup>2</sup> · a<sup>2</sup> = a<sup>4</sup>.</li></ul></div>
+  <div class="vis"><b class="lbl">Se det for deg</b><div class="kort"><div class="kt"><span class="ka">a · a</span><span class="kp">→</span><span class="kb2">a<sup>2</sup></span></div><div class="kt"><span class="ka">2 · a</span><span class="kp">→</span><span class="kb2">2a</span></div><div class="kt"><span class="ka">3a · 2b</span><span class="kp">→</span><span class="kb2">6ab</span></div><div class="kt"><span class="ka">a + a</span><span class="kp">→</span><span class="kb2">2a</span></div></div><p class="cap">Gange: tall med tall, bokstav med bokstav. Pluss: bare like ledd legges sammen.</p></div>
   <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
       <li><span class="n">1</span><span class="e"><span class="frac"><span>10a<sup>3</sup>b<sup>2</sup></span><span>2a<sup>2</sup>b</span></span> + 2ab</span><span class="w">To ledd. Vi tar det første leddet først.</span></li>
-      <li><span class="n">2</span><span class="e">= <span class="frac"><span>2 · 5 · a · a · a · b · b</span><span>2 · a · a · b</span></span> + 2ab</span><span class="w">Vi skriver ut alle faktorene.</span></li>
-      <li><span class="n">3</span><span class="e">= 5ab + 2ab</span><span class="w">Vi stryker 2, a, a og b oppe og nede. Det står 5ab igjen.</span></li>
-      <li><span class="n">4</span><span class="e">= 7ab</span><span class="w">5ab + 2ab = 7ab.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>2 · 5 · a · a · a · b · b</span><span>2 · a · a · b</span></span> + 2ab</span><span class="w">Vi skriver ut alle faktorene. 10 = 2 · 5, a<sup>3</sup> = a · a · a, b<sup>2</sup> = b · b.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span><span class="c-o"><s>2</s></span> · 5 · <span class="c-g"><s>a</s></span> · <span class="c-g"><s>a</s></span> · a · <span class="c-b"><s>b</s></span> · b</span><span><span class="c-o"><s>2</s></span> · <span class="c-g"><s>a</s></span> · <span class="c-g"><s>a</s></span> · <span class="c-b"><s>b</s></span></span></span> + 2ab</span><span class="w">Vi stryker like faktorer oppe og nede: en 2-er, to a-er og én b.</span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span>5 · a · b</span><span>1</span></span> + 2ab</span><span class="w">Nede er alt strøket. Det står 1 igjen. Oppe står 5, a og b.</span></li>
+      <li><span class="n">5</span><span class="e">= 5ab + 2ab</span><span class="w">Skriv uten gangetegn.</span></li>
+      <li><span class="n">6</span><span class="e">= <span class="c-u">7ab</span></span><span class="w">5ab + 2ab = 7ab. Begge leddene har ab.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -279,12 +313,45 @@
       <article class="card delemne" id="gange-ut">
   <div><p class="kicker">Delemne 4</p><h2>Gange ut parenteser</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>Tallet foran parentesen ganges med hvert ledd inni: 3(x + 2) = 3x + 6.</li><li>Minus foran parentesen snur alle fortegnene inni: −(3a − 4c) = −3a + 4c.</li><li>Det kan også stå en bokstav foran: a(a + 2b) = a<sup>2</sup> + 2ab.</li><li>Tenk på et rektangel som er 2 høyt og x + 3 bredt. Arealet er 2(x + 3) = 2x + 6.</li></ul></div>
-  <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
+  <div class="vis"><b class="lbl">Se det for deg</b><svg class="vsvg" viewBox="0 0 184 136" style="width:257px" role="img" aria-label="Rektangel delt i ruter som viser arealet" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="34" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="54.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="64" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="84.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="94" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="114.0" text-anchor="middle" class="at c-o">x</text><text x="86.0" y="22" text-anchor="middle" class="at c-o">x</text><rect x="118" y="34" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="54.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="34" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="54.0" text-anchor="middle" class="at c-g">1</text><rect x="118" y="64" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="84.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="64" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="84.0" text-anchor="middle" class="at c-g">1</text><rect x="118" y="94" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="114.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="94" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="114.0" text-anchor="middle" class="at c-g">1</text><text x="144.0" y="22" text-anchor="middle" class="at c-g">+ 2</text><circle cx="36" cy="79.0" r="15" class="badge"/><text x="36" y="84.0" text-anchor="middle" class="at">3</text></svg><p class="cap">3(x + 2): rektangelet er 3 høyt. Det har 3 x-ruter og 3 · 2 = 6 enere. Arealet er 3x + 6.</p><svg class="vsvg" viewBox="0 0 240 92" style="width:336px" role="img" aria-label="Buer som viser at tallet ganges med hvert ledd" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m8o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-o"/></marker><marker id="m8g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-g"/></marker><marker id="m8b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-b"/></marker><marker id="m8p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-p"/></marker><marker id="m8r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-r"/></marker></defs><text x="30" y="30" text-anchor="middle" class="at big">3</text><text x="64" y="30" text-anchor="middle" class="at big">(</text><text x="98" y="30" text-anchor="middle" class="at big">x</text><text x="132" y="30" text-anchor="middle" class="at big">+</text><text x="166" y="30" text-anchor="middle" class="at big">2</text><text x="200" y="30" text-anchor="middle" class="at big">)</text><path d="M30,40 C30,82 98,82 98,42" class="arc st-o" marker-end="url(#m8o)"/><path d="M30,40 C30,96 166,96 166,42" class="arc st-g" marker-end="url(#m8g)"/></svg></div>
+  <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
-      <li><span class="n">1</span><span class="e">2(2a + 6) + 3(3a − 2)</span><span class="w">Vi ganger ut hver parentes for seg.</span></li>
-      <li><span class="n">2</span><span class="e">= 4a + 12 + 9a − 6</span><span class="w">2 · 2a = 4a og 2 · 6 = 12. 3 · 3a = 9a og 3 · (−2) = −6.</span></li>
-      <li><span class="n">3</span><span class="e">= 13a + 6</span><span class="w">4a + 9a = 13a. 12 − 6 = 6.</span></li>
+      <li><span class="n">1</span><span class="e">2(2a + 6) + 3(3a − 2)</span><span class="w">To parenteser. Vi ganger ut hver parentes for seg.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="c-o">2 · 2a + 2 · 6</span> + 3(3a − 2)</span><span class="w">Første parentes: 2 ganges med både 2a og 6.</span><span class="f"><svg class="vsvg" viewBox="0 0 240 92" style="width:336px" role="img" aria-label="Buer som viser at tallet ganges med hvert ledd" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m9o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-o"/></marker><marker id="m9g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-g"/></marker><marker id="m9b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-b"/></marker><marker id="m9p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-p"/></marker><marker id="m9r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-r"/></marker></defs><text x="30" y="30" text-anchor="middle" class="at big">2</text><text x="64" y="30" text-anchor="middle" class="at big">(</text><text x="98" y="30" text-anchor="middle" class="at big">2a</text><text x="132" y="30" text-anchor="middle" class="at big">+</text><text x="166" y="30" text-anchor="middle" class="at big">6</text><text x="200" y="30" text-anchor="middle" class="at big">)</text><path d="M30,40 C30,82 98,82 98,42" class="arc st-o" marker-end="url(#m9o)"/><path d="M30,40 C30,96 166,96 166,42" class="arc st-g" marker-end="url(#m9g)"/></svg></span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-o">4a + 12</span> + 3(3a − 2)</span><span class="w">2 · 2a = 4a og 2 · 6 = 12.</span></li>
+      <li><span class="n">4</span><span class="e">= 4a + 12 + <span class="c-g">3 · 3a + 3 · (−2)</span></span><span class="w">Andre parentes: 3 ganges med 3a og med −2. Fortegnet hører til leddet.</span><span class="f"><svg class="vsvg" viewBox="0 0 240 92" style="width:336px" role="img" aria-label="Buer som viser at tallet ganges med hvert ledd" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m10o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-o"/></marker><marker id="m10g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-g"/></marker><marker id="m10b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-b"/></marker><marker id="m10p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-p"/></marker><marker id="m10r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-r"/></marker></defs><text x="30" y="30" text-anchor="middle" class="at big">3</text><text x="64" y="30" text-anchor="middle" class="at big">(</text><text x="98" y="30" text-anchor="middle" class="at big">3a</text><text x="132" y="30" text-anchor="middle" class="at big">+</text><text x="166" y="30" text-anchor="middle" class="at big">−2</text><text x="200" y="30" text-anchor="middle" class="at big">)</text><path d="M30,40 C30,82 98,82 98,42" class="arc st-o" marker-end="url(#m10o)"/><path d="M30,40 C30,96 166,96 166,42" class="arc st-g" marker-end="url(#m10g)"/></svg></span></li>
+      <li><span class="n">5</span><span class="e">= 4a + 12 + <span class="c-g">9a − 6</span></span><span class="w">3 · 3a = 9a og 3 · (−2) = −6.</span></li>
+      <li><span class="n">6</span><span class="e">= <span class="c-p">4a + 9a</span> + <span class="c-b">12 − 6</span></span><span class="w">Vi sorterer: a-leddene for seg og tallene for seg.</span></li>
+      <li><span class="n">7</span><span class="e">= <span class="c-u">13a + 6</span></span><span class="w">4a + 9a = 13a, og 12 − 6 = 6.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 2. Areal: 3(x + 2)</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e">3(x + 2)</span><span class="w">Et rektangel er 3 høyt og x + 2 bredt. Vi finner arealet på to måter.</span><span class="f"><svg class="vsvg" viewBox="0 0 184 136" style="width:257px" role="img" aria-label="Rektangel delt i ruter som viser arealet" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="34" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="54.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="64" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="84.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="94" width="64" height="30" class="cell fs-o st-o"/><text x="86.0" y="114.0" text-anchor="middle" class="at c-o">x</text><text x="86.0" y="22" text-anchor="middle" class="at c-o">x</text><rect x="118" y="34" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="54.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="34" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="54.0" text-anchor="middle" class="at c-g">1</text><rect x="118" y="64" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="84.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="64" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="84.0" text-anchor="middle" class="at c-g">1</text><rect x="118" y="94" width="26" height="30" class="cell fs-g st-g"/><text x="131.0" y="114.0" text-anchor="middle" class="at c-g">1</text><rect x="144" y="94" width="26" height="30" class="cell fs-g st-g"/><text x="157.0" y="114.0" text-anchor="middle" class="at c-g">1</text><text x="144.0" y="22" text-anchor="middle" class="at c-g">+ 2</text><circle cx="36" cy="79.0" r="15" class="badge"/><text x="36" y="84.0" text-anchor="middle" class="at">3</text></svg></span></li>
+      <li><span class="n">2</span><span class="e">= 3 · x + 3 · 2</span><span class="w">Hver rad har én x-rute og to enere. Tre rader gir 3 · x og 3 · 2.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-u">3x + 6</span></span><span class="w">3 · x = 3x og 3 · 2 = 6.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 3. Minus foran parentesen</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e">−(3a − 4c)</span><span class="w">Minus foran parentesen betyr −1 foran parentesen.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="c-r">−1</span> · (3a − 4c)</span><span class="w">Vi skriver −1 tydelig.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-r">−1</span> · 3a + (<span class="c-r">−1</span>) · (−4c)</span><span class="w">−1 ganges med hvert ledd. Fortegnet følger leddet.</span><span class="f"><div class="snu" role="img" aria-label="Fortegnene snur"><div class="sn"><span class="chip b-b">3a</span><span class="sa">↓ snur</span><span class="chip b-r">−3a</span></div><div class="sn"><span class="chip b-b">−4c</span><span class="sa">↓ snur</span><span class="chip b-r">+4c</span></div></div></span></li>
+      <li><span class="n">4</span><span class="e">= <span class="c-b">−3a</span> + <span class="c-g">4c</span></span><span class="w">−1 · 3a = −3a. Og (−1) · (−4c) = +4c fordi like fortegn gir pluss.</span></li>
+      <li><span class="n">5</span><span class="e">= <span class="c-u">−3a + 4c</span></span><span class="w">Alle fortegnene inni parentesen har snudd.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -405,12 +472,16 @@
       <article class="card delemne" id="faktorisere">
   <div><p class="kicker">Delemne 5</p><h2>Faktorisere og forkorte</h2></div>
   <div class="box"><b class="lbl">Regler</b><ul><li>Å faktorisere er det motsatte av å gange ut.</li><li>Finn det som er felles i alle leddene. Sett det utenfor en parentes: 2a + 6b = 2(a + 3b).</li><li>Sjekk ved å gange ut igjen.</li><li>Du kan bare stryke faktorer, aldri ledd. Faktoriser først.</li></ul></div>
+  <div class="vis"><b class="lbl">Se det for deg</b><div class="fr"><div class="frf"><b>Feil</b><span><span class="frac"><span>3a + 6</span><span>3</span></span> = a + 6</span></div><div class="frr"><b>Riktig</b><span><span class="frac"><span>3(a + 2)</span><span>3</span></span> = a + 2</span></div></div><p class="cap">Faktoriser først. Bare da kan du stryke.</p></div>
   <p class="kicker">Eksempel 1. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
-      <li><span class="n">1</span><span class="e"><span class="frac"><span>3x + 6y</span><span>x + 2y</span></span></span><span class="w">Vi kan bare stryke faktorer. Derfor faktoriserer vi telleren først.</span></li>
-      <li><span class="n">2</span><span class="e">= <span class="frac"><span>3(x + 2y)</span><span>x + 2y</span></span></span><span class="w">3 er felles i 3x og 6y. 6y = 3 · 2y.</span></li>
-      <li><span class="n">3</span><span class="e">= 3</span><span class="w">Vi stryker faktoren x + 2y oppe og nede.</span></li>
+      <li><span class="n">1</span><span class="e"><span class="frac"><span>3x + 6y</span><span>x + 2y</span></span></span><span class="w">Vi kan bare stryke faktorer, aldri ledd. Telleren er en sum, så vi faktoriserer den først.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="frac"><span>3 · x + 3 · 2y</span><span>x + 2y</span></span></span><span class="w">Vi skriver hvert ledd som et gangestykke: 3x = 3 · x og 6y = 3 · 2y. 3-eren er felles.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="frac"><span><span class="c-o">3</span>(x + 2y)</span><span>x + 2y</span></span></span><span class="w">Vi setter 3 utenfor parentesen.</span><span class="f"><svg class="vsvg" viewBox="0 0 190 136" style="width:266px" role="img" aria-label="Rektangel delt i ruter som viser arealet" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="34" width="50" height="30" class="cell fs-o st-o"/><text x="79.0" y="54.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="64" width="50" height="30" class="cell fs-o st-o"/><text x="79.0" y="84.0" text-anchor="middle" class="at c-o">x</text><rect x="54" y="94" width="50" height="30" class="cell fs-o st-o"/><text x="79.0" y="114.0" text-anchor="middle" class="at c-o">x</text><text x="79.0" y="22" text-anchor="middle" class="at c-o">x</text><rect x="104" y="34" width="36" height="30" class="cell fs-g st-g"/><text x="122.0" y="54.0" text-anchor="middle" class="at c-g">y</text><rect x="140" y="34" width="36" height="30" class="cell fs-g st-g"/><text x="158.0" y="54.0" text-anchor="middle" class="at c-g">y</text><rect x="104" y="64" width="36" height="30" class="cell fs-g st-g"/><text x="122.0" y="84.0" text-anchor="middle" class="at c-g">y</text><rect x="140" y="64" width="36" height="30" class="cell fs-g st-g"/><text x="158.0" y="84.0" text-anchor="middle" class="at c-g">y</text><rect x="104" y="94" width="36" height="30" class="cell fs-g st-g"/><text x="122.0" y="114.0" text-anchor="middle" class="at c-g">y</text><rect x="140" y="94" width="36" height="30" class="cell fs-g st-g"/><text x="158.0" y="114.0" text-anchor="middle" class="at c-g">y</text><text x="140.0" y="22" text-anchor="middle" class="at c-g">+ 2y</text><circle cx="36" cy="79.0" r="15" class="badge"/><text x="36" y="84.0" text-anchor="middle" class="at">3</text></svg></span></li>
+      <li><span class="n">4</span><span class="e">= <span class="frac"><span>3 · <span class="c-g"><s>(x + 2y)</s></span></span><span><span class="c-g"><s>(x + 2y)</s></span></span></span></span><span class="w">Nå er (x + 2y) en felles faktor oppe og nede. Vi stryker den.</span></li>
+      <li><span class="n">5</span><span class="e">= <span class="frac"><span>3</span><span>1</span></span></span><span class="w">Nede står 1 igjen.</span></li>
+      <li><span class="n">6</span><span class="e">= <span class="c-u">3</span></span><span class="w">3 delt på 1 er 3.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -426,6 +497,20 @@
       <li><span class="n">3</span><span class="e">= <span class="frac"><span>4 · <s>(x + 2)</s></span><span>6 · <s>(x + 2)</s></span></span></span><span class="w">Vi stryker faktoren x + 2 oppe og nede.</span></li>
       <li><span class="n">4</span><span class="e">= <span class="frac"><span>4</span><span>6</span></span></span><span class="w">Vi forkorter videre. 4 = 2 · 2 og 6 = 2 · 3.</span></li>
       <li><span class="n">5</span><span class="e">= <span class="frac"><span><s>2</s> · 2</span><span><s>2</s> · 3</span></span> = <span class="frac"><span>2</span><span>3</span></span></span><span class="w">Vi stryker 2 oppe og nede.</span></li>
+    </ol>
+    <div class="step-btns">
+      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
+      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>
+      <button type="button" class="btn btn-soft btn-sm" data-step="restart">Start på nytt</button>
+    </div>
+  </div>
+  <p class="kicker">Eksempel 3. Faktorisere 2a + 6b</p>
+  <div class="step-wrap">
+    <ol class="steps">
+      <li><span class="n">1</span><span class="e">2a + 6b</span><span class="w">Vi finner det som er felles i begge leddene.</span></li>
+      <li><span class="n">2</span><span class="e">= <span class="c-o">2</span> · a + <span class="c-o">2</span> · 3b</span><span class="w">2a = 2 · a og 6b = 2 · 3b. Begge leddene har faktoren 2.</span></li>
+      <li><span class="n">3</span><span class="e">= <span class="c-o">2</span>(a + 3b)</span><span class="w">Vi setter 2 utenfor parentesen. Rektangelet er 2 høyt og a + 3b bredt.</span><span class="f"><svg class="vsvg" viewBox="0 0 226 106" style="width:316px" role="img" aria-label="Rektangel delt i ruter som viser arealet" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="34" width="50" height="30" class="cell fs-o st-o"/><text x="79.0" y="54.0" text-anchor="middle" class="at c-o">a</text><rect x="54" y="64" width="50" height="30" class="cell fs-o st-o"/><text x="79.0" y="84.0" text-anchor="middle" class="at c-o">a</text><text x="79.0" y="22" text-anchor="middle" class="at c-o">a</text><rect x="104" y="34" width="36" height="30" class="cell fs-g st-g"/><text x="122.0" y="54.0" text-anchor="middle" class="at c-g">b</text><rect x="140" y="34" width="36" height="30" class="cell fs-g st-g"/><text x="158.0" y="54.0" text-anchor="middle" class="at c-g">b</text><rect x="176" y="34" width="36" height="30" class="cell fs-g st-g"/><text x="194.0" y="54.0" text-anchor="middle" class="at c-g">b</text><rect x="104" y="64" width="36" height="30" class="cell fs-g st-g"/><text x="122.0" y="84.0" text-anchor="middle" class="at c-g">b</text><rect x="140" y="64" width="36" height="30" class="cell fs-g st-g"/><text x="158.0" y="84.0" text-anchor="middle" class="at c-g">b</text><rect x="176" y="64" width="36" height="30" class="cell fs-g st-g"/><text x="194.0" y="84.0" text-anchor="middle" class="at c-g">b</text><text x="158.0" y="22" text-anchor="middle" class="at c-g">+ 3b</text><circle cx="36" cy="64.0" r="15" class="badge"/><text x="36" y="69.0" text-anchor="middle" class="at">2</text></svg></span></li>
+      <li><span class="n">4</span><span class="e">Sjekk: 2(a + 3b) = 2a + 6b</span><span class="w">Vi ganger ut igjen. Får vi det vi startet med, er det riktig.</span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -513,10 +598,10 @@
   <p class="kicker">Eksempel. Klikk deg gjennom ett steg om gangen</p>
   <div class="step-wrap">
     <ol class="steps">
-      <li><span class="n">1</span><span class="e">3, 7, 11, 15, …</span><span class="w">Tallene øker med 4 hver gang.</span></li>
+      <li><span class="n">1</span><span class="e">3, 7, 11, 15, …</span><span class="w">Tallene øker med 4 hver gang.</span><span class="f"><div class="trekke" role="img" aria-label="Tallrekke"><span class="chip b-b">3</span><span class="ta">+4 →</span><span class="chip b-b">7</span><span class="ta">+4 →</span><span class="chip b-b">11</span><span class="ta">+4 →</span><span class="chip b-b">15</span></div></span></li>
       <li><span class="n">2</span><span class="e">4 · 1 − 1 = 3</span><span class="w">Vi prøver uttrykket 4n − 1. For tall nummer 1 får vi 3. Det stemmer.</span></li>
       <li><span class="n">3</span><span class="e">4 · 4 − 1 = 15</span><span class="w">For tall nummer 4 får vi 15. Det stemmer også.</span></li>
-      <li><span class="n">4</span><span class="e">4 · 10 − 1 = 39</span><span class="w">Tall nummer 10 er 39.</span></li>
+      <li><span class="n">4</span><span class="e">4 · 10 − 1 = 39</span><span class="w">Tall nummer 10 er 39.</span><span class="f"><div class="vtab"><table><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>10</th></tr><tr><td>4n − 1</td><td>3</td><td>7</td><td>11</td><td>15</td><td>39</td></tr></table></div></span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>
@@ -575,7 +660,7 @@
       <li><span class="n">1</span><span class="e">Finn de fem første tallene i 4n − 1</span><span class="w">Oppgaven. Vi lager en algoritme.</span></li>
       <li><span class="n">2</span><span class="e">for n i 1, 2, 3, 4, 5</span><span class="w">Løkken tar n = 1, 2, 3, 4, 5 én om gangen.</span></li>
       <li><span class="n">3</span><span class="e">regn ut 4 · n − 1</span><span class="w">Inni løkken regner datamaskinen ut uttrykket for hver n.</span></li>
-      <li><span class="n">4</span><span class="e">3, 7, 11, 15, 19</span><span class="w">Svaret: 3, 7, 11, 15 og 19.</span></li>
+      <li><span class="n">4</span><span class="e">3, 7, 11, 15, 19</span><span class="w">Svaret: 3, 7, 11, 15 og 19.</span><span class="f"><div class="vtab"><table><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>4 · n − 1</td><td>3</td><td>7</td><td>11</td><td>15</td><td>19</td></tr></table></div></span></li>
     </ol>
     <div class="step-btns">
       <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>

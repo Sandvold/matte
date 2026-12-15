@@ -171,6 +171,9 @@ AL = [
   husk=[]),
 ]
 
+import eks
+eks.apply(RE, AL)
+
 # ---------------- oppgaver (skrevet svar) ----------------
 TASKS_RE = [
  dict(q="Regn ut: {12|2 + 4} + 3 · (7 − 5)", js='{type:"num",ans:8,hint:"#regnerekkefolge",hintTxt:"Regnerekkefølge"}'),

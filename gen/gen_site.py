@@ -13,13 +13,7 @@ FASIT = os.environ.get("MATTE_FASIT", os.path.join(os.path.dirname(ROOT), "matte
 SEED = 2026
 EXTRA_SEEDS = [101, 202, 303]
 
-def H(s):
-    s = html.escape(s, quote=False)
-    s = re.sub(r"~([^~]+)~", r"<s>\1</s>", s)
-    s = re.sub(r"\^(-?\d+|[a-z])", lambda m: "<sup>" + m[1].replace("-", "−") + "</sup>", s)
-    s = re.sub(r"√\[([^\]]+)\]", r'√<span class="rad">\1</span>', s)
-    s = re.sub(r"\{([^{}|]+)\|([^{}|]+)\}", r'<span class="frac"><span>\1</span><span>\2</span></span>', s)
-    return s
+from vis import H
 
 NIV = [("lav", "Lav", "Ferdighetstrening. Bruk reglene fra eksemplene."),
        ("middels", "Middels", "Anvendelse. Flere steg og tekstoppgaver."),
@@ -117,8 +111,10 @@ COL = ['#7fdcc9', '#ffb59e', '#aab4ff', '#f5d77a']
 
 def stepblock(steps, label):
     o = [f'  <p class="kicker">{label}</p>', '  <div class="step-wrap">', '    <ol class="steps">']
-    for j, (e, w) in enumerate(steps, 1):
-        o.append(f'      <li><span class="n">{j}</span><span class="e">{H(e)}</span><span class="w">{H(w)}</span></li>')
+    for j, st in enumerate(steps, 1):
+        e, w = st[0], st[1]
+        fig = f'<span class="f">{st[2]}</span>' if len(st) > 2 and st[2] else ""
+        o.append(f'      <li><span class="n">{j}</span><span class="e">{H(e)}</span><span class="w">{H(w)}</span>{fig}</li>')
     o += ['    </ol>', '    <div class="step-btns">',
           '      <button type="button" class="btn btn-soft btn-sm" data-step="prev">← Ett steg tilbake</button>',
           '      <button type="button" class="btn btn-primary btn-sm" data-step="next">Neste steg →</button>',
@@ -133,6 +129,8 @@ def delemne(d, n, key):
     o = [f'<article class="card delemne" id="{d["id"]}">',
          f'  <div><p class="kicker">Delemne {n}</p><h2>{H(d["t"])}</h2></div>',
          '  <div class="box"><b class="lbl">Regler</b><ul>' + ''.join(f'<li>{H(r)}</li>' for r in d["rules"]) + '</ul></div>']
+    if d.get("vis"):
+        o.append('  <div class="vis"><b class="lbl">Se det for deg</b>' + d["vis"] + '</div>')
     o += stepblock(d["steps"], "Eksempel" + (" 1" if d.get("more") else "") + ". Klikk deg gjennom ett steg om gangen")
     for label, st in d.get("more", []):
         o += stepblock(st, label)

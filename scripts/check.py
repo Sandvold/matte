@@ -131,7 +131,7 @@ def browser(shots):
         # steg for steg: Neste steg viser steg 2, Start på nytt går tilbake
         ctx = P(); page = ctx.new_page(); page.route(re.compile(r'^https?://(?!127\.0\.0\.1)'), lambda r: r.abort())
         page.goto(base + '/8-trinn/algebra/#bokstavuttrykk', wait_until='load'); page.wait_for_timeout(500)
-        vis = lambda: page.evaluate("document.querySelectorAll('#bokstavuttrykk ol.steps li:not(.hid)').length")
+        vis = lambda: page.evaluate("document.querySelector('#bokstavuttrykk ol.steps').querySelectorAll('li:not(.hid)').length")
         if vis() != 1: err(f'Steg-for-steg: forventet 1 synlig steg, fant {vis()}')
         page.click('#bokstavuttrykk [data-step=next]')
         if vis() != 2: err(f'Neste steg viste ikke steg 2 (synlige: {vis()})')
