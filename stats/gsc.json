@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19",
- "from": "2026-11-19",
- "to": "2026-12-16",
+ "updated": "2026-12-20",
+ "from": "2026-11-20",
+ "to": "2026-12-17",
  "site": "sc-domain:matte.sandvold.as",
  "clicks": 0,
  "impressions": 0,
@@ -40,6 +40,11 @@
   },
   {
    "date": "2026-12-16",
+   "clicks": 0,
+   "impressions": 0
+  },
+  {
+   "date": "2026-12-17",
    "clicks": 0,
    "impressions": 0
   }
